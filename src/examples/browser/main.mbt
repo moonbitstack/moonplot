@@ -412,6 +412,68 @@ pub fn render_deck(
 }
 
 ///|
+/// The frozen spec behind the hero, for the page's inspector: what the grammar
+/// built, in the order the renderer walks it.
+#export_name("render_spec")
+pub fn render_spec(key : String, grain : String, layers : String) -> String {
+  let d = deck_of(key)
+  let group = grain_group(grain)
+  let count = d.actual.length() / group
+  let xs = index_xs(count)
+  let actual = slice(d.actual, grain)
+  let target = slice(d.target, grain)
+  let prior = slice(d.prior, grain)
+  let labels = grain_labels(grain)
+  let series : Array[Json] = []
+  if layers.contains("area") {
+    series.push({
+      "name": jstr("Current"),
+      "kind": jstr("Area"),
+      "stroke": jnum(2.0),
+      "xs": jnums(xs),
+      "ys": jnums(actual),
+    })
+  }
+  if layers.contains("target") {
+    series.push({
+      "name": jstr("Plan"),
+      "kind": jstr("Line"),
+      "stroke": jnum(1.15),
+      "xs": jnums(xs),
+      "ys": jnums(target),
+    })
+  }
+  if layers.contains("prior") {
+    series.push({
+      "name": jstr("Prior"),
+      "kind": jstr("Line"),
+      "stroke": jnum(1.15),
+      "xs": jnums(xs),
+      "ys": jnums(prior),
+    })
+  }
+  let g = geom_for(100.0, 100.0, xs, actual, false)
+  let j : Json = {
+    "title": jstr(""),
+    "subtitle": jstr(""),
+    "xScale": jstr("Linear"),
+    "yScale": jstr("Linear"),
+    "xLabel": jstr(""),
+    "yLabel": jstr(d.unit),
+    "labels": jtexts(labels),
+    "series": Json::array(series),
+    "domain": {
+      "x0": jnum(g.x0),
+      "x1": jnum(g.x1),
+      "y0": jnum(g.y0),
+      "y1": jnum(g.y1),
+    },
+    "data": jstr(d.name),
+  }
+  j.stringify()
+}
+
+///|
 #export_name("render_drill")
 pub fn render_drill(
   key : String,

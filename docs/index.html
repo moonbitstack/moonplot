@@ -157,6 +157,34 @@
           </div>
         </div>
       </div>
+
+      <div class="figfoot">
+        <div class="figfoot__cell">
+          <em data-en="Source" data-zh="来源">Source</em>
+          <b>PlotSpec</b>
+          <span data-en="grammar &middot; moondata" data-zh="图形语法 &middot; moondata">grammar &middot; moondata</span>
+        </div>
+        <div class="figfoot__cell">
+          <em data-en="Compiled" data-zh="编译耗时">Compiled</em>
+          <b id="ff-ms">—</b>
+          <span id="ff-count" data-en="0 compilations" data-zh="0 次编译">0 compilations</span>
+        </div>
+        <div class="figfoot__cell">
+          <em data-en="Frame" data-zh="帧尺寸">Frame</em>
+          <b id="ff-size">— × —</b>
+          <span>moonsurf.Frame</span>
+        </div>
+        <div class="figfoot__cell figfoot__cell--act">
+          <button type="button" data-action="export">
+            <span data-en="Export SVG" data-zh="导出 SVG">Export SVG</span>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v6M2.4 4.6 5 7.2l2.6-2.6M1.4 8.8h7.2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button type="button" data-action="spec">
+            <span data-en="Read spec" data-zh="查看规格">Read spec</span>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.4 2.6h7.2M1.4 5h7.2M1.4 7.4h4.4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- FIG.02 — headline measures, each traced by the same engine. -->
@@ -315,6 +343,14 @@
   </main>
 
   <footer class="colophon">
+    <div class="palette-key">
+      <span class="tag" data-en="Series key" data-zh="色序图例">Series key</span>
+      <span class="palette-key__item"><i style="background: var(--s1)"></i><span data-en="current" data-zh="实际">current</span></span>
+      <span class="palette-key__item"><i style="background: var(--s2)"></i><span data-en="plan" data-zh="目标">plan</span></span>
+      <span class="palette-key__item"><i style="background: var(--s3)"></i><span data-en="prior" data-zh="上一周期">prior</span></span>
+      <span class="palette-key__item"><i style="background: var(--s4)"></i><span data-en="alert" data-zh="告警">alert</span></span>
+      <span class="palette-key__note" data-en="sapphire &rarr; teal &rarr; amber, one quantitative ramp" data-zh="宝石蓝 → 青绿 → 琥珀，单一数量色阶">sapphire &rarr; teal &rarr; amber, one quantitative ramp</span>
+    </div>
     <div class="creed">
       <img src="./assets/logo.svg" alt="moonplot" width="58" height="58" />
       <p data-en="A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn." data-zh="MoonBit 的图形语法：声明一次图形，便可在任何能绘制帧的终端上呈现。">A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn.</p>
@@ -363,6 +399,29 @@
     </div>
     <div class="drawer__stats" id="drawer-stats"></div>
     <div class="drawer__rows" id="drawer-rows"></div>
+  </div>
+</aside>
+
+<aside class="drawer" id="spec-drawer" aria-hidden="true" aria-label="Plot specification">
+  <div class="drawer__bar">
+    <span><b data-en="Spec" data-zh="规格">Spec</b> &middot; <span id="spec-name">—</span></span>
+    <button class="drawer__x" type="button" data-close="spec-drawer" aria-label="Close">
+      <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body">
+    <div class="spec">
+      <div class="spec__bar">
+        <span data-en="Frozen PlotSpec" data-zh="冻结的 PlotSpec">Frozen PlotSpec</span>
+        <button type="button" data-copy-spec data-en="Copy" data-zh="复制">Copy</button>
+      </div>
+      <pre class="spec__json" id="spec-json"></pre>
+    </div>
+    <div class="spec__bar spec__bar--flat">
+      <span data-en="Underlying rows" data-zh="底层数据行">Underlying rows</span>
+      <span id="spec-rows-meta">—</span>
+    </div>
+    <div class="drawer__rows" id="spec-rows"></div>
   </div>
 </aside>
 

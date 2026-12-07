@@ -390,12 +390,15 @@ const renderMeta = (deck, sizes) => {
   if (heroNote) heroNote.textContent = `PLOTSPEC → SVG · ${sizes.hero[0]} × ${sizes.hero[1]}`;
 };
 
+const stats = { runs: 0 };
+
 const compile = () => {
   if (!engine) return;
   const hero = heroPlot();
   const panel = document.querySelector('[data-panel="delta"]');
   if (hero) state.sizes.hero = measure(hero);
   if (panel) state.sizes.panel = measure(panel);
+  const started = performance.now();
   const payload = engine.render_deck(
     state.dataset,
     state.dark,
@@ -406,6 +409,17 @@ const compile = () => {
     state.sizes.panel[0],
     state.sizes.panel[1]
   );
+  const elapsed = performance.now() - started;
+  stats.runs += 1;
+  const ms = document.getElementById("ff-ms");
+  if (ms) ms.textContent = `${elapsed.toFixed(1)} ms`;
+  const runs = document.getElementById("ff-count");
+  if (runs) {
+    const lang = document.documentElement.dataset.lang || "en";
+    runs.textContent = lang === "zh" ? `${stats.runs} 次编译` : `${stats.runs} compilation${stats.runs === 1 ? "" : "s"}`;
+  }
+  const frame = document.getElementById("ff-size");
+  if (frame) frame.textContent = `${state.sizes.hero[0]} × ${state.sizes.hero[1]}`;
   state.deck = JSON.parse(payload);
   renderHero(state.deck);
   renderPanels(state.deck);
@@ -431,6 +445,24 @@ const sweep = (plot) => {
 };
 
 /* ------------------------------------------------------------------- drill */
+
+const panels = {
+  open(id) {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.classList.add("is-open");
+    node.setAttribute("aria-hidden", "false");
+    document.getElementById("scrim").classList.add("is-open");
+  },
+  closeAll() {
+    document.querySelectorAll(".drawer.is-open").forEach((node) => {
+      node.classList.remove("is-open");
+      node.setAttribute("aria-hidden", "true");
+    });
+    const scrim = document.getElementById("scrim");
+    if (scrim) scrim.classList.remove("is-open");
+  },
+};
 
 const drawer = {
   node: null,
@@ -484,15 +516,10 @@ const drawer = {
       list.appendChild(row);
     });
 
-    this.node.classList.add("is-open");
-    this.node.setAttribute("aria-hidden", "false");
-    document.getElementById("scrim").classList.add("is-open");
+    panels.open("drawer");
   },
   close() {
-    if (!this.node) return;
-    this.node.classList.remove("is-open");
-    this.node.setAttribute("aria-hidden", "true");
-    document.getElementById("scrim").classList.remove("is-open");
+    panels.closeAll();
   },
 };
 
@@ -574,13 +601,38 @@ const wireControls = () => {
     });
   }
 
-  const close = document.getElementById("drawer-close");
-  if (close) close.addEventListener("click", () => drawer.close());
-  const scrim = document.getElementById("scrim");
-  if (scrim) scrim.addEventListener("click", () => drawer.close());
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") drawer.close();
+  document.querySelectorAll("[data-close]").forEach((button) => {
+    button.addEventListener("click", () => panels.closeAll());
   });
+  const scrim = document.getElementById("scrim");
+  if (scrim) scrim.addEventListener("click", () => panels.closeAll());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") panels.closeAll();
+  });
+
+  document.querySelectorAll("[data-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.action === "export") exportFigure();
+      if (button.dataset.action === "spec") openSpec();
+    });
+  });
+  const copySpec = document.querySelector("[data-copy-spec]");
+  if (copySpec) {
+    copySpec.addEventListener("click", async () => {
+      const pre = document.getElementById("spec-json");
+      if (!pre) return;
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        const old = copySpec.textContent;
+        copySpec.textContent = document.documentElement.dataset.lang === "zh" ? "已复制" : "Copied";
+        setTimeout(() => {
+          copySpec.textContent = old;
+        }, 1100);
+      } catch {
+        /* the clipboard is optional */
+      }
+    });
+  }
 
   let timer = 0;
   window.addEventListener("resize", () => {
@@ -592,6 +644,83 @@ const wireControls = () => {
     state.dark = event.detail.dark;
     compile();
   });
+};
+
+/* ------------------------------------------------------------------- tools */
+
+const escapeLite = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// arrays of scalars read as one line, the way a spec sheet is printed
+const compactArrays = (text) =>
+  text.replace(/\[\s*\n([^\[\]{}]*?)\n\s*\]/g, (all, inner) => {
+    const parts = inner.split("\n").map((line) => line.trim().replace(/,$/, "")).filter(Boolean);
+    return `[${parts.join(", ")}]`;
+  });
+
+const jsonHtml = (value) => {
+  const body = escapeLite(compactArrays(JSON.stringify(value, null, 2)));
+  return body
+    .replace(/("(?:\\.|[^"\\])*")(\s*:)?/g, (all, text, colon) =>
+      colon
+        ? `<span class="j-key">${text}</span><span class="j-punc">${colon}</span>`
+        : `<span class="j-str">${text}</span>`
+    )
+    .replace(/(:\s*)(-?\d+(?:\.\d+)?)/g, (all, lead, number) =>
+      `${lead}<span class="j-num">${number}</span>`
+    );
+};
+
+const exportFigure = () => {
+  const stage = document.querySelector("#hero-plot [data-stage]");
+  if (!stage) return;
+  const svg = stage.querySelector("svg");
+  if (!svg) return;
+  const clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const text = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+  const blob = new Blob([text], { type: "image/svg+xml" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `moonplot-${state.dataset}-${state.grain}.svg`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+
+const openSpec = () => {
+  if (!engine) return;
+  const spec = JSON.parse(engine.render_spec(state.dataset, state.grain, state.layers.join(",")));
+  const name = document.getElementById("spec-name");
+  if (name) name.textContent = `${spec.data} / ${state.grain}`;
+  const pre = document.getElementById("spec-json");
+  if (pre) pre.innerHTML = jsonHtml(spec);
+
+  const rows = document.getElementById("spec-rows");
+  const meta = document.getElementById("spec-rows-meta");
+  if (rows) {
+    rows.textContent = "";
+    const series = spec.series || [];
+    series.forEach((entry) => {
+      const head = el("div", "row");
+      head.appendChild(el("i", null, String(entry.ys.length).padStart(2, "0")));
+      head.appendChild(el("span", null, `${entry.name} · ${entry.kind}`));
+      const b = el("b", null, `Σ ${num(entry.ys.reduce((a, c) => a + c, 0) / entry.ys.length)}`);
+      head.appendChild(b);
+      rows.appendChild(head);
+    });
+    (spec.labels || []).forEach((label, index) => {
+      const row = el("div", "row");
+      row.appendChild(el("i", null, label));
+      const cells = series.map((entry) => num(entry.ys[index])).join("   ");
+      row.appendChild(el("span", null, cells));
+      row.appendChild(el("b", null, ""));
+      rows.appendChild(row);
+    });
+    if (meta) meta.textContent = `${spec.labels.length} × ${series.length}`;
+  }
+  panels.open("spec-drawer");
 };
 
 const boot = async () => {
@@ -614,10 +743,20 @@ const boot = async () => {
     return;
   }
   state.dark = document.documentElement.dataset.resolvedTheme === "dark";
-  requestAnimationFrame(() => {
-    compile();
+  // One compile, after the webfont has settled, so the boxes are measured at
+  // their final size and the read-out counts a single run.
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
     requestAnimationFrame(compile);
-  });
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(start);
+    setTimeout(start, 600);
+  } else {
+    start();
+  }
 };
 
 if (document.readyState === "loading") {

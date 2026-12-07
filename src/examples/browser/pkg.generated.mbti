@@ -8,6 +8,8 @@ pub fn render_drill(String, Int32, Bool, Double, Double) -> String
 
 pub fn render_recipe(String, Bool, Double, Double) -> String
 
+pub fn render_spec(String, String, String) -> String
+
 // Errors
 
 // Types and methods
