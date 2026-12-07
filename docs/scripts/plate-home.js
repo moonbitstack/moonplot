@@ -217,9 +217,14 @@ const hookPlot = (plot, kind) => {
     svg.appendChild(line);
 
     const patch = {};
-    const label = view.labels && view.labels[index] ? view.labels[index] : String(index + 1);
+    const label =
+      view.labels && view.labels[index]
+        ? view.labels[index]
+        : kind === "scatter"
+          ? num(view.xs[index])
+          : String(index + 1);
 
-    if (kind === "bar") {
+    if (kind === "bar" || kind === "delta") {
       const step = frame.w / Math.max(1, view.xs.length);
       const band = document.createElementNS("http://www.w3.org/2000/svg", "rect");
       band.setAttribute("x", (cx - step / 2).toFixed(1));
