@@ -158,9 +158,9 @@
 
   /* ------------------------------------------------------------- scrollbar */
 
-  const mast = document.getElementById("mast");
   const onScroll = () => {
     root.classList.toggle("at-top", window.scrollY === 0);
+    const mast = document.getElementById("mast");
     if (mast) mast.classList.toggle("is-condensed", window.scrollY > 42);
   };
 
