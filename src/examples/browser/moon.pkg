@@ -1,0 +1,13 @@
+import {
+  "moonbitstack/moonplot",
+  "moonbitstack/moonplot/plot3d",
+  "moonbitstack/moonplot/spec",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonsurf/svg",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

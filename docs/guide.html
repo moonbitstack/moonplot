@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Playbook — moonplot</title>
+  <meta name="description" content="Verified MoonBit usage recipes for moonplot: layered 2D grammar of graphics, moondata DataFrame binding, TTY output, and 3D surfaces." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/observatory.css" />
+  <script src="./scripts/observatory.js"></script>
+</head>
+<body>
+  <header class="bi-ribbon">
+    <div class="bi-ribbon-inner">
+      <a class="bi-brand" href="./" aria-label="moonplot home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="bi-brand-name">moonplot</span>
+        <span class="bi-brand-badge">BI · MOONSURF</span>
+      </a>
+      <nav class="bi-nav" aria-label="Primary">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./guide.html" aria-current="page" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      </nav>
+      <div class="bi-ctls">
+        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
+          <span id="bi-theme-label">Auto</span>
+        </button>
+        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
+          <div class="bi-pop-grid">
+            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
+            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
+            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
+          </div>
+          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
+        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bi-canvas">
+    <section class="bi-sec">
+      <span class="bi-tag" data-en="VERIFIED GRAMMAR RECIPES" data-zh="CI 实编校验手册">VERIFIED GRAMMAR RECIPES</span>
+      <h1 style="margin:0 0 0.45rem;font-size:2rem" data-en="Visualization Playbook" data-zh="商业与科学绘图实战手册">Visualization Playbook</h1>
+      <p style="margin:0;color:var(--bi-ink-soft)" data-en="Every MoonBit snippet below is type-checked against moonplot across all four targets in CI." data-zh="以下每段 MoonBit 示例均在 CI 中对四个编译目标逐段完成类型检查。">Every MoonBit snippet below is type-checked against <code>moonplot</code> across all four targets in CI.</p>
+    </section>
+
+    <div class="bi-doc-grid">
+      <aside class="bi-toc" aria-label="Sections">
+        <h4 data-en="Playbook" data-zh="章节目录">Playbook</h4>
+        <a href="#p-layers" data-en="Layered SVG &amp; TTY" data-zh="多图层叠加与终端输出">Layered SVG &amp; TTY</a>
+        <a href="#p-df" data-en="DataFrame Binding" data-zh="数据框列直连">DataFrame Binding</a>
+        <a href="#p-3d" data-en="3D Isometric Surface" data-zh="三维响应曲面">3D Isometric Surface</a>
+      </aside>
+
+      <div>
+        <article class="bi-sec" id="p-layers">
+          <span class="bi-tag">RECIPE 01</span>
+          <h2 data-en="Layered Area, Line &amp; Dual SVG/TTY Emission" data-zh="面积与折线叠加及 SVG / TTY 双路直出">Layered Area, Line &amp; Dual SVG/TTY Emission</h2>
+          <p data-en="Build a multi-series Plot once and project it to standalone vector SVG or headless ANSI terminal cells." data-zh="构造一次多序列 Plot 实例，即可同时输出独立矢量 SVG 与无头终端字符图。">Build a multi-series <code>Plot</code> once and project it to standalone vector SVG or headless ANSI terminal cells.</p>
+          <pre class="code-panel" style="margin-bottom:0.8rem" data-nocheck>moon add moonbitstack/moonplot</pre>
+          <pre class="code-panel" data-lang="mbt">test {
+  let xs = [1.0, 2.0, 3.0, 4.0]
+  let p = @moonplot.plot(theme=@spec.PlotTheme::dark())
+    .title("Throughput")
+    .geom_area(xs, [120.0, 165.0, 190.0, 240.0], name="Actual")
+    .geom_line(xs, [110.0, 140.0, 175.0, 210.0], name="Target")
+  assert_true(@moonplot.svg(p, width=480.0, height=260.0).contains("&lt;svg"))
+  assert_true(@moonplot.tty(p, cols=48, rows=10).length() &gt; 0)
+}</pre>
+        </article>
+
+        <article class="bi-sec" id="p-df">
+          <span class="bi-tag">RECIPE 02</span>
+          <h2 data-en="Direct moondata DataFrame Binding" data-zh="直接绑定 moondata 数据框">Direct moondata DataFrame Binding</h2>
+          <p data-en="Plot::from_df extracts numeric columns straight from a typed DataFrame without intermediate array copying." data-zh="Plot::from_df 直接读取强类型 DataFrame 的数值列完成映射。"><code>Plot::from_df</code> extracts numeric columns straight from a typed <code>DataFrame</code>.</p>
+          <pre class="code-panel" data-lang="mbt">test {
+  let df = @moondata.read_csv("quarter,arr\n1.0,42.5\n2.0,51.0\n3.0,64.8\n")
+  let p = @moonplot.plot()
+    .title("ARR Growth")
+    .from_df(df, x="quarter", y="arr")
+  assert_true(@moonplot.svg(p).contains("ARR Growth"))
+}</pre>
+        </article>
+
+        <article class="bi-sec" id="p-3d">
+          <span class="bi-tag">RECIPE 03</span>
+          <h2 data-en="3D Response Topology to moonsurf Frame" data-zh="三维响应曲面编译为 moonsurf 渲染帧">3D Response Topology to moonsurf Frame</h2>
+          <p data-en="surface3d populates both a hardware Pass3D mesh and an isometric painter-ordered 2D projection." data-zh="surface3d 同时生成硬件 Pass3D 网格与按画家算法深度排序的二维等轴矢量投影。"><code>surface3d</code> populates both a hardware <code>Pass3D</code> mesh and an isometric painter-ordered 2D projection.</p>
+          <pre class="code-panel" data-lang="mbt">test {
+  let z = [1.0, 2.0, 1.5, 2.0, 4.5, 2.5, 1.5, 2.5, 1.8]
+  let surf = @moonplot.surface3d(3, 3, z, title="Yield Ridge")
+  let frame = surf.to_frame(width=420.0, height=240.0)
+  assert_true(@svg.render(frame).contains("&lt;svg"))
+}</pre>
+        </article>
+      </div>
+    </div>
+
+    <footer class="bi-footer">
+      <span>moonplot · Apache-2.0</span>
+      <div class="bi-footer-links">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

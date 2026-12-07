@@ -1,5 +1,6 @@
 import {
   "moonbitstack/moonmath",
   "moonbitstack/moonplot/spec",
+  "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec" @surf,
 }

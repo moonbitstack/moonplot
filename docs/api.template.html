@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spec API — moonplot</title>
+  <meta name="description" content="Complete public API index for moonplot generated from pkg.generated.mbti." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/observatory.css" />
+  <script src="./scripts/observatory.js"></script>
+</head>
+<body>
+  <header class="bi-ribbon">
+    <div class="bi-ribbon-inner">
+      <a class="bi-brand" href="./" aria-label="moonplot home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="bi-brand-name">moonplot</span>
+        <span class="bi-brand-badge">BI · MOONSURF</span>
+      </a>
+      <nav class="bi-nav" aria-label="Primary">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+        <a href="./api.html" aria-current="page" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      </nav>
+      <div class="bi-ctls">
+        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
+          <span id="bi-theme-label">Auto</span>
+        </button>
+        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
+          <div class="bi-pop-grid">
+            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
+            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
+            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
+          </div>
+          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
+        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bi-canvas">
+    <section class="bi-sec">
+      <span class="bi-tag">v<!-- VERSION --> · <!-- PKG_COUNT --> PACKAGES · <!-- ITEM_COUNT --> DECLARATIONS</span>
+      <h1 style="margin:0 0 0.45rem;font-size:2rem" data-en="Public Spec &amp; Grammar API" data-zh="公开图形语法接口索引">Public Spec &amp; Grammar API</h1>
+      <p style="margin:0;color:var(--bi-ink-soft)" data-en="Generated directly from pkg.generated.mbti and MoonBit /// documentation." data-zh="由各子包 pkg.generated.mbti 与源码 /// 文档注释直接生成。">Generated directly from <code>pkg.generated.mbti</code> and MoonBit <code>///</code> documentation.</p>
+    </section>
+
+    <div class="bi-doc-grid">
+      <aside class="bi-toc" aria-label="Packages">
+        <h4 data-en="Packages" data-zh="包索引">Packages</h4>
+        <!-- PKG_NAV -->
+      </aside>
+
+      <div>
+        <input class="bi-search" id="bi-search" type="search" placeholder="Filter types, geoms, scales, or themes..." data-placeholder-en="Filter types, geoms, scales, or themes..." data-placeholder-zh="筛选图层、坐标尺度、主题或渲染函数..." aria-label="Filter declarations" />
+<!-- GENERATED_API -->
+      </div>
+    </div>
+
+    <footer class="bi-footer">
+      <span>moonplot · Apache-2.0</span>
+      <div class="bi-footer-links">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

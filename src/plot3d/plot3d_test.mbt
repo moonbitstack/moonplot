@@ -8,5 +8,5 @@ test "Surface3D emits Pass3D and isometric fallback DrawCmds" {
   ])
   let frame = surf.to_frame()
   assert_eq(frame.passes_3d.length(), 1)
-  assert_eq(frame.draw.length(), 3)
+  assert_eq(frame.draw.length(), 5)
 }

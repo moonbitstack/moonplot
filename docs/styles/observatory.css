@@ -1,0 +1,703 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bi-bg: #eef2f7;
+  --bi-cell: #ffffff;
+  --bi-cell-sub: #f7f9fc;
+  --bi-line: #d6dfeb;
+  --bi-line-strong: #94a3b8;
+  --bi-ink: #0f172a;
+  --bi-ink-soft: #475569;
+  --bi-ink-faint: #64748b;
+  --bi-primary: #2563eb;
+  --bi-teal: #0d9488;
+  --bi-amber: #d97706;
+  --bi-code-bg: #0b111d;
+  --bi-code-ink: #e2e8f0;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-resolved-theme="dark"] {
+  --bi-bg: #080c13;
+  --bi-cell: #101622;
+  --bi-cell-sub: #0c111b;
+  --bi-line: #1f2b3e;
+  --bi-line-strong: #3b4d68;
+  --bi-ink: #f1f5f9;
+  --bi-ink-soft: #94a3b8;
+  --bi-ink-faint: #64748b;
+  --bi-primary: #38bdf8;
+  --bi-teal: #2dd4bf;
+  --bi-amber: #fbbf24;
+  --bi-code-bg: #06090f;
+  --bi-code-ink: #e2e8f0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html, button, input, textarea, select {
+  font-variant-ligatures: no-contextual;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar { width: 8px; height: 8px; }
+  html::-webkit-scrollbar-track { background: transparent; }
+  html::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    background-clip: content-box;
+    background-color: color-mix(in srgb, var(--bi-ink) 30%, transparent);
+  }
+  html.at-top::-webkit-scrollbar-thumb { background-color: transparent; }
+  pre::-webkit-scrollbar { width: 6px; height: 6px; }
+  pre::-webkit-scrollbar-track { background: transparent; }
+  pre::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--bi-primary) 45%, transparent);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--bi-ink) 30%, transparent) transparent;
+  }
+  html.at-top { scrollbar-color: transparent transparent; }
+}
+
+html {
+  background: var(--bi-bg);
+  color: var(--bi-ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bi-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bi-ribbon,
+.bi-tag,
+.bi-btn,
+.slicer-btn,
+.kpi-lbl {
+  user-select: none;
+}
+
+/* Executive BI Top Command Ribbon */
+.bi-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bi-cell) 93%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.bi-ribbon-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.58rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bi-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bi-brand img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.bi-brand-name {
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+}
+
+.bi-brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.42rem;
+  background: var(--bi-cell-sub);
+  border: 1px solid var(--bi-line);
+  color: var(--bi-primary);
+}
+
+.bi-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.bi-nav a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bi-ink-soft);
+  padding: 0.28rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.bi-nav a:hover,
+.bi-nav a[aria-current="page"] {
+  color: var(--bi-ink);
+  border-bottom-color: var(--bi-primary);
+}
+
+.bi-ctls {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  position: relative;
+}
+
+.bi-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--bi-cell-sub);
+  color: var(--bi-ink);
+  border: 1px solid var(--bi-line);
+  padding: calc(0.28rem + 0.04em) 0.58rem calc(0.28rem - 0.04em);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bi-btn:hover,
+.bi-btn.is-active {
+  border-color: var(--bi-primary);
+  color: var(--bi-primary);
+}
+
+.bi-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bi-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: 240px;
+  background: var(--bi-cell);
+  border: 1px solid var(--bi-line-strong);
+  padding: 0.8rem;
+  display: none;
+  z-index: 60;
+}
+
+.bi-pop.is-open {
+  display: block;
+}
+
+.bi-pop-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bi-ink-faint);
+  margin-bottom: 0.38rem;
+}
+
+.bi-pop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.32rem;
+  margin-bottom: 0.65rem;
+}
+
+.bi-opt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.32rem 0.4rem;
+  background: var(--bi-cell-sub);
+  color: var(--bi-ink-soft);
+  border: 1px solid var(--bi-line);
+  cursor: pointer;
+}
+
+.bi-opt[aria-pressed="true"] {
+  background: var(--bi-primary);
+  color: #ffffff;
+  border-color: var(--bi-primary);
+}
+
+html[data-resolved-theme="dark"] .bi-opt[aria-pressed="true"] {
+  color: #06090f;
+}
+
+.bi-tz {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.32rem 0.4rem;
+  background: var(--bi-cell-sub);
+  color: var(--bi-ink);
+  border: 1px solid var(--bi-line);
+}
+
+/* Main Observatory Sheet — Seamless 1px Hairline Bento Matrix */
+.bi-canvas {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.bento-frame {
+  border: 1px solid var(--bi-line);
+  background: var(--bi-line);
+  display: grid;
+  gap: 1px;
+}
+
+.bento-frame > * {
+  min-width: 0;
+  background: var(--bi-cell);
+}
+
+/* Briefing & Cohort Slicer Row */
+.bi-hero-matrix {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+}
+
+.bi-brief-cell {
+  padding: 1.9rem 2rem;
+}
+
+.bi-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bi-primary);
+  margin-bottom: 0.55rem;
+}
+
+.bi-h1 {
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.13;
+  margin: 0 0 0.75rem;
+}
+
+.bi-lede {
+  margin: 0 0 1.25rem;
+  color: var(--bi-ink-soft);
+  max-width: 650px;
+}
+
+.bi-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--bi-cell-sub);
+  border: 1px solid var(--bi-line);
+  max-width: 100%;
+}
+
+.bi-install code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.bi-slicer-cell {
+  padding: 1.65rem 1.75rem;
+  background: var(--bi-cell-sub);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.slicer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.slicer-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.54rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--bi-cell);
+  color: var(--bi-ink-soft);
+  border: 1px solid var(--bi-line);
+  cursor: pointer;
+  text-align: left;
+}
+
+.slicer-btn:hover {
+  color: var(--bi-ink);
+  border-color: var(--bi-line-strong);
+}
+
+.slicer-btn.is-active {
+  background: var(--bi-primary);
+  color: #ffffff;
+  border-color: var(--bi-primary);
+  font-weight: 600;
+}
+
+html[data-resolved-theme="dark"] .slicer-btn.is-active {
+  color: #070b12;
+}
+
+.slicer-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--bi-ink-faint);
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--bi-line);
+}
+
+/* 4-Cell Zero-Gap KPI Strip */
+.bi-kpi-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 0;
+}
+
+.kpi-cell {
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--bi-ink-faint);
+}
+
+.kpi-delta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--bi-teal);
+  padding: 0.08rem 0.38rem;
+  background: color-mix(in srgb, var(--bi-teal) 13%, transparent);
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kpi-sub {
+  font-size: 0.76rem;
+  color: var(--bi-ink-faint);
+}
+
+/* 2x2 Live Multi-Chart BI Matrix */
+.bi-chart-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0;
+}
+
+.chart-cell {
+  padding: 1.15rem 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--bi-line);
+  padding-bottom: 0.5rem;
+}
+
+.chart-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.chart-api {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--bi-primary);
+}
+
+.svg-slot {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-slot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* TTY Projection Strip */
+.tty-strip {
+  border: 1px solid var(--bi-line);
+  border-top: 0;
+  background: var(--bi-cell-sub);
+  padding: 1.1rem 1.4rem;
+}
+
+.tty-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.code-panel {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--bi-code-bg);
+  color: var(--bi-code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  line-height: 1.42;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* 4-Package Architecture Matrix */
+.bi-pkg-strip {
+  margin-top: 1.6rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pkg-cell {
+  padding: 1.25rem 1.35rem;
+}
+
+.pkg-cell h3 {
+  font-size: 0.98rem;
+  margin: 0 0 0.4rem;
+}
+
+.pkg-cell p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--bi-ink-soft);
+}
+
+p code, li code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background: var(--bi-cell-sub);
+  border: 1px solid var(--bi-line);
+  padding: 0.06em 0.3em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Guide & API Split Layout */
+.bi-doc-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+  align-items: start;
+}
+
+.bi-doc-grid > * {
+  min-width: 0;
+}
+
+.bi-toc {
+  position: sticky;
+  top: 4.3rem;
+  background: var(--bi-cell);
+  border: 1px solid var(--bi-line);
+  padding: 1rem;
+}
+
+.bi-toc h4 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bi-primary);
+  margin: 0 0 0.55rem;
+}
+
+.bi-toc a {
+  display: block;
+  padding: 0.3rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--bi-ink-soft);
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.bi-toc a:last-child {
+  border-bottom: 0;
+}
+
+.bi-sec {
+  background: var(--bi-cell);
+  border: 1px solid var(--bi-line);
+  padding: 1.45rem 1.65rem;
+  margin-bottom: 1.2rem;
+  min-width: 0;
+}
+
+.bi-sec h2 {
+  font-size: 1.24rem;
+  margin: 0 0 0.48rem;
+}
+
+.bi-search {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--bi-cell);
+  color: var(--bi-ink);
+  border: 1px solid var(--bi-line-strong);
+  margin-bottom: 1.15rem;
+}
+
+.decl-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.decl-row:last-child {
+  border-bottom: 0;
+}
+
+.decl-sig {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--bi-cell-sub);
+  border: 1px solid var(--bi-line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.decl-doc {
+  margin: 0.4rem 0 0;
+  color: var(--bi-ink-soft);
+  font-size: 0.88rem;
+}
+
+.bi-footer {
+  margin-top: 2.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--bi-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--bi-ink-faint);
+}
+
+.bi-footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+@media (width <= 980px) {
+  .bi-hero-matrix,
+  .bi-chart-grid,
+  .bi-doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bi-kpi-strip,
+  .bi-pkg-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bi-toc {
+    position: static;
+  }
+}
+
+@media (width <= 660px) {
+  .bi-ribbon-inner {
+    padding: 0.55rem 0.9rem;
+    flex-wrap: wrap;
+  }
+  .bi-brand-badge {
+    display: none;
+  }
+  .bi-nav {
+    order: 3;
+    width: 100%;
+    gap: 1.1rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--bi-line);
+  }
+  .bi-canvas {
+    padding: 1rem 0.85rem 2.8rem;
+  }
+  .bi-kpi-strip,
+  .bi-pkg-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bi-brief-cell,
+  .bi-slicer-cell,
+  .chart-cell,
+  .bi-sec {
+    padding: 1.1rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

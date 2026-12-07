@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spec API — moonplot</title>
+  <meta name="description" content="Complete public API index for moonplot generated from pkg.generated.mbti." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/observatory.css" />
+  <script src="./scripts/observatory.js"></script>
+</head>
+<body>
+  <header class="bi-ribbon">
+    <div class="bi-ribbon-inner">
+      <a class="bi-brand" href="./" aria-label="moonplot home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="bi-brand-name">moonplot</span>
+        <span class="bi-brand-badge">BI · MOONSURF</span>
+      </a>
+      <nav class="bi-nav" aria-label="Primary">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+        <a href="./api.html" aria-current="page" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      </nav>
+      <div class="bi-ctls">
+        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
+          <span id="bi-theme-label">Auto</span>
+        </button>
+        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
+          <div class="bi-pop-grid">
+            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
+            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
+            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
+          </div>
+          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
+        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bi-canvas">
+    <section class="bi-sec">
+      <span class="bi-tag">v0.0.1 · 5 PACKAGES · 33 DECLARATIONS</span>
+      <h1 style="margin:0 0 0.45rem;font-size:2rem" data-en="Public Spec &amp; Grammar API" data-zh="公开图形语法接口索引">Public Spec &amp; Grammar API</h1>
+      <p style="margin:0;color:var(--bi-ink-soft)" data-en="Generated directly from pkg.generated.mbti and MoonBit /// documentation." data-zh="由各子包 pkg.generated.mbti 与源码 /// 文档注释直接生成。">Generated directly from <code>pkg.generated.mbti</code> and MoonBit <code>///</code> documentation.</p>
+    </section>
+
+    <div class="bi-doc-grid">
+      <aside class="bi-toc" aria-label="Packages">
+        <h4 data-en="Packages" data-zh="包索引">Packages</h4>
+        <a href="#pkg-grammar">moonplot/grammar <small>(15)</small></a>
+        <a href="#pkg-root">moonplot <small>(4)</small></a>
+        <a href="#pkg-plot3d">moonplot/plot3d <small>(3)</small></a>
+        <a href="#pkg-render">moonplot/render <small>(3)</small></a>
+        <a href="#pkg-spec">moonplot/spec <small>(8)</small></a>
+      </aside>
+
+      <div>
+        <input class="bi-search" id="bi-search" type="search" placeholder="Filter types, geoms, scales, or themes..." data-placeholder-en="Filter types, geoms, scales, or themes..." data-placeholder-zh="筛选图层、坐标尺度、主题或渲染函数..." aria-label="Filter declarations" />
+        <section class="bi-sec" data-pkg="moonbitstack/moonplot/grammar" id="pkg-grammar">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">moonbitstack/moonplot/grammar</h2><span class="bi-tag" style="margin:0">15 items</span></div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub struct Plot {
+  mut title_text : String
+  mut subtitle_text : String
+  mut x_lbl : String
+  mut y_lbl : String
+  mut x_sc : @spec.Scale
+  mut y_sc : @spec.Scale
+  mut th : @spec.PlotTheme
+  items : Array[@spec.Series]
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String?) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Append a series directly from a `moondata` `DataFrame`.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+            <p class="decl-doc">Add a filled area series.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+            <p class="decl-doc">Add a categorical bar series.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+            <p class="decl-doc">Add a binned histogram series from raw samples.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, width? : Double) -&gt; Self</pre>
+            <p class="decl-doc">Add a line series.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, radius? : Double) -&gt; Self</pre>
+            <p class="decl-doc">Add a scatter series.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::new(theme? : @spec.PlotTheme) -&gt; Self</pre>
+            <p class="decl-doc">Create an empty `Plot` builder.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::scales(Self, x? : @spec.Scale, y? : @spec.Scale) -&gt; Self</pre>
+            <p class="decl-doc">Set X and Y axis scales.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::spec(Self) -&gt; @spec.PlotSpec</pre>
+            <p class="decl-doc">Freeze the builder into an immutable `@spec.PlotSpec`.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::subtitle(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">Set the chart subtitle.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::theme(Self, @spec.PlotTheme) -&gt; Self</pre>
+            <p class="decl-doc">Override the plot theme.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::title(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">Set the chart title.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::x_label(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">Set the X-axis label.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Plot::y_label(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">Set the Y-axis label.</p>
+          </div>
+        </section>
+        <section class="bi-sec" data-pkg="moonbitstack/moonplot" id="pkg-root">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">moonbitstack/moonplot</h2><span class="bi-tag" style="margin:0">4 items</span></div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn plot(theme? : @spec.PlotTheme) -&gt; @grammar.Plot</pre>
+            <p class="decl-doc">Create a fluent `Plot` builder.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn surface3d(Int32, Int32, Array[Double], title? : String) -&gt; @plot3d.Surface3D</pre>
+            <p class="decl-doc">Construct a 3D surface plot.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn svg(@grammar.Plot, width? : Double, height? : Double) -&gt; String</pre>
+            <p class="decl-doc">Render a `Plot` directly to SVG.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn tty(@grammar.Plot, cols? : Int32, rows? : Int32) -&gt; String</pre>
+            <p class="decl-doc">Render a `Plot` directly to ANSI terminal cells.</p>
+          </div>
+        </section>
+        <section class="bi-sec" data-pkg="moonbitstack/moonplot/plot3d" id="pkg-plot3d">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">moonbitstack/moonplot/plot3d</h2><span class="bi-tag" style="margin:0">3 items</span></div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Surface3D {
+  title : String
+  rows : Int32
+  cols : Int32
+  heights : Array[Double]
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Surface3D::new(Int32, Int32, Array[Double], title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -&gt; Self</pre>
+            <p class="decl-doc">Build a `Surface3D` specification.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn Surface3D::to_frame(Self, width? : Double, height? : Double) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
+            <p class="decl-doc">Render the 3D surface to a `moonsurf.Frame` containing a `Pass3D` slot and painter-sorted isometric quads.</p>
+          </div>
+        </section>
+        <section class="bi-sec" data-pkg="moonbitstack/moonplot/render" id="pkg-render">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">moonbitstack/moonplot/render</h2><span class="bi-tag" style="margin:0">3 items</span></div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn render_frame(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double, cols? : Int32, rows? : Int32) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
+            <p class="decl-doc">Compile a `@spec.PlotSpec` into a `moonsurf` `Frame`.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn to_svg(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -&gt; String</pre>
+            <p class="decl-doc">Render a `@spec.PlotSpec` directly to an SVG string via `moonsurf/svg`.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn to_tty(@moonbitstack/moonplot/spec.PlotSpec, cols? : Int32, rows? : Int32) -&gt; String</pre>
+            <p class="decl-doc">Render a `@spec.PlotSpec` to ANSI terminal output via `moonsurf/tty`.</p>
+          </div>
+        </section>
+        <section class="bi-sec" data-pkg="moonbitstack/moonplot/spec" id="pkg-spec">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">moonbitstack/moonplot/spec</h2><span class="bi-tag" style="margin:0">8 items</span></div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn nice_ticks(Double, Double, count? : Int32) -&gt; Array[Double]</pre>
+            <p class="decl-doc">Compute clean, human-readable axis tick values covering `[lo, hi]`.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) enum GeomKind {
+  Line
+  Scatter
+  Bar
+  Area
+  Histogram
+  Heatmap
+  BoxPlot
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) struct PlotSpec {
+  title : String
+  subtitle : String
+  x_label : String
+  y_label : String
+  x_scale : Scale
+  y_scale : Scale
+  theme : PlotTheme
+  series : Array[Series]
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) struct PlotTheme {
+  background : @moonrgba.Color
+  panel : @moonrgba.Color
+  grid : @moonrgba.Color
+  axis : @moonrgba.Color
+  text : @moonrgba.Color
+  palette : Array[@moonrgba.Color]
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn PlotTheme::dark() -&gt; Self</pre>
+            <p class="decl-doc">Dark chart theme.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub fn PlotTheme::light() -&gt; Self</pre>
+            <p class="decl-doc">Light chart theme.</p>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Scale {
+  Linear
+  Log
+  Ordinal
+}</pre>
+          </div>
+          <div class="decl-row">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Series {
+  name : String
+  kind : GeomKind
+  xs : Array[Double]
+  ys : Array[Double]
+  labels : Array[String]
+  color : @moonrgba.Color?
+  stroke_width : Double
+  point_radius : Double
+}</pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="bi-footer">
+      <span>moonplot · Apache-2.0</span>
+      <div class="bi-footer-links">
+        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
+        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
