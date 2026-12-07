@@ -2,6 +2,8 @@ import {
   "moonbitstack/moonplot",
   "moonbitstack/moonplot/plot3d",
   "moonbitstack/moonplot/spec",
+  "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonplot/render",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/svg",
 }

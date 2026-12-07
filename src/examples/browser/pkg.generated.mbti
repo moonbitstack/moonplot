@@ -2,7 +2,11 @@
 package "moonbitstack/moonplot/examples/browser"
 
 // Values
-pub fn render_bi_deck(String, Bool) -> String
+pub fn render_deck(String, Bool, String, String, Double, Double, Double, Double) -> String
+
+pub fn render_drill(String, Int32, Bool, Double, Double) -> String
+
+pub fn render_recipe(String, Bool, Double, Double) -> String
 
 // Errors
 
