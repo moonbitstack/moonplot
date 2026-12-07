@@ -1,0 +1,84 @@
+/* Executive BI Dashboard Theme */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #dbe3ee;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --c1: #2563eb;
+  --c2: #10b981;
+  --c3: #f59e0b;
+  --c4: #ec4899;
+}
+
+:root[data-resolved-theme="dark"] {
+  --bg: #0b111e;
+  --surface: #121b2e;
+  --surface-alt: #18243c;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #23334f;
+  --accent: #38bdf8;
+  --accent-ink: #0b111e;
+}
+
+* { box-sizing: border-box; }
+html, button, input, textarea, select { font-variant-ligatures: no-contextual; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55; overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--line) var(--bg); }
+}
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 18px 18px 64px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 18px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
+.brand img { width: 32px; height: 32px; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink);
+  border-radius: 8px; padding: 6px 11px; font-size: 13px; cursor: pointer;
+}
+.pill[aria-pressed="true"], .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.bi-head {
+  margin-top: 18px; padding: 20px 22px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+}
+.bi-head h1 { margin: 0 0 4px; font-size: 28px; }
+.bi-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.kpi-row { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.kpi {
+  min-width: 0; padding: 16px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); border-top: 3px solid var(--accent);
+}
+.kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.kpi .val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+.chart-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.chart-card { min-width: 0; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.chart-card h3 { margin: 0 0 10px; font-size: 15px; }
+
+.api-card { margin-top: 18px; padding: 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.api-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.api-search { flex: 1 1 220px; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); color: var(--ink); }
+.api-list { display: grid; gap: 8px; }
+.api-item { min-width: 0; padding: 9px 12px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--line); font-size: 13px; }
+.api-kind { font-weight: 700; color: var(--accent); margin-right: 8px; }
+pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }

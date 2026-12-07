@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moonplot</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="moonplot" />
+        <span>moonplot</span>
+      </a>
+      <div class="controls">
+        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
+        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
+        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
+        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
+        <button class="pill" data-lang-btn="zh">中文</button>
+        <button class="pill" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <section class="bi-head">
+      <div>
+        <h1>moonplot</h1>
+        <p data-zh="ggplot2 图形语法 2D/3D 数据可视化引擎：直连 moondata 数据框与 moonsurf 帧（SVG / TTY / Canvas / DOM / Native）。" data-en="Grammar-of-graphics 2D/3D data visualization for MoonBit on moondata & moonsurf.">ggplot2 图形语法 2D/3D 数据可视化引擎：直连 moondata 数据框与 moonsurf 帧（SVG / TTY / Canvas / DOM / Native）。</p>
+      </div>
+      <div>
+        <button class="pill active" data-dataset="train">Train Curve</button>
+        <button class="pill" data-dataset="revenue">Q1-Q4 BI</button>
+      </div>
+    </section>
+
+    <section class="kpi-row">
+      <div class="kpi"><div class="lbl" data-zh="版本" data-en="Version">版本</div><div class="val" id="mod-version">-</div></div>
+      <div class="kpi"><div class="lbl" data-zh="子包" data-en="Packages">子包</div><div class="val" id="pkg-count">-</div></div>
+      <div class="kpi"><div class="lbl" data-zh="公开项" data-en="API Symbols">公开项</div><div class="val" id="api-count">-</div></div>
+      <div class="kpi"><div class="lbl" data-zh="导出格式" data-en="Backends">导出格式</div><div class="val">SVG / TTY / 3D</div></div>
+    </section>
+
+    <section class="chart-grid">
+      <article class="chart-card">
+        <h3 data-zh="折线与面积趋势 (geom_line / geom_area)" data-en="Line & Area Trend">折线与面积趋势 (geom_line / geom_area)</h3>
+        <svg viewBox="0 0 300 130" width="100%" height="130">
+          <path id="bi-area" d="M20 110 L90 70 L160 85 L230 40 L280 28 L280 110 Z" fill="rgba(37,99,235,0.18)"/>
+          <path id="bi-line" d="M20 110 L90 70 L160 85 L230 40 L280 28" fill="none" stroke="var(--c1)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </article>
+      <article class="chart-card">
+        <h3 data-zh="分类柱状与 3D 等轴曲面 (geom_bar / Pass3D)" data-en="Bar & 3D Isometric Pass3D">分类柱状与 3D 等轴曲面 (geom_bar / Pass3D)</h3>
+        <svg viewBox="0 0 300 130" width="100%" height="130">
+          <rect x="28" y="64" width="32" height="46" rx="4" fill="var(--c1)"/>
+          <rect x="82" y="42" width="32" height="68" rx="4" fill="var(--c2)"/>
+          <rect x="136" y="54" width="32" height="56" rx="4" fill="var(--c3)"/>
+          <rect x="190" y="28" width="32" height="82" rx="4" fill="var(--c4)"/>
+          <path d="M240 92 L262 76 L284 92 L262 108 Z" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        </svg>
+      </article>
+    </section>
+
+    <section class="api-card">
+      <h2 style="margin-top:0;" data-zh="API 索引" data-en="API Reference">API 索引</h2>
+      <div class="api-controls">
+        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+      </div>
+      <div id="api-list" class="api-list"></div>
+    </section>
+  </div>
+  <script>
+    window.initWorkshop = () => {
+      const line = document.getElementById("bi-line");
+      const area = document.getElementById("bi-area");
+      document.querySelectorAll("[data-dataset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-dataset]").forEach((b) => b.classList.toggle("active", b === btn));
+          if (btn.dataset.dataset === "revenue") {
+            line.setAttribute("d", "M20 96 L90 62 L160 44 L230 32 L280 18");
+            area.setAttribute("d", "M20 96 L90 62 L160 44 L230 32 L280 18 L280 110 L20 110 Z");
+          } else {
+            line.setAttribute("d", "M20 110 L90 70 L160 85 L230 40 L280 28");
+            area.setAttribute("d", "M20 110 L90 70 L160 85 L230 40 L280 28 L280 110 Z");
+          }
+        });
+      });
+    };
+  </script>
+  <script src="./scripts/site.js"></script>
+</body>
+</html>
