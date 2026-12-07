@@ -75,6 +75,17 @@ def parse_mbti(mbti_path: pathlib.Path):
     return entries
 
 
+def kind_of(signature: str) -> str:
+    """The badge: the first structural word of a declaration."""
+    head = signature.split("(")[0]
+    for word in ("struct", "enum", "suberror", "trait", "typealias", "let", "fn"):
+        if re.search(rf"\b{word}\b", head):
+            return "type" if word == "typealias" else word
+    if head.startswith("pub impl"):
+        return "impl"
+    return "value"
+
+
 def main():
     mod_name, version = read_meta()
     src = ROOT / "src"
@@ -89,29 +100,41 @@ def main():
         entries = parse_mbti(mbti)
         packages.append((pkg_name, slug, entries, docs))
 
+    packages.sort(key=lambda p: (p[0] != mod_name, p[0]))
     total_items = sum(len(e) for _, _, e, _ in packages)
-    nav_html = "\n        ".join(
-        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])} <small>({len(entries)})</small></a>'
-        for pkg_name, slug, entries, _ in packages
+
+    chips = "\n      ".join(
+        f'<button class="pkg-chip" type="button" data-pkg-filter="{html.escape(pkg_name)}" aria-pressed="false">'
+        f'<span>{html.escape(pkg_name.split("/")[-1])}</span>'
+        f"<i>{len(entries)}</i></button>"
+        for pkg_name, _, entries, _ in packages
     )
 
-    sec_parts = []
+    sections = []
     for pkg_name, slug, entries, docs in packages:
         rows = []
         for item in entries:
-            sig = html.escape("\n".join(item["lines"]), quote=False)
+            sig = "\n".join(item["lines"])
+            kind = kind_of(sig)
             doc = docs.get(item["key"], "")
-            doc_html = f'\n            <p class="decl-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
-            rows.append(
-                f'          <div class="decl-row">\n'
-                f'            <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
-                f"          </div>"
+            doc_html = (
+                f'<p class="decl__doc">{html.escape(doc, quote=False)}</p>'
+                if doc
+                else '<p class="decl__doc"></p>'
             )
-        sec_parts.append(
-            f'        <section class="bi-sec" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
-            f'          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bi-line);padding-bottom:0.5rem;margin-bottom:0.75rem"><h2 style="margin:0;font-size:1.06rem">{html.escape(pkg_name)}</h2><span class="bi-tag" style="margin:0">{len(entries)} items</span></div>\n'
-            + "\n".join(rows)
-            + "\n        </section>"
+            rows.append(
+                f'        <div class="decl" data-decl="{html.escape(item["key"], quote=True)}" data-kind="{kind}">\n'
+                f'          <span class="decl__kind">{kind}</span>\n'
+                f'          <pre class="decl__sig" data-nocheck>{html.escape(sig, quote=False)}</pre>\n'
+                f'          <div>{doc_html}<button class="decl__copy" type="button" data-copy-sig>Copy</button></div>\n'
+                f"        </div>"
+            )
+        sections.append(
+            f'    <section class="pkg" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
+            f'      <div class="pkg__head">\n'
+            f'        <h2>{html.escape(pkg_name)}</h2>\n'
+            f'        <span>{len(entries)} <span data-en="declarations" data-zh="条声明">declarations</span></span>\n'
+            f"      </div>\n" + "\n".join(rows) + "\n    </section>"
         )
 
     tpl = TEMPLATE.read_text(encoding="utf-8")
@@ -119,8 +142,8 @@ def main():
         tpl.replace("<!-- VERSION -->", version)
         .replace("<!-- PKG_COUNT -->", str(len(packages)))
         .replace("<!-- ITEM_COUNT -->", str(total_items))
-        .replace("<!-- PKG_NAV -->", nav_html)
-        .replace("<!-- GENERATED_API -->", "\n".join(sec_parts))
+        .replace("<!-- PKG_CHIPS -->", chips)
+        .replace("<!-- GENERATED_API -->", "\n".join(sections))
     )
     OUT.write_text(out, encoding="utf-8", newline="\n")
 

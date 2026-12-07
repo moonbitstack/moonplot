@@ -1,119 +1,318 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Playbook — moonplot</title>
-  <meta name="description" content="Verified MoonBit usage recipes for moonplot: layered 2D grammar of graphics, moondata DataFrame binding, TTY output, and 3D surfaces." />
-  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/observatory.css" />
-  <script src="./scripts/observatory.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Playbook — moonplot</title>
+<meta name="description" content="Seven verified recipes for moonplot: layered geoms, ordinal bars, DataFrame binding, dispersion, terminal cells and isometric surfaces." />
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+<link rel="stylesheet" href="./styles/plate.css" />
+<script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <header class="bi-ribbon">
-    <div class="bi-ribbon-inner">
-      <a class="bi-brand" href="./" aria-label="moonplot home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="bi-brand-name">moonplot</span>
-        <span class="bi-brand-badge">BI · MOONSURF</span>
+
+<div class="plate" aria-hidden="true">
+  <div class="plate__frame"></div>
+  <div class="plate__margin plate__margin--l">
+    <div class="plate__ticks" data-ticks></div>
+    <div class="plate__rail"><b>moonplot</b><span>playbook</span></div>
+  </div>
+  <div class="plate__margin plate__margin--r">
+    <div class="plate__ticks" data-ticks></div>
+  </div>
+  <div class="plate__marks"><span></span><span></span><span></span><span></span></div>
+</div>
+
+<div class="sheet">
+
+  <header class="mast" id="mast">
+    <div class="mast__micro">
+      <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
+      <span class="tag"><span data-en="Playbook &middot; " data-zh="绘图手册 &middot; ">Playbook &middot; </span>02 &middot; <span data-en="every block type-checked in CI" data-zh="全部代码块由 CI 校验">every block type-checked in CI</span></span>
+    </div>
+    <div class="mast__row">
+      <a class="brand" href="./" aria-label="moonplot home">
+        <img class="brand__logo" src="./assets/logo.svg" alt="" width="40" height="40" />
+        <span class="brand__text">
+          <span class="brand__name">moonplot</span>
+          <span class="brand__sub" data-en="Grammar of graphics" data-zh="图形语法">Grammar of graphics</span>
+        </span>
       </a>
-      <nav class="bi-nav" aria-label="Primary">
-        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
-        <a href="./guide.html" aria-current="page" data-en="Playbook" data-zh="绘图手册">Playbook</a>
-        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./"><i>01</i><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="./guide.html" aria-current="page"><i>02</i><span data-en="Playbook" data-zh="绘图手册">Playbook</span></a>
+        <a href="./api.html"><i>03</i><span data-en="Catalog" data-zh="接口目录">Catalog</span></a>
       </nav>
-      <div class="bi-ctls">
-        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
-          <span id="bi-theme-label">Auto</span>
-        </button>
-        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
-          <div class="bi-pop-grid">
-            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
-            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
-            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
-          </div>
-          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+      <div class="keys">
+        <div class="switch" id="theme-switch" role="group" aria-label="Display mode">
+          <span class="switch__glider" data-glider></span>
+          <button type="button" data-theme-opt="system" aria-pressed="true" title="Follow the system"><span data-en="Auto" data-zh="随系统">Auto</span></button>
+          <button type="button" data-theme-opt="light" aria-pressed="false" title="Daylight plate"><span data-en="Day" data-zh="日间">Day</span></button>
+          <button type="button" data-theme-opt="dark" aria-pressed="false" title="Night plate"><span data-en="Night" data-zh="夜间">Night</span></button>
+          <button type="button" data-theme-opt="scheduled" aria-pressed="false" title="Switch at 07:00 and 19:00"><span data-en="Timed" data-zh="定时">Timed</span></button>
         </div>
-        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
-        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+        <button class="key key--cycle" type="button" id="theme-cycle" aria-label="Cycle display mode" title="Cycle display mode">
+          <span id="cycle-label">AU</span>
+        </button>
+        <button class="key" type="button" id="setup-trigger" aria-expanded="false" aria-controls="setup">
+          <span class="key__full" id="tz-label">TZ</span>
+          <span class="key__short">TZ</span>
+        </button>
+        <button class="key" type="button" id="lang-toggle">中文</button>
+        <a class="key key--icon" href="https://github.com/moonbitstack/moonplot" aria-label="Source on GitHub" title="Source">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+        <div class="mast__setup" id="setup" role="dialog" aria-label="Setup">
+          <div class="setup__label" data-en="Clock / timezone" data-zh="时钟 / 时区">Clock / timezone</div>
+          <select class="setup__tz" id="tz-select" aria-label="Timezone"></select>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="bi-canvas">
-    <section class="bi-sec">
-      <span class="bi-tag" data-en="VERIFIED GRAMMAR RECIPES" data-zh="CI 实编校验手册">VERIFIED GRAMMAR RECIPES</span>
-      <h1 style="margin:0 0 0.45rem;font-size:2rem" data-en="Visualization Playbook" data-zh="商业与科学绘图实战手册">Visualization Playbook</h1>
-      <p style="margin:0;color:var(--bi-ink-soft)" data-en="Every MoonBit snippet below is type-checked against moonplot across all four targets in CI." data-zh="以下每段 MoonBit 示例均在 CI 中对四个编译目标逐段完成类型检查。">Every MoonBit snippet below is type-checked against <code>moonplot</code> across all four targets in CI.</p>
-    </section>
+  <main>
 
-    <div class="bi-doc-grid">
-      <aside class="bi-toc" aria-label="Sections">
-        <h4 data-en="Playbook" data-zh="章节目录">Playbook</h4>
-        <a href="#p-layers" data-en="Layered SVG &amp; TTY" data-zh="多图层叠加与终端输出">Layered SVG &amp; TTY</a>
-        <a href="#p-df" data-en="DataFrame Binding" data-zh="数据框列直连">DataFrame Binding</a>
-        <a href="#p-3d" data-en="3D Isometric Surface" data-zh="三维响应曲面">3D Isometric Surface</a>
-      </aside>
-
+    <div class="doc-head">
       <div>
-        <article class="bi-sec" id="p-layers">
-          <span class="bi-tag">RECIPE 01</span>
-          <h2 data-en="Layered Area, Line &amp; Dual SVG/TTY Emission" data-zh="面积与折线叠加及 SVG / TTY 双路直出">Layered Area, Line &amp; Dual SVG/TTY Emission</h2>
-          <p data-en="Build a multi-series Plot once and project it to standalone vector SVG or headless ANSI terminal cells." data-zh="构造一次多序列 Plot 实例，即可同时输出独立矢量 SVG 与无头终端字符图。">Build a multi-series <code>Plot</code> once and project it to standalone vector SVG or headless ANSI terminal cells.</p>
-          <pre class="code-panel" style="margin-bottom:0.8rem" data-nocheck>moon add moonbitstack/moonplot</pre>
-          <pre class="code-panel" data-lang="mbt">test {
-  let xs = [1.0, 2.0, 3.0, 4.0]
-  let p = @moonplot.plot(theme=@spec.PlotTheme::dark())
-    .title("Throughput")
-    .geom_area(xs, [120.0, 165.0, 190.0, 240.0], name="Actual")
-    .geom_line(xs, [110.0, 140.0, 175.0, 210.0], name="Target")
-  assert_true(@moonplot.svg(p, width=480.0, height=260.0).contains("&lt;svg"))
-  assert_true(@moonplot.tty(p, cols=48, rows=10).length() &gt; 0)
-}</pre>
-        </article>
-
-        <article class="bi-sec" id="p-df">
-          <span class="bi-tag">RECIPE 02</span>
-          <h2 data-en="Direct moondata DataFrame Binding" data-zh="直接绑定 moondata 数据框">Direct moondata DataFrame Binding</h2>
-          <p data-en="Plot::from_df extracts numeric columns straight from a typed DataFrame without intermediate array copying." data-zh="Plot::from_df 直接读取强类型 DataFrame 的数值列完成映射。"><code>Plot::from_df</code> extracts numeric columns straight from a typed <code>DataFrame</code>.</p>
-          <pre class="code-panel" data-lang="mbt">test {
-  let df = @moondata.read_csv("quarter,arr\n1.0,42.5\n2.0,51.0\n3.0,64.8\n")
-  let p = @moonplot.plot()
-    .title("ARR Growth")
-    .from_df(df, x="quarter", y="arr")
-  assert_true(@moonplot.svg(p).contains("ARR Growth"))
-}</pre>
-        </article>
-
-        <article class="bi-sec" id="p-3d">
-          <span class="bi-tag">RECIPE 03</span>
-          <h2 data-en="3D Response Topology to moonsurf Frame" data-zh="三维响应曲面编译为 moonsurf 渲染帧">3D Response Topology to moonsurf Frame</h2>
-          <p data-en="surface3d populates both a hardware Pass3D mesh and an isometric painter-ordered 2D projection." data-zh="surface3d 同时生成硬件 Pass3D 网格与按画家算法深度排序的二维等轴矢量投影。"><code>surface3d</code> populates both a hardware <code>Pass3D</code> mesh and an isometric painter-ordered 2D projection.</p>
-          <pre class="code-panel" data-lang="mbt">test {
-  let z = [1.0, 2.0, 1.5, 2.0, 4.5, 2.5, 1.5, 2.5, 1.8]
-  let surf = @moonplot.surface3d(3, 3, z, title="Yield Ridge")
-  let frame = surf.to_frame(width=420.0, height=240.0)
-  assert_true(@svg.render(frame).contains("&lt;svg"))
-}</pre>
-        </article>
+        <p class="kicker" data-en="Sheet 02 &middot; Working manual" data-zh="图幅 02 &middot; 操作手册">Sheet 02 &middot; Working manual</p>
+        <h1 data-en="The playbook." data-zh="绘图手册。">The playbook.</h1>
+        <p data-en="Seven recipes from an empty package to a printed surface. Each block is compiled against this commit in CI, and every figure beside it is drawn here by the same engine the library ships." data-zh="从空包到成品图面的七段配方。每段代码都会在 CI 中针对本提交编译，右侧图形则由库自带的同一套引擎在页面内实时绘制。">Seven recipes from an empty package to a printed surface. Each block is compiled against this commit in CI, and every figure beside it is drawn here by the same engine the library ships.</p>
+      </div>
+      <div class="doc-head__meta">
+        <span>7 <span data-en="recipes" data-zh="段配方">recipes</span></span><br />
+        <span data-en="4 targets" data-zh="四个目标">4 targets</span><br />
+        <span data-en="snippets checked" data-zh="片段已校验">snippets checked</span>
       </div>
     </div>
 
-    <footer class="bi-footer">
-      <span>moonplot · Apache-2.0</span>
-      <div class="bi-footer-links">
-        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
-        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
+    <div class="fields" aria-label="Field dictionary">
+      <div class="field">
+        <b>Plot</b>
+        <span data-en="The builder. Layers stack in the order you call them." data-zh="构建器。图层按调用顺序叠加。">The builder. Layers stack in the order you call them.</span>
       </div>
-    </footer>
+      <div class="field">
+        <b>geom_*</b>
+        <span data-en="The mark: line, area, bar, scatter, histogram." data-zh="图元：折线、面积、柱、散点、直方。">The mark: line, area, bar, scatter, histogram.</span>
+      </div>
+      <div class="field">
+        <b>from_df</b>
+        <span data-en="Bind columns of a typed DataFrame by name." data-zh="按列名绑定强类型数据框。">Bind columns of a typed DataFrame by name.</span>
+      </div>
+      <div class="field">
+        <b>tty</b>
+        <span data-en="Project the same spec to ANSI cells." data-zh="把同一份规格投影到 ANSI 字符单元。">Project the same spec to ANSI cells.</span>
+      </div>
+      <div class="field">
+        <b>surface3d</b>
+        <span data-en="A height grid as a GPU pass plus isometric quads." data-zh="高度网格输出为 GPU 通道与等轴四边形。">A height grid as a GPU pass plus isometric quads.</span>
+      </div>
+    </div>
+
+    <article class="recipe" id="r-install" data-terms="Plot">
+      <div class="recipe__head">
+        <span class="recipe__num">01</span>
+        <h2 data-en="Install" data-zh="安装">Install</h2>
+        <span class="recipe__meta" data-en="one module" data-zh="单一模块">one module</span>
+      </div>
+      <div class="recipe__body recipe__body--single">
+        <div class="listing">
+          <div class="listing__bar"><span>shell</span><button type="button" data-copy="#c-install" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-install" data-lang="bash">moon add moonbitstack/moonplot</pre>
+        </div>
+        <p class="recipe__note" data-en="One module, four targets. Nothing else to install: the renderer is a dependency, not a service." data-zh="一个模块，四个编译目标。无需再装别的：渲染器是依赖，不是服务。">One module, four targets. Nothing else to install: the renderer is a dependency, not a service.</p>
+      </div>
+    </article>
+
+    <article class="recipe" id="r-first" data-terms="Plot geom_*">
+      <div class="recipe__head">
+        <span class="recipe__num">02</span>
+        <h2 data-en="First figure" data-zh="第一张图">First figure</h2>
+        <span class="recipe__meta">geom_area &middot; geom_line</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-first" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-first" data-lang="mbt">test {
+  let xs = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+  let p = @moonplot.plot()
+    .title("Load")
+    .geom_area(xs, [118.0, 143.0, 161.0, 150.0, 188.0, 214.0, 236.0, 268.0], name="Current")
+    .geom_line(xs, [104.0, 122.0, 138.0, 152.0, 168.0, 186.0, 204.0, 222.0], name="Plan")
+  assert_true(@moonplot.svg(p, width=520.0, height=280.0).contains("&lt;svg"))
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Output" data-zh="输出">Output</span><span>fig 02</span></div>
+          <div class="out__plot"><div class="plot" data-recipe="first" role="img" aria-label="Area and line figure produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="A Plot is a spec under construction. Geoms append in call order, so the area sits under the line; svg freezes the spec and rasterises it once through moonsurf." data-zh="Plot 是一份仍在构造中的规格。图元按调用顺序追加，面积自然位于折线之下；svg 冻结规格并通过 moonsurf 一次性栅格化。">A <code>Plot</code> is a spec under construction. Geoms append in call order, so the area sits under the line; <code>svg</code> freezes the spec and rasterises it once through <code>moonsurf</code>.</p>
+    </article>
+
+    <article class="recipe" id="r-bars" data-terms="Plot geom_*">
+      <div class="recipe__head">
+        <span class="recipe__num">03</span>
+        <h2 data-en="Categories" data-zh="分类柱图">Categories</h2>
+        <span class="recipe__meta">geom_bar &middot; ordinal</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-bars" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-bars" data-lang="mbt">test {
+  let nodes = ["N3E", "N3P", "N5", "CoWoS", "EUV"]
+  let yields = [97.9, 95.4, 99.1, 93.8, 96.2]
+  let p = @moonplot.plot()
+    .geom_bar(nodes, yields, name="Yield")
+  assert_true(@moonplot.svg(p, width=520.0, height=280.0).contains("&lt;svg"))
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Output" data-zh="输出">Output</span><span>fig 03</span></div>
+          <div class="out__plot"><div class="plot" data-recipe="frame" role="img" aria-label="Ordinal bar figure produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="Give geom_bar the labels and the values; it derives the ordinal positions, pads the axis and gives each bar the next palette colour." data-zh="把标签与数值交给 geom_bar：它自行推导序数位置、为坐标轴留白，并让每根柱依次取用下一个色盘颜色。">Give <code>geom_bar</code> the labels and the values; it derives the ordinal positions, pads the axis and gives each bar the next palette colour.</p>
+    </article>
+
+    <article class="recipe" id="r-df" data-terms="from_df">
+      <div class="recipe__head">
+        <span class="recipe__num">04</span>
+        <h2 data-en="Typed frames" data-zh="强类型数据框">Typed frames</h2>
+        <span class="recipe__meta">from_df &middot; moondata</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-df" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-df" data-lang="mbt">test {
+  let df = @moondata.read_csv("quarter,arr\n1.0,42.5\n2.0,51.0\n3.0,64.8\n")
+  let p = @moonplot.plot()
+    .title("ARR")
+    .from_df(df, x="quarter", y="arr")
+  assert_true(@moonplot.svg(p, width=520.0, height=280.0).contains("ARR"))
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Output" data-zh="输出">Output</span><span>fig 04</span></div>
+          <div class="out__plot"><div class="plot" data-recipe="df" role="img" aria-label="Line figure produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="When the numbers already live in a DataFrame, name the columns instead of copying arrays. Non-numeric columns become the category labels." data-zh="若数据本就在数据框中，按列名绑定即可，无需拷贝数组；非数值列会自动成为分类标签。">When the numbers already live in a DataFrame, name the columns instead of copying arrays. Non-numeric columns become the category labels.</p>
+    </article>
+
+    <article class="recipe" id="r-scatter" data-terms="Plot geom_*">
+      <div class="recipe__head">
+        <span class="recipe__num">05</span>
+        <h2 data-en="Dispersion" data-zh="离散与趋势">Dispersion</h2>
+        <span class="recipe__meta">geom_scatter &middot; geom_line</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-scatter" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-scatter" data-lang="mbt">test {
+  let load = [12.0, 19.0, 27.0, 34.0, 41.0, 48.0, 56.0, 63.0, 71.0, 79.0]
+  let resp = [4.2, 4.9, 5.4, 6.1, 7.0, 8.1, 9.6, 11.4, 13.9, 17.2]
+  let p = @moonplot.plot()
+    .geom_scatter(load, resp, name="Samples", radius=3.6)
+    .geom_line(load, resp, name="Trend", width=1.2)
+  assert_true(@moonplot.svg(p, width=520.0, height=280.0).contains("&lt;svg"))
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Output" data-zh="输出">Output</span><span>fig 05</span></div>
+          <div class="out__plot"><div class="plot" data-recipe="scatter" role="img" aria-label="Scatter and trend figure produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="Layers share one domain: the scatter sets the extent, the line inherits it, and both are clipped to the same plot rectangle." data-zh="同一张图里的图层共享定义域：散点决定范围，折线继承它，两者都裁剪到同一个绘图矩形内。">Layers share one domain: the scatter sets the extent, the line inherits it, and both are clipped to the same plot rectangle.</p>
+    </article>
+
+    <article class="recipe" id="r-tty" data-terms="tty">
+      <div class="recipe__head">
+        <span class="recipe__num">06</span>
+        <h2 data-en="Terminal cells" data-zh="终端字符">Terminal cells</h2>
+        <span class="recipe__meta">tty &middot; 48 × 12</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-tty" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-tty" data-lang="mbt">test {
+  let xs = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+  let load = [18.0, 24.0, 31.0, 29.0, 38.0, 46.0, 52.0, 61.0]
+  let p = @moonplot.plot()
+    .geom_scatter(xs, load, name="Load", radius=3.0)
+  let cells = @moonplot.tty(p, cols=48, rows=12)
+  assert_true(cells.length() &gt; 0)
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Cells" data-zh="字符帧">Cells</span><span>48 × 12</span></div>
+          <div class="out__cells"><pre data-cells="tty"></pre></div>
+          <div class="out__plot"><div class="plot" data-recipe="tty" role="img" aria-label="Figure produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="A cell carries a point or a rule, not a curve: the terminal projection of a series is its samples, labelled by the same axis. The escape stream comes back as text, and nothing is drawn twice." data-zh="一个字符单元只能承载点或线条，无法承载曲线：序列在终端里以采样点呈现，并沿用同一套坐标刻度。转义流以文本返回，没有被二次绘制。">A cell carries a point or a rule, not a curve, so a terminal projection of an area reads as its frame and marks. The escape stream comes back as text; nothing is drawn twice.</p>
+    </article>
+
+    <article class="recipe" id="r-surface" data-terms="surface3d">
+      <div class="recipe__head">
+        <span class="recipe__num">07</span>
+        <h2 data-en="Surface" data-zh="三维曲面">Surface</h2>
+        <span class="recipe__meta">surface3d &middot; Pass3D</span>
+      </div>
+      <div class="recipe__body">
+        <div class="listing">
+          <div class="listing__bar"><span>moonbit &middot; test</span><button type="button" data-copy="#c-surface" data-en="Copy" data-zh="复制">Copy</button></div>
+          <pre id="c-surface" data-lang="mbt">test {
+  let z = [1.0, 2.0, 1.5, 2.0, 4.5, 2.5, 1.5, 2.5, 1.8]
+  let frame = @moonplot.surface3d(3, 3, z, title="Yield Ridge")
+    .to_frame(width=420.0, height=240.0)
+  assert_true(@svg.render(frame).contains("&lt;svg"))
+}</pre>
+        </div>
+        <figure class="out">
+          <div class="out__bar"><span data-en="Output" data-zh="输出">Output</span><span>fig 07</span></div>
+          <div class="out__plot"><div class="plot" data-recipe="surface" role="img" aria-label="Isometric surface produced by this snippet"></div></div>
+        </figure>
+      </div>
+      <p class="recipe__note" data-en="The same frame carries a hardware Pass3D slot and painter-ordered isometric quads, so a host with no GPU still draws the surface." data-zh="同一帧既带硬件 Pass3D 插槽，也带按画家算法排序的等轴四边形，没有 GPU 的宿主同样能画出曲面。">The same frame carries a hardware <code>Pass3D</code> slot and painter-ordered isometric quads, so a host with no GPU still draws the surface.</p>
+    </article>
+
   </main>
+
+  <footer class="colophon">
+    <div class="creed">
+      <img src="./assets/logo.svg" alt="moonplot" width="58" height="58" />
+      <p data-en="A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn." data-zh="MoonBit 的图形语法：声明一次图形，便可在任何能绘制帧的终端上呈现。">A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn.</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Read" data-zh="阅读">Read</h4>
+      <a href="./" data-en="Overview" data-zh="总览">Overview</a>
+      <a href="./api.html" data-en="Measure catalog" data-zh="接口目录">Measure catalog</a>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Fetch" data-zh="获取">Fetch</h4>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+      <p>moon add moonbitstack/moonplot</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Source" data-zh="源码">Source</h4>
+      <a href="https://github.com/moonbitstack/moonplot">github.com/moonbitstack</a>
+      <p>Apache-2.0</p>
+    </div>
+    <div class="stamp stamp--end">
+      <h4 data-en="Sheet" data-zh="图幅">Sheet</h4>
+      <p class="sheetno">02 / 03 &middot; <span data-en="Scale 1:1" data-zh="比例 1:1">Scale 1:1</span></p>
+    </div>
+    <div class="colophon__base">
+      <span>moonplot &middot; grammar of graphics for MoonBit</span>
+      <span>Apache-2.0 &middot; <span data-en="drawn on a moonsurf frame" data-zh="由 moonsurf 帧绘制">drawn on a moonsurf frame</span></span>
+    </div>
+  </footer>
+
+</div>
+
+<script type="module" src="./scripts/plate-doc.js"></script>
 </body>
 </html>

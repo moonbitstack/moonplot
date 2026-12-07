@@ -1,79 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Spec API — moonplot</title>
-  <meta name="description" content="Complete public API index for moonplot generated from pkg.generated.mbti." />
-  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/observatory.css" />
-  <script src="./scripts/observatory.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Measure catalog — moonplot</title>
+<meta name="description" content="Every public declaration of moonplot, generated from pkg.generated.mbti and the /// documentation in the source." />
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+<link rel="stylesheet" href="./styles/plate.css" />
+<script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <header class="bi-ribbon">
-    <div class="bi-ribbon-inner">
-      <a class="bi-brand" href="./" aria-label="moonplot home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="bi-brand-name">moonplot</span>
-        <span class="bi-brand-badge">BI · MOONSURF</span>
+
+<div class="plate" aria-hidden="true">
+  <div class="plate__frame"></div>
+  <div class="plate__margin plate__margin--l">
+    <div class="plate__ticks" data-ticks></div>
+    <div class="plate__rail"><b>moonplot</b><span>catalog</span></div>
+  </div>
+  <div class="plate__margin plate__margin--r">
+    <div class="plate__ticks" data-ticks></div>
+  </div>
+  <div class="plate__marks"><span></span><span></span><span></span><span></span></div>
+</div>
+
+<div class="sheet">
+
+  <header class="mast" id="mast">
+    <div class="mast__micro">
+      <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
+      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v<!-- VERSION --> &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
+    </div>
+    <div class="mast__row">
+      <a class="brand" href="./" aria-label="moonplot home">
+        <img class="brand__logo" src="./assets/logo.svg" alt="" width="40" height="40" />
+        <span class="brand__text">
+          <span class="brand__name">moonplot</span>
+          <span class="brand__sub" data-en="Grammar of graphics" data-zh="图形语法">Grammar of graphics</span>
+        </span>
       </a>
-      <nav class="bi-nav" aria-label="Primary">
-        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
-        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
-        <a href="./api.html" aria-current="page" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./"><i>01</i><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="./guide.html"><i>02</i><span data-en="Playbook" data-zh="绘图手册">Playbook</span></a>
+        <a href="./api.html" aria-current="page"><i>03</i><span data-en="Catalog" data-zh="接口目录">Catalog</span></a>
       </nav>
-      <div class="bi-ctls">
-        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
-          <span id="bi-theme-label">Auto</span>
-        </button>
-        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
-          <div class="bi-pop-grid">
-            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
-            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
-            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
-          </div>
-          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+      <div class="keys">
+        <div class="switch" id="theme-switch" role="group" aria-label="Display mode">
+          <span class="switch__glider" data-glider></span>
+          <button type="button" data-theme-opt="system" aria-pressed="true" title="Follow the system"><span data-en="Auto" data-zh="随系统">Auto</span></button>
+          <button type="button" data-theme-opt="light" aria-pressed="false" title="Daylight plate"><span data-en="Day" data-zh="日间">Day</span></button>
+          <button type="button" data-theme-opt="dark" aria-pressed="false" title="Night plate"><span data-en="Night" data-zh="夜间">Night</span></button>
+          <button type="button" data-theme-opt="scheduled" aria-pressed="false" title="Switch at 07:00 and 19:00"><span data-en="Timed" data-zh="定时">Timed</span></button>
         </div>
-        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
-        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+        <button class="key key--cycle" type="button" id="theme-cycle" aria-label="Cycle display mode" title="Cycle display mode">
+          <span id="cycle-label">AU</span>
+        </button>
+        <button class="key" type="button" id="setup-trigger" aria-expanded="false" aria-controls="setup">
+          <span class="key__full" id="tz-label">TZ</span>
+          <span class="key__short">TZ</span>
+        </button>
+        <button class="key" type="button" id="lang-toggle">中文</button>
+        <a class="key key--icon" href="https://github.com/moonbitstack/moonplot" aria-label="Source on GitHub" title="Source">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+        <div class="mast__setup" id="setup" role="dialog" aria-label="Setup">
+          <div class="setup__label" data-en="Clock / timezone" data-zh="时钟 / 时区">Clock / timezone</div>
+          <select class="setup__tz" id="tz-select" aria-label="Timezone"></select>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="bi-canvas">
-    <section class="bi-sec">
-      <span class="bi-tag">v<!-- VERSION --> · <!-- PKG_COUNT --> PACKAGES · <!-- ITEM_COUNT --> DECLARATIONS</span>
-      <h1 style="margin:0 0 0.45rem;font-size:2rem" data-en="Public Spec &amp; Grammar API" data-zh="公开图形语法接口索引">Public Spec &amp; Grammar API</h1>
-      <p style="margin:0;color:var(--bi-ink-soft)" data-en="Generated directly from pkg.generated.mbti and MoonBit /// documentation." data-zh="由各子包 pkg.generated.mbti 与源码 /// 文档注释直接生成。">Generated directly from <code>pkg.generated.mbti</code> and MoonBit <code>///</code> documentation.</p>
-    </section>
+  <main>
 
-    <div class="bi-doc-grid">
-      <aside class="bi-toc" aria-label="Packages">
-        <h4 data-en="Packages" data-zh="包索引">Packages</h4>
-        <!-- PKG_NAV -->
-      </aside>
-
+    <div class="doc-head">
       <div>
-        <input class="bi-search" id="bi-search" type="search" placeholder="Filter types, geoms, scales, or themes..." data-placeholder-en="Filter types, geoms, scales, or themes..." data-placeholder-zh="筛选图层、坐标尺度、主题或渲染函数..." aria-label="Filter declarations" />
-<!-- GENERATED_API -->
+        <p class="kicker" data-en="Sheet 03 &middot; Measure catalog" data-zh="图幅 03 &middot; 接口目录">Sheet 03 &middot; Measure catalog</p>
+        <h1 data-en="The catalog." data-zh="接口目录。">The catalog.</h1>
+        <p data-en="Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name." data-zh="所有公开声明，均由接口文件与源码中的文档注释生成。可按包筛选，或直接输入名称检索。">Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name.</p>
+      </div>
+      <div class="doc-head__meta">
+        <span>v<!-- VERSION --></span><br />
+        <span><!-- PKG_COUNT --> <span data-en="packages" data-zh="个包">packages</span></span><br />
+        <span><!-- ITEM_COUNT --> <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
     </div>
 
-    <footer class="bi-footer">
-      <span>moonplot · Apache-2.0</span>
-      <div class="bi-footer-links">
-        <a href="./" data-en="Observatory" data-zh="指标总览">Observatory</a>
-        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
-      </div>
-    </footer>
+    <div class="catalog-bar" id="catalog-filter">
+      <label class="catalog-bar__query">
+        <span data-en="Filter" data-zh="筛选">Filter</span>
+        <input id="catalog-query" type="search" placeholder="geom, scale, theme, surface" data-placeholder-en="geom, scale, theme, surface" data-placeholder-zh="图元、刻度、主题、曲面" aria-label="Filter declarations" />
+      </label>
+      <span class="catalog-bar__count"><b id="catalog-count"><!-- ITEM_COUNT --></b> <span data-en="shown" data-zh="条可见">shown</span></span>
+    </div>
+
+    <div class="pkgs" role="group" aria-label="Packages">
+      <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">
+        <span data-en="All" data-zh="全部">All</span><i><!-- ITEM_COUNT --></i>
+      </button>
+      <!-- PKG_CHIPS -->
+    </div>
+
+<!-- GENERATED_API -->
+
   </main>
+
+  <footer class="colophon">
+    <div class="creed">
+      <img src="./assets/logo.svg" alt="moonplot" width="58" height="58" />
+      <p data-en="A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn." data-zh="MoonBit 的图形语法：声明一次图形，便可在任何能绘制帧的终端上呈现。">A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn.</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Read" data-zh="阅读">Read</h4>
+      <a href="./" data-en="Overview" data-zh="总览">Overview</a>
+      <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Fetch" data-zh="获取">Fetch</h4>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+      <p>moon add moonbitstack/moonplot</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Source" data-zh="源码">Source</h4>
+      <a href="https://github.com/moonbitstack/moonplot">github.com/moonbitstack</a>
+      <p>Apache-2.0</p>
+    </div>
+    <div class="stamp stamp--end">
+      <h4 data-en="Sheet" data-zh="图幅">Sheet</h4>
+      <p class="sheetno">03 / 03 &middot; <span data-en="Scale 1:1" data-zh="比例 1:1">Scale 1:1</span></p>
+    </div>
+    <div class="colophon__base">
+      <span>moonplot &middot; grammar of graphics for MoonBit</span>
+      <span>Apache-2.0 &middot; <span data-en="drawn on a moonsurf frame" data-zh="由 moonsurf 帧绘制">drawn on a moonsurf frame</span></span>
+    </div>
+  </footer>
+
+</div>
+
+<script type="module" src="./scripts/plate-doc.js"></script>
 </body>
 </html>

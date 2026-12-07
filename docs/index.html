@@ -1,268 +1,375 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moonplot — Grammar-of-Graphics 2D/3D BI Visualization for MoonBit</title>
-  <meta name="description" content="Grammar-of-graphics 2D and 3D visualization for MoonBit, compiling DataFrames and series to moonsurf frames across SVG, TTY, Canvas, DOM, and native." />
-  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/observatory.css" />
-  <script src="./scripts/observatory.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>moonplot — grammar-of-graphics figures for MoonBit</title>
+<meta name="description" content="A grammar of graphics for MoonBit. One PlotSpec compiles to SVG, ANSI terminal cells, Canvas, DOM and native GPU surfaces through moonsurf." />
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
+<link rel="stylesheet" href="./styles/plate.css" />
+<script src="./scripts/plate.js"></script>
 </head>
 <body>
-  <header class="bi-ribbon">
-    <div class="bi-ribbon-inner">
-      <a class="bi-brand" href="./" aria-label="moonplot home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="bi-brand-name">moonplot</span>
-        <span class="bi-brand-badge">BI · MOONSURF</span>
+
+<!-- The viewport is a plotted sheet: fixed frame, margins, tick ruler. -->
+<div class="plate" aria-hidden="true">
+  <div class="plate__frame"></div>
+  <div class="plate__margin plate__margin--l">
+    <div class="plate__ticks" data-ticks></div>
+    <div class="plate__rail"><b>moonplot</b><span>grammar of graphics</span></div>
+  </div>
+  <div class="plate__margin plate__margin--r">
+    <div class="plate__ticks" data-ticks></div>
+  </div>
+  <div class="plate__marks"><span></span><span></span><span></span><span></span></div>
+</div>
+
+<div class="sheet">
+
+  <header class="mast" id="mast">
+    <div class="mast__micro">
+      <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
+      <span class="tag"><span data-en="Plate 01 &middot; " data-zh="图版 01 &middot; ">Plate 01 &middot; </span><strong id="m-ver">v0.0.1</strong> &middot; <strong id="m-pkgs">5</strong> <span data-en="packages" data-zh="个包">packages</span> &middot; <span data-en="4 targets" data-zh="四个目标">4 targets</span></span>
+    </div>
+    <div class="mast__row">
+      <a class="brand" href="./" aria-label="moonplot home">
+        <img class="brand__logo" src="./assets/logo.svg" alt="" width="40" height="40" />
+        <span class="brand__text">
+          <span class="brand__name">moonplot</span>
+          <span class="brand__sub" data-en="Grammar of graphics" data-zh="图形语法">Grammar of graphics</span>
+        </span>
       </a>
-      <nav class="bi-nav" aria-label="Primary">
-        <a href="./" aria-current="page" data-en="Observatory" data-zh="指标总览">Observatory</a>
-        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
-        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./" aria-current="page"><i>01</i><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="./guide.html"><i>02</i><span data-en="Playbook" data-zh="绘图手册">Playbook</span></a>
+        <a href="./api.html"><i>03</i><span data-en="Catalog" data-zh="接口目录">Catalog</span></a>
       </nav>
-      <div class="bi-ctls">
-        <button class="bi-btn" id="bi-theme-trigger" type="button" aria-label="Display mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" fill="currentColor"/></svg>
-          <span id="bi-theme-label">Auto</span>
-        </button>
-        <div class="bi-pop" id="bi-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="bi-pop-lbl" data-en="Board Theme" data-zh="看板四态">Board Theme</div>
-          <div class="bi-pop-grid">
-            <button class="bi-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="bi-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="日间看板">Daylight</button>
-            <button class="bi-opt" type="button" data-theme-opt="dark" data-en="Night" data-zh="夜间大屏">Night</button>
-            <button class="bi-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="定时切换">Timed</button>
-          </div>
-          <div class="bi-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="bi-tz" id="bi-tz" aria-label="Timezone"></select>
+      <div class="keys">
+        <div class="switch" id="theme-switch" role="group" aria-label="Display mode">
+          <span class="switch__glider" data-glider></span>
+          <button type="button" data-theme-opt="system" aria-pressed="true" title="Follow the system"><span data-en="Auto" data-zh="随系统">Auto</span></button>
+          <button type="button" data-theme-opt="light" aria-pressed="false" title="Daylight plate"><span data-en="Day" data-zh="日间">Day</span></button>
+          <button type="button" data-theme-opt="dark" aria-pressed="false" title="Night plate"><span data-en="Night" data-zh="夜间">Night</span></button>
+          <button type="button" data-theme-opt="scheduled" aria-pressed="false" title="Switch at 07:00 and 19:00"><span data-en="Timed" data-zh="定时">Timed</span></button>
         </div>
-        <button class="bi-btn" id="lang-toggle" type="button">中文</button>
-        <a class="bi-btn" href="https://github.com/moonbitstack/moonplot" aria-label="GitHub repository" title="GitHub">
+        <button class="key key--cycle" type="button" id="theme-cycle" aria-label="Cycle display mode" title="Cycle display mode">
+          <span id="cycle-label">AU</span>
+        </button>
+        <button class="key" type="button" id="setup-trigger" aria-expanded="false" aria-controls="setup">
+          <span class="key__full" id="tz-label">TZ</span>
+          <span class="key__short">TZ</span>
+        </button>
+        <button class="key" type="button" id="lang-toggle">中文</button>
+        <a class="key key--icon" href="https://github.com/moonbitstack/moonplot" aria-label="Source on GitHub" title="Source">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
+        <div class="mast__setup" id="setup" role="dialog" aria-label="Setup">
+          <div class="setup__label" data-en="Clock / timezone" data-zh="时钟 / 时区">Clock / timezone</div>
+          <select class="setup__tz" id="tz-select" aria-label="Timezone"></select>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="bi-canvas">
-    <!-- Briefing + Interactive Dimension Slicer -->
-    <section class="bento-frame bi-hero-matrix">
-      <div class="bi-brief-cell">
-        <span class="bi-tag" data-en="EXECUTIVE BI &amp; SCIENTIFIC GRAMMAR OF GRAPHICS" data-zh="商业智能与科学可视化图形语法">EXECUTIVE BI &amp; SCIENTIFIC GRAMMAR OF GRAPHICS</span>
-        <h1 class="bi-h1" data-en="One Declarative PlotSpec. Five Synchronized Surfaces." data-zh="同一份声明式图表规格，五类显示终端同步呈像。">One Declarative PlotSpec. Five Synchronized Surfaces.</h1>
-        <p class="bi-lede" data-en="Compose layered lines, horizon areas, ordinal bars, scatter clouds, moondata DataFrames, and 3D response topologies once—emitting crisp moonsurf frames for SVG, ANSI TTY, HTML5 Canvas, DOM, and native GPU." data-zh="以流式语法组合折线、面积带、分类柱状、散点分布、moondata 数据框与三维等轴响应曲面，直接编译为 moonsurf 渲染帧，同时输出 SVG、终端字符图、Canvas、DOM 与原生画面。">Compose layered lines, horizon areas, ordinal bars, scatter clouds, <code>moondata</code> DataFrames, and 3D response topologies once—emitting crisp <code>moonsurf</code> frames for SVG, ANSI TTY, Canvas, DOM, and native.</p>
-        <div class="bi-install">
-          <code id="install-cmd">moon add moonbitstack/moonplot</code>
-          <button class="bi-btn" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
+  <main>
+
+    <!-- Slicer bar: the dimensions the whole plate is cut through. -->
+    <section class="slicer" aria-label="Dimensions">
+      <div class="slice">
+        <div class="slice__label"><span data-en="Dataset" data-zh="数据集">Dataset</span><em id="slice-dataset-note">24 W</em></div>
+        <div class="opts" id="dataset-opts">
+          <button class="opt" type="button" data-dataset="edge" aria-pressed="true">
+            <b data-en="Cloud edge telemetry" data-zh="云边缘吞吐遥测">Cloud edge telemetry</b>
+            <i>6 REGIONS</i>
+          </button>
+          <button class="opt" type="button" data-dataset="quant" aria-pressed="false">
+            <b data-en="Quant desk alpha" data-zh="量化台收益">Quant desk alpha</b>
+            <i>5 DESKS</i>
+          </button>
+          <button class="opt" type="button" data-dataset="yield" aria-pressed="false">
+            <b data-en="Wafer yield" data-zh="晶圆良率">Wafer yield</b>
+            <i>300 MM</i>
+          </button>
         </div>
       </div>
+      <div class="slice">
+        <div class="slice__label"><span data-en="Grain" data-zh="时间粒度">Grain</span><em id="slice-grain-note">12 PT</em></div>
+        <div class="opts opts--small" id="grain-opts">
+          <button class="opt" type="button" data-grain="week" aria-pressed="false"><b>W</b></button>
+          <button class="opt" type="button" data-grain="month" aria-pressed="true"><b>M</b></button>
+          <button class="opt" type="button" data-grain="quarter" aria-pressed="false"><b>Q</b></button>
+        </div>
+      </div>
+      <div class="slice__meta">
+        <span data-en="Compiled here &middot; " data-zh="页内实编 &middot; ">Compiled here &middot; </span><b id="slice-size">0 × 0</b><br />
+        <span>SVG &middot; ANSI &middot; CANVAS &middot; PASS3D</span>
+      </div>
+    </section>
 
-      <aside class="bi-slicer-cell" aria-label="Live dataset slicer">
-        <div>
-          <span class="bi-tag" data-en="DIMENSION SLICER · COMPILED MOONBIT ENGINE" data-zh="维度切片器 · 浏览器实编 MOONBIT 引擎">DIMENSION SLICER · COMPILED MOONBIT ENGINE</span>
-          <div class="slicer-stack">
-            <button class="slicer-btn is-active" type="button" data-cohort="cloud">
-              <span data-en="01 · Cloud Edge Telemetry" data-zh="01 · 云边缘吞吐遥测">01 · Cloud Edge Telemetry</span>
-              <span>FY26</span>
-            </button>
-            <button class="slicer-btn" type="button" data-cohort="quant">
-              <span data-en="02 · Multi-Desk Quant Alpha" data-zh="02 · 多交易台量化收益">02 · Multi-Desk Quant Alpha</span>
-              <span>Q1–Q4</span>
-            </button>
-            <button class="slicer-btn" type="button" data-cohort="fab">
-              <span data-en="03 · Semiconductor Wafer Yield" data-zh="03 · 晶圆产线良率曲面">03 · Semiconductor Wafer Yield</span>
-              <span>300mm</span>
-            </button>
+    <!-- FIG.01 — the master trend. The figure is the engine's; the words are the page's. -->
+    <section class="sec hero reveal" aria-labelledby="h-hero">
+      <div class="sec__head">
+        <span class="sec__fig">FIG. 01</span>
+        <h2 class="sec__title" id="h-hero" data-en="Master trend" data-zh="主趋势">Master trend</h2>
+        <span class="sec__note" id="hero-note">PLOTSPEC &rarr; SVG</span>
+      </div>
+
+      <div class="hero__body">
+        <div class="hero__type">
+          <p class="kicker" data-en="Grammar of graphics &middot; MoonBit" data-zh="图形语法 &middot; MoonBit">Grammar of graphics &middot; MoonBit</p>
+          <h1>One <em>PlotSpec</em>.<br /><span data-en="Every surface." data-zh="所有终端。">Every surface.</span></h1>
+          <p class="lede" data-en="Layered geoms, typed frames and isometric meshes compile once into a moonsurf frame, then present as vector SVG, ANSI cells, Canvas, DOM or a GPU pass. The figure is drawn here by MoonBit compiled to JavaScript, on every switch you make." data-zh="分层几何、强类型数据框与等轴网格一次性编译为 moonsurf 帧，再同时呈现为矢量 SVG、ANSI 字符、Canvas、DOM 与 GPU 通道。您在此处看到的图形，由编译到 JavaScript 的 MoonBit 实时绘制，随每次切换重新计算。">Layered geoms, typed frames and isometric meshes compile once into a <code>moonsurf</code> frame, then present as vector SVG, ANSI cells, Canvas, DOM or a GPU pass. The figure is drawn here by MoonBit compiled to JavaScript, on every switch you make.</p>
+          <div class="install">
+            <code id="install-cmd">moon add moonbitstack/moonplot</code>
+            <button type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
+          </div>
+          <div class="hero__facts">
+            <div class="fact"><b>2D + 3D</b><span data-en="one model" data-zh="同一模型">one model</span></div>
+            <div class="fact"><b>4</b><span data-en="targets" data-zh="编译目标">targets</span></div>
+            <div class="fact"><b>5</b><span data-en="packages" data-zh="个包">packages</span></div>
+            <div class="fact"><b>0</b><span data-en="canvas API" data-zh="自建画布接口">canvas API</span></div>
           </div>
         </div>
-        <div class="slicer-meta">
-          <span>Release <strong id="m-ver">v0.0.1</strong></span>
-          <span><strong id="m-pkgs">5</strong> Packages · 4 Targets</span>
-        </div>
-      </aside>
-    </section>
 
-    <!-- 4-Cell Zero-Gap KPI Strip -->
-    <section class="bento-frame bi-kpi-strip" aria-label="Key performance indicators">
-      <div class="kpi-cell">
-        <div class="kpi-top">
-          <span class="kpi-lbl" data-en="KPI 01 · Peak Horizon" data-zh="指标 01 · 峰值水位">KPI 01 · Peak Horizon</span>
-          <span class="kpi-delta" id="kpi-delta">+18.4%</span>
+        <div class="hero__plot">
+          <div class="plot" id="hero-plot" data-plot="hero" role="img" aria-label="Trend of the selected dataset, interactive">
+            <div class="plot__stage" data-stage></div>
+            <svg class="plot__cursor" data-cursor aria-hidden="true"></svg>
+            <div class="hud" data-hud>
+              <div><em data-en="Cursor" data-zh="游标">Cursor</em><b data-hud-x>—</b></div>
+              <div><em data-en="Current" data-zh="实际">Current</em><b data-hud-y>—</b></div>
+              <div><em data-en="Plan" data-zh="目标">Plan</em><b data-hud-p>—</b></div>
+            </div>
+            <div class="legend" id="hero-legend">
+              <button type="button" data-layer="area" aria-pressed="true">
+                <i style="background: var(--s1)"></i><span data-en="Current" data-zh="实际">Current</span><b data-legend-value>—</b>
+              </button>
+              <button type="button" data-layer="target" aria-pressed="true">
+                <i style="background: var(--s2)"></i><span data-en="Plan" data-zh="目标">Plan</span><b data-legend-value>—</b>
+              </button>
+              <button type="button" data-layer="prior" aria-pressed="true">
+                <i style="background: var(--s3)"></i><span data-en="Prior cycle" data-zh="上一周期">Prior cycle</span><b data-legend-value>—</b>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="kpi-val" id="kpi-peak">518k rps</div>
-        <div class="kpi-sub" data-en="nice_ticks auto-calibrated scale" data-zh="nice_ticks 自动刻度对齐">nice_ticks auto-calibrated scale</div>
-      </div>
-      <div class="kpi-cell">
-        <div class="kpi-top">
-          <span class="kpi-lbl" data-en="KPI 02 · Cumulative Volume" data-zh="指标 02 · 累计总量">KPI 02 · Cumulative Volume</span>
-          <span class="kpi-delta">100% SVG</span>
-        </div>
-        <div class="kpi-val" id="kpi-vol">2.88B req</div>
-        <div class="kpi-sub" data-en="5 ordinal bar segments" data-zh="五组分类柱状切片">5 ordinal bar segments</div>
-      </div>
-      <div class="kpi-cell">
-        <div class="kpi-top">
-          <span class="kpi-lbl" data-en="KPI 03 · Envelope / Ridge" data-zh="指标 03 · 曲面极值">KPI 03 · Envelope / Ridge</span>
-          <span class="kpi-delta">9×9 Mesh</span>
-        </div>
-        <div class="kpi-val" id="kpi-ridge">17.8 ms p99</div>
-        <div class="kpi-sub" data-en="Surface3D isometric Pass3D" data-zh="Surface3D 等轴网格投影">Surface3D isometric Pass3D</div>
-      </div>
-      <div class="kpi-cell">
-        <div class="kpi-top">
-          <span class="kpi-lbl" data-en="KPI 04 · Output Surfaces" data-zh="指标 04 · 同步输出端">KPI 04 · Output Surfaces</span>
-          <span class="kpi-delta">Zero-DOM</span>
-        </div>
-        <div class="kpi-val">SVG + TTY</div>
-        <div class="kpi-sub" data-en="Identical PlotSpec across backends" data-zh="同一 PlotSpec 跨终端直出">Identical PlotSpec across backends</div>
       </div>
     </section>
 
-    <!-- 2x2 Live Multi-Chart BI Matrix -->
-    <section class="bento-frame bi-chart-grid" aria-live="polite">
-      <article class="chart-cell">
-        <div class="chart-head">
-          <span class="chart-title" data-en="Horizon Throughput vs. Target" data-zh="实际水位与基线面积趋势">Horizon Throughput vs. Target</span>
-          <span class="chart-api">Plot::geom_area + geom_line</span>
-        </div>
-        <div class="svg-slot" id="slot-trend"></div>
-      </article>
-
-      <article class="chart-cell">
-        <div class="chart-head">
-          <span class="chart-title" data-en="Segment Contribution Breakdown" data-zh="分部贡献度对比柱图">Segment Contribution Breakdown</span>
-          <span class="chart-api">Plot::geom_bar</span>
-        </div>
-        <div class="svg-slot" id="slot-bar"></div>
-      </article>
-
-      <article class="chart-cell">
-        <div class="chart-head">
-          <span class="chart-title" data-en="Load vs. Response Dispersion" data-zh="负载与响应离散包络">Load vs. Response Dispersion</span>
-          <span class="chart-api">Plot::geom_scatter</span>
-        </div>
-        <div class="svg-slot" id="slot-scatter"></div>
-      </article>
-
-      <article class="chart-cell">
-        <div class="chart-head">
-          <span class="chart-title" data-en="3D Response Topology" data-zh="三维响应拓扑曲面">3D Response Topology</span>
-          <span class="chart-api">Surface3D::to_frame |> @svg.render</span>
-        </div>
-        <div class="svg-slot" id="slot-3d"></div>
-      </article>
-    </section>
-
-    <!-- Terminal TTY Projection Strip -->
-    <section class="tty-strip">
-      <div class="tty-head">
-        <div>
-          <span class="bi-tag" style="margin:0" data-en="HEADLESS TERMINAL PROJECTION (@moonplot.tty)" data-zh="无头终端字符投影 (@moonplot.tty)">HEADLESS TERMINAL PROJECTION (@moonplot.tty)</span>
-        </div>
-        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--bi-ink-faint)" data-en="62×12 cell raster compiled from Panel 01" data-zh="由左上趋势图同一实例实时栅格化 (62×12)">62×12 cell raster compiled from Panel 01</span>
+    <!-- FIG.02 — headline measures, each traced by the same engine. -->
+    <section class="sec reveal" aria-labelledby="h-measures">
+      <div class="sec__head">
+        <span class="sec__fig">FIG. 02</span>
+        <h2 class="sec__title" id="h-measures" data-en="Measures" data-zh="指标">Measures</h2>
+        <span class="sec__note" data-en="Each trace drawn by the library" data-zh="每条微趋势均由库绘制">Each trace drawn by the library</span>
       </div>
-      <pre class="code-panel" id="slot-tty"></pre>
+      <div class="measures" id="measures"></div>
     </section>
 
-    <!-- 4-Package Architecture Strip -->
-    <section class="bento-frame bi-pkg-strip">
-      <article class="pkg-cell">
-        <span class="bi-tag">01 · SPEC</span>
-        <h3 data-en="Scales, Themes &amp; Nice Ticks" data-zh="坐标尺度、主题与刻度校准">Scales, Themes &amp; Nice Ticks</h3>
-        <p data-en="Linear, Log, and Ordinal scales paired with Heckbert nice_ticks and customizable light/dark PlotTheme palettes." data-zh="提供线性、对数与序数坐标轴，内置 nice_ticks 自动刻度算法与可定制深浅色盘。">Linear, Log, and Ordinal scales paired with <code>nice_ticks</code> and customizable <code>PlotTheme</code> palettes.</p>
-      </article>
-      <article class="pkg-cell">
-        <span class="bi-tag">02 · GRAMMAR</span>
-        <h3 data-en="Fluent Layers &amp; DataFrame Binding" data-zh="流式图层与数据框直连">Fluent Layers &amp; DataFrame Binding</h3>
-        <p data-en="Chain geom_line, geom_area, geom_bar, geom_scatter, geom_hist, or bind typed columns directly via Plot::from_df." data-zh="链式叠加折线、面积、柱图、散点、直方图，或通过 Plot::from_df 直接绑定 moondata 列。">Chain <code>geom_line</code>, <code>geom_area</code>, <code>geom_bar</code>, <code>geom_scatter</code>, <code>geom_hist</code>, or bind via <code>Plot::from_df</code>.</p>
-      </article>
-      <article class="pkg-cell">
-        <span class="bi-tag">03 · RENDER</span>
-        <h3 data-en="Vector &amp; Terminal Compilation" data-zh="矢量帧与终端双路编译">Vector &amp; Terminal Compilation</h3>
-        <p data-en="Compiles PlotSpec into moonsurf DrawCmd lists with semantic accessibility nodes, emitting standalone SVG or ANSI TTY." data-zh="将 PlotSpec 编译为带无障碍语义节点的 moonsurf 绘图指令流，直出独立 SVG 或终端画面。">Compiles <code>PlotSpec</code> into <code>moonsurf</code> draw streams with semantic nodes for SVG or TTY.</p>
-      </article>
-      <article class="pkg-cell">
-        <span class="bi-tag">04 · PLOT3D</span>
-        <h3 data-en="3D Surface &amp; Isometric Fallback" data-zh="三维曲面与等轴投影兜底">3D Surface &amp; Isometric Fallback</h3>
-        <p data-en="Surface3D emits hardware moonsurf Pass3D meshes alongside painter-sorted isometric vector quads for 2D/SVG viewers." data-zh="Surface3D 同时生成硬件 Pass3D 网格与画家算法排序的等轴矢量四边形，无 GPU 亦可清晰成图。"><code>Surface3D</code> emits hardware <code>Pass3D</code> meshes alongside painter-sorted isometric quads for SVG.</p>
-      </article>
-    </section>
-
-    <footer class="bi-footer">
-      <span>moonplot · Apache-2.0</span>
-      <div class="bi-footer-links">
-        <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
-        <a href="./api.html" data-en="Spec API" data-zh="接口索引">Spec API</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moonplot">GitHub</a>
+    <!-- FIG.03 — four views on one cursor. -->
+    <section class="sec reveal" aria-labelledby="h-matrix">
+      <div class="sec__head">
+        <span class="sec__fig">FIG. 03</span>
+        <h2 class="sec__title" id="h-matrix" data-en="View matrix" data-zh="联动视图矩阵">View matrix</h2>
+        <span class="sec__note" data-en="Hover any panel to move the cursor" data-zh="悬浮任一视图即可联动游标">Hover any panel to move the cursor</span>
       </div>
-    </footer>
+
+      <div class="matrix" id="matrix">
+        <article class="cell">
+          <div class="cell__head">
+            <span class="sec__fig">03-A</span>
+            <h3 class="cell__title" data-en="Weekly change" data-zh="周环比增量">Weekly change</h3>
+            <span class="cell__api">geom_bar</span>
+          </div>
+          <div class="cell__plot">
+            <div class="plot" data-plot="delta" data-panel="delta" role="img" aria-label="Week over week change">
+              <div class="plot__stage" data-stage></div>
+              <svg class="plot__cursor" data-cursor aria-hidden="true"></svg>
+            </div>
+          </div>
+        </article>
+        <article class="cell">
+          <div class="cell__head">
+            <span class="sec__fig">03-B</span>
+            <h3 class="cell__title" data-en="Segment contribution" data-zh="分部贡献度">Segment contribution</h3>
+            <span class="cell__api">geom_bar &middot; ordinal</span>
+          </div>
+          <div class="cell__plot">
+            <div class="plot" data-plot="segments" data-panel="segments" role="img" aria-label="Segment contribution, click a bar to drill in">
+              <div class="plot__stage" data-stage></div>
+              <svg class="plot__cursor" data-cursor aria-hidden="true"></svg>
+            </div>
+            <span class="cell__hint" data-en="Click a bar to drill" data-zh="点击柱体下钻">Click a bar to drill</span>
+          </div>
+        </article>
+        <article class="cell">
+          <div class="cell__head">
+            <span class="sec__fig">03-C</span>
+            <h3 class="cell__title" data-en="Response dispersion" data-zh="响应离散与拟合">Response dispersion</h3>
+            <span class="cell__api">geom_scatter + fit</span>
+          </div>
+          <div class="cell__plot">
+            <div class="plot" data-plot="scatter" data-panel="scatter" role="img" aria-label="Load against response with a fitted envelope">
+              <div class="plot__stage" data-stage></div>
+              <svg class="plot__cursor" data-cursor aria-hidden="true"></svg>
+            </div>
+          </div>
+        </article>
+        <article class="cell">
+          <div class="cell__head">
+            <span class="sec__fig">03-D</span>
+            <h3 class="cell__title" data-en="Response surface" data-zh="等轴响应曲面">Response surface</h3>
+            <span class="cell__api">Surface3D &middot; Pass3D</span>
+          </div>
+          <div class="cell__plot">
+            <div class="plot" data-plot="surface" role="img" aria-label="Three dimensional response surface in isometric projection">
+              <div class="plot__stage" data-stage></div>
+              <span class="plot__mark plot__mark--tl">Z · RESPONSE</span>
+              <span class="plot__mark plot__mark--bl" data-en="Row 01–11" data-zh="行 01–11">Row 01&ndash;11</span>
+              <span class="plot__mark plot__mark--br" data-en="Column 01–11" data-zh="列 01–11">Column 01&ndash;11</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="bus" id="bus">
+        <span class="bus__label" data-en="Cursor bus" data-zh="游标读数总线">Cursor bus</span>
+        <div class="bus__channels" id="bus-channels"></div>
+        <span class="bus__hint" id="bus-hint" data-en="move the pointer" data-zh="移动指针">move the pointer</span>
+      </div>
+    </section>
+
+    <!-- FIG.04 — the same spec as terminal cells. -->
+    <section class="sec reveal" aria-labelledby="h-term">
+      <div class="sec__head">
+        <span class="sec__fig">FIG. 04</span>
+        <h2 class="sec__title" id="h-term" data-en="Terminal projection" data-zh="终端投影">Terminal projection</h2>
+        <span class="sec__note" data-en="Same PlotSpec &middot; 64 × 18 cells" data-zh="同一份 PlotSpec &middot; 64 × 14 单元">Same PlotSpec &middot; 64 &times; 14 cells</span>
+      </div>
+      <div class="term" id="term">
+        <div class="term__bar">
+          <span><b data-en="ansi drawer" data-zh="ANSI 抽屉">ansi drawer</b> &middot; <span data-en="@moonplot.tty" data-zh="@moonplot.tty">@moonplot.tty</span></span>
+          <button class="term__toggle" type="button" id="term-toggle" aria-expanded="false" aria-controls="term-body">
+            <span data-en="Open" data-zh="展开">Open</span>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5 5 7.5 9 3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+        </div>
+        <div class="term__body" id="term-body">
+          <div class="term__clip">
+            <div class="term__screen" id="term-screen"><pre id="term-pre"></pre></div>
+          </div>
+        </div>
+        <div class="term__foot">
+          <span data-en="Cell raster &middot; decoded in the page" data-zh="字符栅格 &middot; 页面内解码">Cell raster &middot; decoded in the page</span>
+          <span id="term-meta">64 × 18</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIG.05 — how a plot becomes a frame becomes a picture. -->
+    <section class="sec reveal" aria-labelledby="h-chain">
+      <div class="sec__head">
+        <span class="sec__fig">FIG. 05</span>
+        <h2 class="sec__title" id="h-chain" data-en="Compilation chain" data-zh="编译链路">Compilation chain</h2>
+        <span class="sec__note" data-en="One frame, five presenters" data-zh="一帧，五种呈现">One frame, five presenters</span>
+      </div>
+      <div class="chain">
+        <article class="stage">
+          <span class="stage__num">01</span>
+          <h3 class="stage__name">spec</h3>
+          <p class="stage__role" data-en="Scales, ticks, themes and the series a figure is made of." data-zh="坐标尺度、刻度、主题与构成图形的数据序列。">Scales, ticks, themes and the series a figure is made of.</p>
+          <div class="stage__verbs"><span>PlotSpec</span><span>PlotTheme</span><span>nice_ticks</span><span>Scale</span></div>
+          <span class="stage__arrow" aria-hidden="true"></span>
+        </article>
+        <article class="stage">
+          <span class="stage__num">02</span>
+          <h3 class="stage__name">grammar</h3>
+          <p class="stage__role" data-en="The fluent builder: layer geoms, bind a DataFrame, freeze the spec." data-zh="流式构建器：叠加几何、绑定数据框、冻结为规格。">The fluent builder: layer geoms, bind a DataFrame, freeze the spec.</p>
+          <div class="stage__verbs"><span>Plot</span><span>geom_line</span><span>geom_area</span><span>from_df</span></div>
+          <span class="stage__arrow" aria-hidden="true"></span>
+        </article>
+        <article class="stage">
+          <span class="stage__num">03</span>
+          <h3 class="stage__name">render</h3>
+          <p class="stage__role" data-en="Walks the spec once and emits moonsurf draw commands plus a semantic tree." data-zh="单遍遍历规格，输出 moonsurf 绘图指令与语义树。">Walks the spec once and emits moonsurf draw commands plus a semantic tree.</p>
+          <div class="stage__verbs"><span>Frame</span><span>DrawCmd</span><span>to_svg</span><span>to_tty</span></div>
+          <span class="stage__arrow" aria-hidden="true"></span>
+        </article>
+        <article class="stage">
+          <span class="stage__num">04</span>
+          <h3 class="stage__name">plot3d</h3>
+          <p class="stage__role" data-en="Surface grids as a GPU pass, with painter-ordered isometric quads for 2D hosts." data-zh="曲面网格输出为 GPU 通道，并为二维宿主提供画家排序的等轴四边形。">Surface grids as a GPU pass, with painter-ordered isometric quads for 2D hosts.</p>
+          <div class="stage__verbs"><span>Surface3D</span><span>Pass3D</span><span>isometric</span></div>
+        </article>
+        <div class="chain__foot">
+          <span><i></i><b>moonsurf.Frame</b></span>
+          <span data-en="presents to" data-zh="呈现为">presents to</span>
+          <b>SVG</b><span>&middot;</span><b>ANSI cells</b><span>&middot;</span><b>Canvas</b><span>&middot;</span><b>DOM</b><span>&middot;</span><b>Pass3D</b>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <script type="module">
-    let activeCohort = "cloud";
-    let engine = null;
+  <footer class="colophon">
+    <div class="creed">
+      <img src="./assets/logo.svg" alt="moonplot" width="58" height="58" />
+      <p data-en="A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn." data-zh="MoonBit 的图形语法：声明一次图形，便可在任何能绘制帧的终端上呈现。">A grammar of graphics for MoonBit: declare the figure once, present it anywhere a frame can be drawn.</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Read" data-zh="阅读">Read</h4>
+      <a href="./guide.html" data-en="Playbook" data-zh="绘图手册">Playbook</a>
+      <a href="./api.html" data-en="Measure catalog" data-zh="接口目录">Measure catalog</a>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Fetch" data-zh="获取">Fetch</h4>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonplot">mooncakes.io</a>
+      <p>moon add moonbitstack/moonplot</p>
+    </div>
+    <div class="stamp">
+      <h4 data-en="Source" data-zh="源码">Source</h4>
+      <a href="https://github.com/moonbitstack/moonplot">github.com/moonbitstack</a>
+      <p>Apache-2.0</p>
+    </div>
+    <div class="stamp stamp--end">
+      <h4 data-en="Sheet" data-zh="图幅">Sheet</h4>
+      <p class="sheetno" data-en="01 / 03 &middot; Scale 1:1" data-zh="01 / 03 &middot; 比例 1:1">01 / 03 &middot; Scale 1:1</p>
+    </div>
+    <div class="colophon__base">
+      <span>moonplot &middot; grammar of graphics for MoonBit</span>
+      <span>Apache-2.0 &middot; <span data-en="drawn on a moonsurf frame" data-zh="由 moonsurf 帧绘制">drawn on a moonsurf frame</span></span>
+    </div>
+  </footer>
 
-    function decodeAnsiGrid(raw, cols = 62, rows = 12) {
-      const grid = Array.from({ length: rows }, () => Array(cols).fill(" "));
-      let r = 0, c = 0, i = 0;
-      const s = String(raw || "");
-      while (i < s.length) {
-        if (s.charCodeAt(i) === 27 && s[i + 1] === "[") {
-          const m = s.slice(i).match(/^\x1b\[([0-9;?]*)([A-Za-z])/);
-          if (m) {
-            if (m[2] === "H" || m[2] === "f") {
-              const parts = m[1].split(";");
-              r = Math.max(0, Math.min(rows - 1, (parseInt(parts[0] || "1", 10) || 1) - 1));
-              c = Math.max(0, Math.min(cols - 1, (parseInt(parts[1] || "1", 10) || 1) - 1));
-            }
-            i += m[0].length;
-            continue;
-          }
-        }
-        const ch = s[i++];
-        if (ch === "\n") { r = Math.min(rows - 1, r + 1); c = 0; }
-        else if (ch !== "\r") {
-          if (r < rows && c < cols) grid[r][c] = ch;
-          c += 1;
-        }
-      }
-      return grid.map((row) => row.join("").replace(/\s+$/, "")).join("\n").replace(/^\n+|\n+$/g, "");
-    }
+</div>
 
-    function paint() {
-      if (!engine) return;
-      const isDark = document.documentElement.dataset.resolvedTheme === "dark";
-      const data = JSON.parse(engine.render_bi_deck(activeCohort, isDark));
-      document.getElementById("slot-trend").innerHTML = data.trendSvg;
-      document.getElementById("slot-bar").innerHTML = data.barSvg;
-      document.getElementById("slot-scatter").innerHTML = data.scatterSvg;
-      document.getElementById("slot-3d").innerHTML = data.surf3dSvg;
-      document.getElementById("slot-tty").textContent = decodeAnsiGrid(data.tty, 62, 12);
-      document.getElementById("kpi-peak").textContent = data.kpiPeak;
-      document.getElementById("kpi-delta").textContent = data.kpiDelta;
-      document.getElementById("kpi-vol").textContent = data.kpiVol;
-      document.getElementById("kpi-ridge").textContent = data.kpiRidge;
-    }
+<div class="scrim" id="scrim"></div>
 
-    try {
-      engine = await import("./engine/moonplot.js");
-      paint();
-    } catch (err) {
-      document.getElementById("slot-tty").textContent = "Run `moon build --target js --release src/examples/browser` to compile docs/engine/moonplot.js (" + err.message + ")";
-    }
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Segment drill">
+  <div class="drawer__bar">
+    <span><b data-en="Drill" data-zh="下钻">Drill</b> &middot; <span id="drawer-segment">—</span></span>
+    <button class="drawer__x" type="button" id="drawer-close" aria-label="Close">
+      <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body">
+    <div class="drawer__plot">
+      <div class="plot" id="drawer-plot" role="img" aria-label="Segment trend">
+        <div class="plot__stage" data-stage></div>
+      </div>
+    </div>
+    <div class="drawer__stats" id="drawer-stats"></div>
+    <div class="drawer__rows" id="drawer-rows"></div>
+  </div>
+</aside>
 
-    document.querySelectorAll("[data-cohort]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCohort = btn.dataset.cohort;
-        document.querySelectorAll("[data-cohort]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        paint();
-      });
-    });
+<noscript>
+  <div class="sheet"><p class="notice">The figures on this plate are drawn by MoonBit compiled to JavaScript. Enable JavaScript to compile and plot them here.</p></div>
+</noscript>
 
-    window.addEventListener("moonplot:theme", () => paint());
-  </script>
+<script type="module" src="./scripts/plate-home.js"></script>
 </body>
 </html>
