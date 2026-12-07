@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrgba",
+}
+
+// Values
+pub fn nice_ticks(Double, Double, count? : Int32) -> Array[Double]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum GeomKind {
+  Line
+  Scatter
+  Bar
+  Area
+  Histogram
+  Heatmap
+  BoxPlot
+}
+
+#derive(@debug.Debug)
+pub(all) struct PlotSpec {
+  title : String
+  subtitle : String
+  x_label : String
+  y_label : String
+  x_scale : Scale
+  y_scale : Scale
+  theme : PlotTheme
+  series : Array[Series]
+}
+
+#derive(@debug.Debug)
+pub(all) struct PlotTheme {
+  background : @moonrgba.Color
+  panel : @moonrgba.Color
+  grid : @moonrgba.Color
+  axis : @moonrgba.Color
+  text : @moonrgba.Color
+  palette : Array[@moonrgba.Color]
+}
+pub fn PlotTheme::dark() -> Self
+pub fn PlotTheme::light() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Scale {
+  Linear
+  Log
+  Ordinal
+}
+
+#derive(@debug.Debug)
+pub(all) struct Series {
+  name : String
+  kind : GeomKind
+  xs : Array[Double]
+  ys : Array[Double]
+  labels : Array[String]
+  color : @moonrgba.Color?
+  stroke_width : Double
+  point_radius : Double
+}
+
+// Type aliases
+
+// Traits

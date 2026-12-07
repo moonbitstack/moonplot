@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonplot/plot3d",
+  "moonbitstack/moonplot/render",
+  "moonbitstack/moonplot/spec",
+}

@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot/grammar"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonplot/spec",
+  "moonbitstack/moonrgba",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Plot {
+  mut title_text : String
+  mut subtitle_text : String
+  mut x_lbl : String
+  mut y_lbl : String
+  mut x_sc : @spec.Scale
+  mut y_sc : @spec.Scale
+  mut th : @spec.PlotTheme
+  items : Array[@spec.Series]
+}
+pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String?) -> Self raise @col.Refused
+pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?) -> Self
+pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color?) -> Self
+pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color?) -> Self
+pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, width? : Double) -> Self
+pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, radius? : Double) -> Self
+pub fn Plot::new(theme? : @spec.PlotTheme) -> Self
+pub fn Plot::scales(Self, x? : @spec.Scale, y? : @spec.Scale) -> Self
+pub fn Plot::spec(Self) -> @spec.PlotSpec
+pub fn Plot::subtitle(Self, String) -> Self
+pub fn Plot::theme(Self, @spec.PlotTheme) -> Self
+pub fn Plot::title(Self, String) -> Self
+pub fn Plot::x_label(Self, String) -> Self
+pub fn Plot::y_label(Self, String) -> Self
+
+// Type aliases
+
+// Traits

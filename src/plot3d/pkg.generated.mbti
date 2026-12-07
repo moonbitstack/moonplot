@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot/plot3d"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct Surface3D {
+  title : String
+  rows : Int32
+  cols : Int32
+  heights : Array[Double]
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+}
+pub fn Surface3D::new(Int32, Int32, Array[Double], title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self
+pub fn Surface3D::to_frame(Self, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonplot/spec",
+  "moonbitstack/moonsurf/spec" @surf,
+}

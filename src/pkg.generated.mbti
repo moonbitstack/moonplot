@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot"
+
+import {
+  "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonplot/plot3d",
+  "moonbitstack/moonplot/spec",
+}
+
+// Values
+pub fn plot(theme? : @spec.PlotTheme) -> @grammar.Plot
+
+pub fn surface3d(Int32, Int32, Array[Double], title? : String) -> @plot3d.Surface3D
+
+pub fn svg(@grammar.Plot, width? : Double, height? : Double) -> String
+
+pub fn tty(@grammar.Plot, cols? : Int32, rows? : Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonplot",
+  "moonbitstack/moonsurf/record",
+}
+
+pkgtype(kind: "executable")
