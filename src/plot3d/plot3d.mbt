@@ -153,7 +153,7 @@ pub fn Surface3D::to_frame(
   @surf.Frame::new(
     vp,
     background=self.theme.background,
-    title=Some(self.title),
+    title=self.title,
     draw~,
     passes_3d=[pass],
   )

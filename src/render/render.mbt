@@ -339,7 +339,7 @@ pub fn render_frame(
   @surf.Frame::new(
     vp,
     background=th.background,
-    title=if plot.title.is_empty() { None } else { Some(plot.title) },
+    title?=if plot.title.is_empty() { None } else { Some(plot.title) },
     semantic=sem,
     draw~,
   )

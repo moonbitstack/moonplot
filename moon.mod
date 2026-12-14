@@ -1,6 +1,6 @@
 name = "moonbitstack/moonplot"
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -26,8 +26,8 @@ description = "Grammar-of-graphics 2D/3D data visualization for MoonBit, renderi
 source = "src"
 
 import {
-  "moonbitstack/moonsurf@0.0.2",
-  "moonbitstack/moonrgba@0.2.2",
-  "moonbitstack/moonmath@0.3.0",
-  "moonbitstack/moondata@0.0.1",
+  "moonbitstack/moonsurf@0.1.1",
+  "moonbitstack/moonrgba@0.2.3",
+  "moonbitstack/moonmath@0.4.0",
+  "moonbitstack/moondata@0.1.0",
 }

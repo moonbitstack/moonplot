@@ -31,7 +31,7 @@
   <header class="mast" id="mast">
     <div class="mast__micro">
       <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
-      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.0.1 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
+      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.1.0 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
     </div>
     <div class="mast__row">
       <a class="brand" href="./" aria-label="moonplot home">
@@ -82,9 +82,9 @@
         <p data-en="Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name." data-zh="所有公开声明，均由接口文件与源码中的文档注释生成。可按包筛选，或直接输入名称检索。">Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name.</p>
       </div>
       <div class="doc-head__meta">
-        <span>v0.0.1</span><br />
-        <span>5 <span data-en="packages" data-zh="个包">packages</span></span><br />
-        <span>33 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>v0.1.0</span><br />
+        <span>6 <span data-en="packages" data-zh="个包">packages</span></span><br />
+        <span>37 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
     </div>
 
@@ -93,15 +93,16 @@
         <span data-en="Filter" data-zh="筛选">Filter</span>
         <input id="catalog-query" type="search" placeholder="geom, scale, theme, surface" data-placeholder-en="geom, scale, theme, surface" data-placeholder-zh="图元、刻度、主题、曲面" aria-label="Filter declarations" />
       </label>
-      <span class="catalog-bar__count"><b id="catalog-count">33</b> <span data-en="shown" data-zh="条可见">shown</span></span>
+      <span class="catalog-bar__count"><b id="catalog-count">37</b> <span data-en="shown" data-zh="条可见">shown</span></span>
     </div>
 
     <div class="pkgs" role="group" aria-label="Packages">
       <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">
-        <span data-en="All" data-zh="全部">All</span><i>33</i>
+        <span data-en="All" data-zh="全部">All</span><i>37</i>
       </button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>4</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>15</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/laws" aria-pressed="false"><span>laws</span><i>4</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>3</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/render" aria-pressed="false"><span>render</span><i>3</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>8</i></button>
@@ -221,6 +222,32 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::y_label(Self, String) -&gt; Self</pre>
           <div><p class="decl__doc">Set the Y-axis label.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+    </section>
+    <section class="pkg" data-pkg="moonbitstack/moonplot/laws" id="pkg-laws">
+      <div class="pkg__head">
+        <h2>moonbitstack/moonplot/laws</h2>
+        <span>4 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+      </div>
+        <div class="decl" data-decl="axis_tick_count_bounded" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn axis_tick_count_bounded(Int32, Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="channel_clamp_in_unit_range" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn channel_clamp_in_unit_range(Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="facet_grid_cell_capacity" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn facet_grid_cell_capacity(Int32, Int32, Int32) -&gt; Bool</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="viewport_dimensions_positive" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn viewport_dimensions_positive(Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
     </section>
     <section class="pkg" data-pkg="moonbitstack/moonplot/plot3d" id="pkg-plot3d">
