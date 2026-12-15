@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonplot",
+  "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonplot/plot3d",
+  "moonbitstack/moonplot/spec",
+  "moonbitstack/moonvec",
+}
+
+pkgtype(kind: "executable")

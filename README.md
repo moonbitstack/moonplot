@@ -35,9 +35,25 @@ vector SVG, ANSI terminal cells, an HTML canvas, the DOM, or a native GPU pass.
 - **Scales and ticks** — linear, log and ordinal domains with `nice_ticks` rounding, and a
   `PlotTheme` that carries the palette, grid and axis inks.
 - **Geoms** — `geom_line`, `geom_area`, `geom_bar`, `geom_scatter`, `geom_hist`, layerable in call order.
-- **Data** — bind columns of a `moondata` `DataFrame` by name with `Plot::from_df`.
-- **Surfaces** — `surface3d` turns a height grid into a `Pass3D` slot plus painter-ordered
-  isometric quads, so a host without a GPU still draws the mesh.
+- **Data** — bind columns of a `moondata` `DataFrame` by name with `Plot::from_df`, or bind `@moonvec.NDArray` tensors directly with `Plot::from_ndarray` and `Plot::geom_hist_ndarray`.
+- **Surfaces & 3D** — `Surface3D::from_ndarray` and `PointCloud3D::from_ndarray` build `moon3d` meshes (`to_mesh`), scenes (`to_scene`), and `Pass3D` render passes (`to_pass3d`) alongside isometric fallback quads.
+
+```moonbit
+let y = @moonvec.array([1.0, 4.0, 9.0])
+let p2 = @grammar.Plot::new()
+  .from_ndarray(y, name="signal")
+  .geom_hist_ndarray(y, bins=3, name="hist")
+assert_true(@moonplot.svg(p2).contains("<svg"))
+
+let grid = @moonvec.matrix([[0.0, 0.5], [0.4, 0.9]])
+let surf = @plot3d.Surface3D::from_ndarray(grid, title="Height")
+assert_eq(surf.to_mesh().triangle_count(), 2)
+assert_eq(surf.to_scene().nodes.length(), 1)
+assert_eq(surf.to_pass3d().scene_tag, "moonplot/surface3d")
+
+let cloud = @plot3d.PointCloud3D::from_ndarray(@moonvec.matrix([[0.0, 0.0, 0.0], [1.0, 2.0, 3.0]]))
+assert_eq(cloud.to_scene().nodes.length(), 2)
+```
 
 ## Packages
 
