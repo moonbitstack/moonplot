@@ -261,6 +261,52 @@ pub fn Plot::from_df(
 }
 
 ///|
+/// Append a 2D series directly from 1-D `@moonvec.NDArray` buffers.
+pub fn Plot::from_ndarray(
+  self : Plot,
+  y : @moonvec.NDArray,
+  x? : @moonvec.NDArray,
+  kind~ : @spec.GeomKind = @spec.GeomKind::Line,
+  name~ : String = "ndarray",
+  color~ : @moonrgba.Color? = None,
+) -> Plot raise @moonvec.Refused {
+  if y.ndim() != 1 {
+    raise @moonvec.Refused::Domain(
+      message="Plot::from_ndarray expects 1-D y array",
+    )
+  }
+  let ys = y.to_doubles()
+  let xs : Array[Double] = match x {
+    Some(xa) => {
+      if xa.ndim() != 1 {
+        raise @moonvec.Refused::Domain(
+          message="Plot::from_ndarray expects 1-D x array",
+        )
+      }
+      if xa.size() != y.size() {
+        raise @moonvec.Refused::ShapeMismatch(want=y.shape(), got=xa.shape())
+      }
+      xa.to_doubles()
+    }
+    None => Array::makei(ys.length(), fn(i) { i.to_double() })
+  }
+  self.add_series(name, kind, xs, ys, [], color, 2.0, 4.0)
+}
+
+///|
+/// Append a binned histogram series directly from a `@moonvec.NDArray`.
+pub fn Plot::geom_hist_ndarray(
+  self : Plot,
+  values : @moonvec.NDArray,
+  bins~ : Int32 = 8,
+  name~ : String = "hist",
+  color~ : @moonrgba.Color? = None,
+) -> Plot raise @moonvec.Refused {
+  let vals = values.to_doubles()
+  self.geom_hist(vals, bins~, name~, color~)
+}
+
+///|
 /// Freeze the builder into an immutable `@spec.PlotSpec`.
 pub fn Plot::spec(self : Plot) -> @spec.PlotSpec {
   {

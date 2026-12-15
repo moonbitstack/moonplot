@@ -84,7 +84,7 @@
       <div class="doc-head__meta">
         <span>v0.1.0</span><br />
         <span>6 <span data-en="packages" data-zh="个包">packages</span></span><br />
-        <span>37 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>49 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
     </div>
 
@@ -93,17 +93,17 @@
         <span data-en="Filter" data-zh="筛选">Filter</span>
         <input id="catalog-query" type="search" placeholder="geom, scale, theme, surface" data-placeholder-en="geom, scale, theme, surface" data-placeholder-zh="图元、刻度、主题、曲面" aria-label="Filter declarations" />
       </label>
-      <span class="catalog-bar__count"><b id="catalog-count">37</b> <span data-en="shown" data-zh="条可见">shown</span></span>
+      <span class="catalog-bar__count"><b id="catalog-count">49</b> <span data-en="shown" data-zh="条可见">shown</span></span>
     </div>
 
     <div class="pkgs" role="group" aria-label="Packages">
       <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">
-        <span data-en="All" data-zh="全部">All</span><i>37</i>
+        <span data-en="All" data-zh="全部">All</span><i>49</i>
       </button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>4</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>15</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>17</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/laws" aria-pressed="false"><span>laws</span><i>4</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>3</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>13</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/render" aria-pressed="false"><span>render</span><i>3</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>8</i></button>
     </div>
@@ -137,7 +137,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/grammar" id="pkg-grammar">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/grammar</h2>
-        <span>15 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>17 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="Plot {" data-kind="struct">
           <span class="decl__kind">struct</span>
@@ -158,6 +158,11 @@
           <pre class="decl__sig" data-nocheck>pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String?) -&gt; Self raise @col.Refused</pre>
           <div><p class="decl__doc">Append a series directly from a `moondata` `DataFrame`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::from_ndarray" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::from_ndarray(Self, @moonvec.NDArray, x? : @moonvec.NDArray, kind? : @spec.GeomKind, name? : String, color? : @moonrgba.Color?) -&gt; Self raise @moonvec.Refused</pre>
+          <div><p class="decl__doc">Append a 2D series directly from 1-D `@moonvec.NDArray` buffers.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_area" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
@@ -172,6 +177,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
           <div><p class="decl__doc">Add a binned histogram series from raw samples.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::geom_hist_ndarray" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist_ndarray(Self, @moonvec.NDArray, bins? : Int32, name? : String, color? : @moonrgba.Color?) -&gt; Self raise @moonvec.Refused</pre>
+          <div><p class="decl__doc">Append a binned histogram series directly from a `@moonvec.NDArray`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_line" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -253,8 +263,45 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/plot3d" id="pkg-plot3d">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/plot3d</h2>
-        <span>3 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>13 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
+        <div class="decl" data-decl="PointCloud3D {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct PointCloud3D {
+  title : String
+  xs : Array[Double]
+  ys : Array[Double]
+  zs : Array[Double]
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+  marker_radius : Float
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PointCloud3D::from_ndarray" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::from_ndarray(@moonvec.NDArray, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme, marker_radius? : Float) -&gt; Self raise @moonvec.Refused</pre>
+          <div><p class="decl__doc">Build a `PointCloud3D` from a 2-D `[N, 3]` `@moonvec.NDArray`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PointCloud3D::new" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::new(Array[Double], Array[Double], Array[Double], title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme, marker_radius? : Float) -&gt; Self</pre>
+          <div><p class="decl__doc">Create a `PointCloud3D` from parallel coordinate arrays.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PointCloud3D::to_frame" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::to_frame(Self, width? : Double, height? : Double) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
+          <div><p class="decl__doc">Render this point cloud to a `moonsurf.Frame` carrying its `Pass3D`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PointCloud3D::to_pass3d" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -&gt; @moonbitstack/moonsurf/spec.Pass3D</pre>
+          <div><p class="decl__doc">Export this point cloud as a `@surf.Pass3D` via `moon3d` scene projection.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PointCloud3D::to_scene" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::to_scene(Self, material_name? : String) -&gt; @scene.Scene</pre>
+          <div><p class="decl__doc">Build a `@scene.Scene` (`moon3d`) with one marker node per 3D point.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Surface3D {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) struct Surface3D {
@@ -266,6 +313,11 @@
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Surface3D::from_ndarray" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Surface3D::from_ndarray(@moonvec.NDArray, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -&gt; Self raise @moonvec.Refused</pre>
+          <div><p class="decl__doc">Build a `Surface3D` from a 2-D `@moonvec.NDArray` height grid `[rows, cols]`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Surface3D::new" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Surface3D::new(Int32, Int32, Array[Double], title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -&gt; Self</pre>
@@ -275,6 +327,21 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_frame(Self, width? : Double, height? : Double) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
           <div><p class="decl__doc">Render the 3D surface to a `moonsurf.Frame` containing a `Pass3D` slot and painter-sorted isometric quads.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Surface3D::to_mesh" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_mesh(Self) -&gt; @scene.Mesh</pre>
+          <div><p class="decl__doc">Build a `@scene.Mesh` (`moon3d`) representing this 3D height surface.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Surface3D::to_pass3d" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -&gt; @moonbitstack/moonsurf/spec.Pass3D</pre>
+          <div><p class="decl__doc">Export this 3D surface as a `@surf.Pass3D` via `moon3d` scene projection.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Surface3D::to_scene" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_scene(Self, material_name? : String) -&gt; @scene.Scene</pre>
+          <div><p class="decl__doc">Build a `@scene.Scene` (`moon3d`) containing this surface mesh and PBR material.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
     </section>
     <section class="pkg" data-pkg="moonbitstack/moonplot/render" id="pkg-render">

@@ -24,6 +24,152 @@ pub fn Surface3D::new(
 }
 
 ///|
+/// Build a `Surface3D` from a 2-D `@moonvec.NDArray` height grid `[rows, cols]`.
+pub fn Surface3D::from_ndarray(
+  grid : @moonvec.NDArray,
+  title~ : String = "Surface 3D",
+  theme~ : @spec.PlotTheme = @spec.PlotTheme::dark(),
+) -> Surface3D raise @moonvec.Refused {
+  if grid.ndim() != 2 {
+    raise @moonvec.Refused::Domain(
+      message="Surface3D::from_ndarray expects 2-D height grid",
+    )
+  }
+  let shape = grid.shape()
+  let rows = shape[0]
+  let cols = shape[1]
+  let heights = grid.to_doubles()
+  Surface3D::new(rows, cols, heights, title~, theme~)
+}
+
+///|
+/// Build a `@scene.Mesh` (`moon3d`) representing this 3D height surface.
+pub fn Surface3D::to_mesh(self : Surface3D) -> @scene.Mesh {
+  if self.rows <= 0 || self.cols <= 0 {
+    return @scene.Mesh::new([], [])
+  }
+  let mut z_min = 0.0
+  let mut z_max = 1.0
+  if !self.heights.is_empty() {
+    z_min = self.heights[0]
+    z_max = self.heights[0]
+    for z in self.heights {
+      if z < z_min {
+        z_min = z
+      }
+      if z > z_max {
+        z_max = z
+      }
+    }
+  }
+  let z_span = if z_max > z_min { z_max - z_min } else { 1.0 }
+  let height_at = fn(r : Int32, c : Int32) -> Double {
+    let rr = if r < 0 { 0 } else if r >= self.rows { self.rows - 1 } else { r }
+    let cc = if c < 0 { 0 } else if c >= self.cols { self.cols - 1 } else { c }
+    let idx = rr * self.cols + cc
+    let raw = if idx >= 0 && idx < self.heights.length() {
+      self.heights[idx]
+    } else {
+      z_min
+    }
+    (raw - z_min) / z_span
+  }
+  let r_den = if self.rows > 1 { (self.rows - 1).to_double() } else { 1.0 }
+  let c_den = if self.cols > 1 { (self.cols - 1).to_double() } else { 1.0 }
+  let vertices : Array[@scene.Vertex3D] = []
+  for r in 0..<self.rows {
+    for c in 0..<self.cols {
+      let u = c.to_double() / c_den
+      let v = r.to_double() / r_den
+      let x = Float::from_double(-1.0 + 2.0 * u)
+      let z = Float::from_double(-1.0 + 2.0 * v)
+      let y = Float::from_double(height_at(r, c))
+      let dz_dc = height_at(r, c + 1) - height_at(r, c - 1)
+      let dz_dr = height_at(r + 1, c) - height_at(r - 1, c)
+      let n = @moonmath.Vec3::new(
+        Float::from_double(-dz_dc),
+        1.0,
+        Float::from_double(-dz_dr),
+      ).normalize()
+      vertices.push(
+        @scene.Vertex3D::new(
+          @moonmath.Vec3::new(x, y, z),
+          n,
+          @moonmath.Vec2::new(Float::from_double(u), Float::from_double(v)),
+        ),
+      )
+    }
+  }
+  let indices : Array[UInt16] = []
+  if self.rows >= 2 && self.cols >= 2 {
+    for r in 0..<(self.rows - 1) {
+      for c in 0..<(self.cols - 1) {
+        let i00 = (r * self.cols + c).to_uint16()
+        let i10 = (r * self.cols + c + 1).to_uint16()
+        let i11 = ((r + 1) * self.cols + c + 1).to_uint16()
+        let i01 = ((r + 1) * self.cols + c).to_uint16()
+        indices.push(i00)
+        indices.push(i10)
+        indices.push(i11)
+        indices.push(i00)
+        indices.push(i11)
+        indices.push(i01)
+      }
+    }
+  }
+  @scene.Mesh::new(vertices, indices)
+}
+
+///|
+/// Build a `@scene.Scene` (`moon3d`) containing this surface mesh and PBR material.
+pub fn Surface3D::to_scene(
+  self : Surface3D,
+  material_name~ : String = "surface",
+) -> @scene.Scene {
+  let scene = @scene.Scene::new()
+  let albedo = self.theme.palette[0]
+  scene.materials.register(
+    material_name,
+    @material.PbrMaterial::new(albedo~, metallic=0.1, roughness=0.45),
+  )
+  ignore(scene.add_node("surface", mesh=Some(self.to_mesh()), material_name~))
+  scene
+}
+
+///|
+/// Export this 3D surface as a `@surf.Pass3D` via `moon3d` scene projection.
+pub fn Surface3D::to_pass3d(
+  self : Surface3D,
+  width~ : Double = 640.0,
+  height~ : Double = 400.0,
+  camera? : @camera.Camera,
+) -> @surf.Pass3D {
+  let box_w = if width > 48.0 { width - 48.0 } else { width }
+  let box_h = if height > 48.0 { height - 48.0 } else { height }
+  let box = @moonmath.Rect::new(
+    @moonmath.Vec2::new(Float::from_double(24.0), Float::from_double(24.0)),
+    @moonmath.Vec2::new(Float::from_double(box_w), Float::from_double(box_h)),
+  )
+  let aspect = Float::from_double(if box_h > 0.0 { box_w / box_h } else { 1.6 })
+  let cam = camera.unwrap_or(
+    @camera.Camera::new(
+      position=@moonmath.Vec3::new(2.2, 1.8, 2.2),
+      target=@moonmath.Vec3::new(0.0, 0.4, 0.0),
+      aspect~,
+    ),
+  )
+  self
+  .to_scene()
+  .to_pass3d(
+    "plot3d",
+    box,
+    cam,
+    clear_color=self.theme.background,
+    scene_tag="moonplot/surface3d",
+  )
+}
+
+///|
 /// Render the 3D surface to a `moonsurf.Frame` containing a `Pass3D` slot and painter-sorted isometric quads.
 pub fn Surface3D::to_frame(
   self : Surface3D,
@@ -31,12 +177,6 @@ pub fn Surface3D::to_frame(
   height~ : Double = 400.0,
 ) -> @surf.Frame {
   let vp = @surf.Viewport::new(width, height)
-  let box_w = if width > 48.0 { width - 48.0 } else { width }
-  let box_h = if height > 48.0 { height - 48.0 } else { height }
-  let box = @moonmath.Rect::new(
-    @moonmath.Vec2::new(Float::from_double(24.0), Float::from_double(24.0)),
-    @moonmath.Vec2::new(Float::from_double(box_w), Float::from_double(box_h)),
-  )
   let draw : Array[@surf.DrawCmd] = []
   if !self.title.is_empty() {
     draw.push(
@@ -144,12 +284,7 @@ pub fn Surface3D::to_frame(
     }
   }
 
-  let pass = @surf.Pass3D::new(
-    "plot3d",
-    box,
-    clear_color=self.theme.background,
-    scene_tag="moonplot/surface3d",
-  )
+  let pass = self.to_pass3d(width~, height~)
   @surf.Frame::new(
     vp,
     background=self.theme.background,

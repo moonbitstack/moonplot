@@ -30,4 +30,6 @@ import {
   "moonbitstack/moonrgba@0.2.3",
   "moonbitstack/moonmath@0.4.0",
   "moonbitstack/moondata@0.1.0",
+  "moonbitstack/moonvec@0.2.0",
+  "moonbitstack/moon3d@0.0.1",
 }

@@ -5,6 +5,7 @@ import {
   "moonbitstack/moondata/col",
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
+  "moonbitstack/moonvec",
 }
 
 // Values
@@ -23,9 +24,11 @@ pub struct Plot {
   items : Array[@spec.Series]
 }
 pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String?) -> Self raise @col.Refused
+pub fn Plot::from_ndarray(Self, @moonvec.NDArray, x? : @moonvec.NDArray, kind? : @spec.GeomKind, name? : String, color? : @moonrgba.Color?) -> Self raise @moonvec.Refused
 pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?) -> Self
 pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color?) -> Self
 pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color?) -> Self
+pub fn Plot::geom_hist_ndarray(Self, @moonvec.NDArray, bins? : Int32, name? : String, color? : @moonrgba.Color?) -> Self raise @moonvec.Refused
 pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, width? : Double) -> Self
 pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, radius? : Double) -> Self
 pub fn Plot::new(theme? : @spec.PlotTheme) -> Self

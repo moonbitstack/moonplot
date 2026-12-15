@@ -1,5 +1,6 @@
 import {
   "moonbitstack/moondata/col",
+  "moonbitstack/moonvec",
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
 }

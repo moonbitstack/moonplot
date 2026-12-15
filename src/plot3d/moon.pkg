@@ -1,5 +1,9 @@
 import {
   "moonbitstack/moonmath",
+  "moonbitstack/moon3d/scene",
+  "moonbitstack/moon3d/camera",
+  "moonbitstack/moon3d/material",
+  "moonbitstack/moonvec",
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec" @surf,
