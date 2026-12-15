@@ -1,6 +1,6 @@
 name = "moonbitstack/moonplot"
 
-version = "0.1.0"
+version = "0.1.1"
 
 readme = "README.md"
 
@@ -29,7 +29,7 @@ import {
   "moonbitstack/moonsurf@0.1.1",
   "moonbitstack/moonrgba@0.2.3",
   "moonbitstack/moonmath@0.4.0",
-  "moonbitstack/moondata@0.1.0",
+  "moonbitstack/moondata@0.1.1",
   "moonbitstack/moonvec@0.2.0",
   "moonbitstack/moon3d@0.0.1",
 }
