@@ -344,24 +344,18 @@ fn hero_view(
   let labels = grain_labels(grain)
   let mut plot = @moonplot.plot(theme=th)
   if layers.contains("area") {
-    plot = plot.geom_area(xs, actual, name="Current", color=Some(p.s1))
+    plot = plot.geom_area(xs, actual, name="Current", color=p.s1)
   }
   if layers.contains("target") {
-    plot = plot.geom_line(xs, target, name="Plan", color=Some(p.s2), width=1.15)
+    plot = plot.geom_line(xs, target, name="Plan", color=p.s2, width=1.15)
   }
   if layers.contains("prior") {
-    plot = plot.geom_line(xs, prior, name="Prior", color=Some(p.s3), width=1.15)
+    plot = plot.geom_line(xs, prior, name="Prior", color=p.s3, width=1.15)
   }
   if !layers.contains("area") &&
     !layers.contains("target") &&
     !layers.contains("prior") {
-    plot = plot.geom_line(
-      xs,
-      actual,
-      name="Current",
-      color=Some(p.s1),
-      width=1.4,
-    )
+    plot = plot.geom_line(xs, actual, name="Current", color=p.s1, width=1.4)
   }
   let spec = plot.spec()
   // The engine draws category labels only for series that carry them; a

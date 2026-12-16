@@ -77,7 +77,7 @@ pub fn PointCloud3D::to_scene(
       scene.add_node(
         "pt_\{i}",
         transform=@scene.Transform::from_translation(pos),
-        mesh=Some(marker),
+        mesh=marker,
         material_name~,
       ),
     )

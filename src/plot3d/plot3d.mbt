@@ -132,7 +132,7 @@ pub fn Surface3D::to_scene(
     material_name,
     @material.PbrMaterial::new(albedo~, metallic=0.1, roughness=0.45),
   )
-  ignore(scene.add_node("surface", mesh=Some(self.to_mesh()), material_name~))
+  ignore(scene.add_node("surface", mesh=self.to_mesh(), material_name~))
   scene
 }
 

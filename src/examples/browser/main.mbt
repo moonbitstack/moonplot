@@ -28,7 +28,7 @@ fn panel_delta(
     axis,
     values,
     name="Change",
-    color=Some(p.s1),
+    color=p.s1,
   )
   let svg = svg_of(plot, width, height)
   let g = geom_for(width, height, xs, values, true)
@@ -87,16 +87,10 @@ fn panel_scatter(
 ) -> Json {
   let (fx, fy, up, dn) = fit_samples(d.load, d.response, 40)
   let plot = @moonplot.plot(theme=th)
-    .geom_line(fx, up, name="Envelope upper", color=Some(p.s3), width=0.9)
-    .geom_line(fx, dn, name="Envelope lower", color=Some(p.s3), width=0.9)
-    .geom_line(fx, fy, name="Fit", color=Some(p.s2), width=1.25)
-    .geom_scatter(
-      d.load,
-      d.response,
-      name="Samples",
-      color=Some(p.s1),
-      radius=3.8,
-    )
+    .geom_line(fx, up, name="Envelope upper", color=p.s3, width=0.9)
+    .geom_line(fx, dn, name="Envelope lower", color=p.s3, width=0.9)
+    .geom_line(fx, fy, name="Fit", color=p.s2, width=1.25)
+    .geom_scatter(d.load, d.response, name="Samples", color=p.s1, radius=3.8)
   let svg = svg_of(plot, width, height)
   let all_x : Array[Double] = []
   let all_y : Array[Double] = []
@@ -170,7 +164,7 @@ fn spark(
     xs,
     values,
     name="Trace",
-    color=Some(color),
+    color~,
     width=1.5,
   )
   // A trace carries its own scale; a named x axis would only crowd the brick.
@@ -217,8 +211,8 @@ fn drill_view(
   let xs = index_xs(weekly.length())
   let labels = grain_labels("week")
   let plot = @moonplot.plot(theme=th)
-    .geom_area(xs, weekly, name=d.segments[i], color=Some(p.s1))
-    .geom_line(xs, weekly, name="Trace", color=Some(p.s1), width=1.2)
+    .geom_area(xs, weekly, name=d.segments[i], color=p.s1)
+    .geom_line(xs, weekly, name="Trace", color=p.s1, width=1.2)
   let svg = svg_of(plot, width, height)
   let g = geom_for(width, height, xs, weekly, false)
   let mut peak = weekly[0]
@@ -274,7 +268,7 @@ fn recipe_view(
       xs,
       [18.0, 24.0, 31.0, 29.0, 38.0, 46.0, 52.0, 61.0],
       name="Load",
-      color=Some(p.s1),
+      color=p.s1,
       radius=3.0,
     )
     let cells = @moonplot.tty(plot, cols=48, rows=12)
@@ -297,8 +291,8 @@ fn recipe_view(
     let load = [12.0, 19.0, 27.0, 34.0, 41.0, 48.0, 56.0, 63.0, 71.0, 79.0]
     let resp = [4.2, 4.9, 5.4, 6.1, 7.0, 8.1, 9.6, 11.4, 13.9, 17.2]
     let plot = @moonplot.plot(theme=th)
-      .geom_scatter(load, resp, name="Samples", color=Some(p.s1), radius=3.6)
-      .geom_line(load, resp, name="Trend", color=Some(p.s2), width=1.2)
+      .geom_scatter(load, resp, name="Samples", color=p.s1, radius=3.6)
+      .geom_line(load, resp, name="Trend", color=p.s2, width=1.2)
     return { "svg": jstr(svg_of(plot, width, height)), "tty": jstr("") }
   }
   if name == "df" {
@@ -307,14 +301,14 @@ fn recipe_view(
         [1.0, 2.0, 3.0],
         [42.5, 51.0, 64.8],
         name="ARR",
-        color=Some(p.s1),
+        color=p.s1,
         width=2.0,
       )
       .geom_scatter(
         [1.0, 2.0, 3.0],
         [42.5, 51.0, 64.8],
         name="Quarters",
-        color=Some(p.s1),
+        color=p.s1,
         radius=3.6,
       )
     return { "svg": jstr(svg_of(plot, width, height)), "tty": jstr("") }
@@ -330,7 +324,7 @@ fn recipe_view(
       xs,
       [104.0, 122.0, 138.0, 152.0, 168.0, 186.0, 204.0, 222.0],
       name="Plan",
-      color=Some(p.s2),
+      color=p.s2,
       width=1.1,
     )
   { "svg": jstr(svg_of(plot, width, height)), "tty": jstr("") }
@@ -393,7 +387,7 @@ pub fn render_deck(
     index_xs(weekly.length()),
     weekly,
     name="Current",
-    color=Some(p.s1),
+    color=p.s1,
     radius=3.0,
   )
   let j : Json = {

@@ -31,7 +31,7 @@
   <header class="mast" id="mast">
     <div class="mast__micro">
       <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
-      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.1.1 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
+      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.2.0 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
     </div>
     <div class="mast__row">
       <a class="brand" href="./" aria-label="moonplot home">
@@ -82,7 +82,7 @@
         <p data-en="Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name." data-zh="所有公开声明，均由接口文件与源码中的文档注释生成。可按包筛选，或直接输入名称检索。">Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name.</p>
       </div>
       <div class="doc-head__meta">
-        <span>v0.1.1</span><br />
+        <span>v0.2.0</span><br />
         <span>6 <span data-en="packages" data-zh="个包">packages</span></span><br />
         <span>49 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
@@ -155,42 +155,42 @@
         </div>
         <div class="decl" data-decl="Plot::from_df" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String?) -&gt; Self raise @col.Refused</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String) -&gt; Self raise @col.Refused</pre>
           <div><p class="decl__doc">Append a series directly from a `moondata` `DataFrame`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::from_ndarray" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::from_ndarray(Self, @moonvec.NDArray, x? : @moonvec.NDArray, kind? : @spec.GeomKind, name? : String, color? : @moonrgba.Color?) -&gt; Self raise @moonvec.Refused</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::from_ndarray(Self, @moonvec.NDArray, x? : @moonvec.NDArray, kind? : @spec.GeomKind, name? : String, color? : @moonrgba.Color) -&gt; Self raise @moonvec.Refused</pre>
           <div><p class="decl__doc">Append a 2D series directly from 1-D `@moonvec.NDArray` buffers.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_area" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add a filled area series.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_bar" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add a categorical bar series.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_hist" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color?) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add a binned histogram series from raw samples.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_hist_ndarray" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist_ndarray(Self, @moonvec.NDArray, bins? : Int32, name? : String, color? : @moonrgba.Color?) -&gt; Self raise @moonvec.Refused</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_hist_ndarray(Self, @moonvec.NDArray, bins? : Int32, name? : String, color? : @moonrgba.Color) -&gt; Self raise @moonvec.Refused</pre>
           <div><p class="decl__doc">Append a binned histogram series directly from a `@moonvec.NDArray`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_line" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, width? : Double) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, width? : Double) -&gt; Self</pre>
           <div><p class="decl__doc">Add a line series.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_scatter" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color?, radius? : Double) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, radius? : Double) -&gt; Self</pre>
           <div><p class="decl__doc">Add a scatter series.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::new" data-kind="fn">

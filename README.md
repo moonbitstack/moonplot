@@ -65,6 +65,10 @@ assert_eq(cloud.to_scene().nodes.length(), 2)
 | `moonplot/plot3d` | `Surface3D` emitting `Pass3D` and isometric quads |
 | `moonplot` | The entry points: `plot`, `svg`, `tty`, `surface3d` |
 
+## Conformance
+
+- Grammar builders, SVG/HTML renderers, and `moondata`/`moonvec` adapters verified across all 4 targets (`wasm`, `wasm-gc`, `js`, `native`) on CI.
+
 ## License
 
 Apache-2.0.

@@ -108,7 +108,7 @@ pub fn Plot::geom_line(
   xs : Array[Double],
   ys : Array[Double],
   name~ : String = "line",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
   width~ : Double = 2.0,
 ) -> Plot {
   self.add_series(name, @spec.GeomKind::Line, xs, ys, [], color, width, 0.0)
@@ -121,7 +121,7 @@ pub fn Plot::geom_scatter(
   xs : Array[Double],
   ys : Array[Double],
   name~ : String = "scatter",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
   radius~ : Double = 4.0,
 ) -> Plot {
   self.add_series(name, @spec.GeomKind::Scatter, xs, ys, [], color, 1.0, radius)
@@ -134,7 +134,7 @@ pub fn Plot::geom_bar(
   labels : Array[String],
   ys : Array[Double],
   name~ : String = "bar",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Plot {
   let xs : Array[Double] = Array(capacity=labels.length())
   for i in 0..<labels.length() {
@@ -150,7 +150,7 @@ pub fn Plot::geom_area(
   xs : Array[Double],
   ys : Array[Double],
   name~ : String = "area",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Plot {
   self.add_series(name, @spec.GeomKind::Area, xs, ys, [], color, 2.0, 0.0)
 }
@@ -162,7 +162,7 @@ pub fn Plot::geom_hist(
   values : Array[Double],
   bins~ : Int32 = 8,
   name~ : String = "hist",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Plot {
   if values.is_empty() {
     return self
@@ -230,7 +230,7 @@ pub fn Plot::from_df(
   x~ : String,
   y~ : String,
   kind~ : @spec.GeomKind = @spec.GeomKind::Line,
-  name~ : String? = None,
+  name? : String,
 ) -> Plot raise @col.Refused {
   let sx = df.column(x)
   let sy = df.column(y)
@@ -268,7 +268,7 @@ pub fn Plot::from_ndarray(
   x? : @moonvec.NDArray,
   kind~ : @spec.GeomKind = @spec.GeomKind::Line,
   name~ : String = "ndarray",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Plot raise @moonvec.Refused {
   if y.ndim() != 1 {
     raise @moonvec.Refused::Domain(
@@ -300,10 +300,10 @@ pub fn Plot::geom_hist_ndarray(
   values : @moonvec.NDArray,
   bins~ : Int32 = 8,
   name~ : String = "hist",
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Plot raise @moonvec.Refused {
   let vals = values.to_doubles()
-  self.geom_hist(vals, bins~, name~, color~)
+  self.geom_hist(vals, bins~, name~, color?)
 }
 
 ///|
