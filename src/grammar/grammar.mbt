@@ -307,6 +307,47 @@ pub fn Plot::geom_hist_ndarray(
 }
 
 ///|
+/// Append line segments defined by paired start `(x0s, y0s)` and end `(x1s, y1s)` arrays.
+pub fn Plot::geom_segment(
+  self : Plot,
+  x0s : Array[Double],
+  y0s : Array[Double],
+  x1s : Array[Double],
+  y1s : Array[Double],
+  name~ : String = "segment",
+  color? : @moonrgba.Color,
+  width~ : Double = 1.5,
+) -> Plot {
+  let n = [x0s.length(), y0s.length(), x1s.length(), y1s.length()].fold(
+    init=x0s.length(),
+    fn(acc, v) { if v < acc { v } else { acc } },
+  )
+  let xs : Array[Double] = Array(capacity=n * 2)
+  let ys : Array[Double] = Array(capacity=n * 2)
+  for i in 0..<n {
+    xs.push(x0s[i])
+    ys.push(y0s[i])
+    xs.push(x1s[i])
+    ys.push(y1s[i])
+  }
+  self.add_series(name, @spec.GeomKind::Segment, xs, ys, [], color, width, 0.0)
+}
+
+///|
+/// Append text annotations at `(xs[i], ys[i])`.
+pub fn Plot::geom_text(
+  self : Plot,
+  xs : Array[Double],
+  ys : Array[Double],
+  texts : Array[String],
+  name~ : String = "text",
+  color? : @moonrgba.Color,
+  size~ : Double = 10.0,
+) -> Plot {
+  self.add_series(name, @spec.GeomKind::Text, xs, ys, texts, color, 1.0, size)
+}
+
+///|
 /// Freeze the builder into an immutable `@spec.PlotSpec`.
 pub fn Plot::spec(self : Plot) -> @spec.PlotSpec {
   {

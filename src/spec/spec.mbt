@@ -8,6 +8,11 @@ pub(all) enum Scale {
   Linear
   Log
   Ordinal
+  Log10
+  Symlog(Double)
+  Sqrt
+  Time
+  Band(Array[String])
 }
 
 ///|
@@ -73,6 +78,12 @@ pub(all) enum GeomKind {
   Histogram
   Heatmap
   BoxPlot
+  Ribbon
+  ErrorBar
+  Violin
+  Contour
+  Segment
+  Text
 }
 
 ///|

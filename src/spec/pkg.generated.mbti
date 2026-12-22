@@ -3,6 +3,7 @@ package "moonbitstack/moonplot/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/moonrgba",
 }
 
@@ -10,8 +11,39 @@ import {
 pub fn nice_ticks(Double, Double, count? : Int32) -> Array[Double]
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SpecError {
+  InvalidJson(String)
+  MissingField(String)
+  InvalidValue(String)
+}
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) enum ColorPalette {
+  Viridis
+  Magma
+  Inferno
+  Cividis
+  Coolwarm
+  Tab10
+  Custom(Array[@moonrgba.Color])
+}
+pub fn ColorPalette::anchors(Self) -> Array[@moonrgba.Color]
+pub fn ColorPalette::colors(Self, Int32) -> Array[@moonrgba.Color]
+pub fn ColorPalette::sample(Self, Double) -> @moonrgba.Color
+
+#derive(@debug.Debug)
+pub(all) struct Colorbar {
+  title : String
+  min_val : Double
+  max_val : Double
+  palette : ColorPalette
+  steps : Int32
+}
+pub fn Colorbar::new(Double, Double, title? : String, palette? : ColorPalette, steps? : Int32) -> Self
+pub fn Colorbar::stops(Self) -> Array[(Double, @moonrgba.Color)]
+
 #derive(Eq, @debug.Debug)
 pub(all) enum GeomKind {
   Line
@@ -21,6 +53,12 @@ pub(all) enum GeomKind {
   Histogram
   Heatmap
   BoxPlot
+  Ribbon
+  ErrorBar
+  Violin
+  Contour
+  Segment
+  Text
 }
 
 #derive(@debug.Debug)
@@ -34,6 +72,10 @@ pub(all) struct PlotSpec {
   theme : PlotTheme
   series : Array[Series]
 }
+pub fn PlotSpec::from_json(@json.Json) -> Self raise SpecError
+pub fn PlotSpec::from_json_string(String) -> Self raise SpecError
+pub fn PlotSpec::to_json(Self) -> @json.Json
+pub fn PlotSpec::to_json_string(Self) -> String
 
 #derive(@debug.Debug)
 pub(all) struct PlotTheme {
@@ -52,7 +94,18 @@ pub(all) enum Scale {
   Linear
   Log
   Ordinal
+  Log10
+  Symlog(Double)
+  Sqrt
+  Time
+  Band(Array[String])
 }
+pub fn Scale::format_tick(Self, Double) -> String
+pub fn Scale::inverse_transform(Self, Double) -> Double
+pub fn Scale::invert(Self, Double, Double, Double, Double, Double) -> Double
+pub fn Scale::map(Self, Double, Double, Double, Double, Double) -> Double
+pub fn Scale::ticks(Self, Double, Double, count? : Int32) -> Array[Double]
+pub fn Scale::transform(Self, Double) -> Double
 
 #derive(@debug.Debug)
 pub(all) struct Series {

@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot/interact"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonplot/spec",
+}
+
+// Values
+pub fn brush_select(@spec.PlotSpec, Double, Double, Double, Double, width? : Double, height? : Double) -> BrushBox
+
+pub fn data_to_screen(ViewportLayout, Double, Double) -> (Double, Double)
+
+pub fn hit_test(@spec.PlotSpec, Double, Double, width? : Double, height? : Double, max_radius? : Double) -> HitResult?
+
+pub fn layout_of(@spec.PlotSpec, width? : Double, height? : Double) -> ViewportLayout
+
+pub fn screen_to_data(ViewportLayout, Double, Double) -> (Double, Double)
+
+pub fn zoom_pan(ViewportLayout, zoom_factor? : Double, anchor_px? : Double, anchor_py? : Double, pan_dx_px? : Double, pan_dy_px? : Double) -> ViewDomain
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct BrushBox {
+  x_min : Double
+  x_max : Double
+  y_min : Double
+  y_max : Double
+  indices : Array[(Int32, Int32)]
+}
+
+#derive(@debug.Debug)
+pub(all) struct HitResult {
+  series_idx : Int32
+  point_idx : Int32
+  series_name : String
+  x : Double
+  y : Double
+  label : String
+  distance_px : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct ViewDomain {
+  x0 : Double
+  x1 : Double
+  y0 : Double
+  y1 : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct ViewportLayout {
+  pad_l : Double
+  pad_t : Double
+  plot_w : Double
+  plot_h : Double
+  x0 : Double
+  x1 : Double
+  y0 : Double
+  y1 : Double
+  x_scale : @spec.Scale
+  y_scale : @spec.Scale
+}
+
+// Type aliases
+
+// Traits

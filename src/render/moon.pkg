@@ -1,8 +1,10 @@
 import {
   "moonbitstack/moonmath",
   "moonbitstack/moonplot/spec",
+  "moonbitstack/moonplot/grammar",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec" @surf,
   "moonbitstack/moonsurf/svg",
   "moonbitstack/moonsurf/tty",
+  "moonbitlang/core/json",
 }

@@ -1,8 +1,25 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitstack/moonplot/render"
 
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonplot/grammar",
+}
+
 // Values
+pub fn grid_to_svg(@grammar.ChartGrid, width? : Double, height? : Double) -> String
+
 pub fn render_frame(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double, cols? : Int32, rows? : Int32) -> @moonbitstack/moonsurf/spec.Frame
+
+pub fn render_grid_frame(@grammar.ChartGrid, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+pub fn to_canvas_commands(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -> @json.Json
+
+pub fn to_pdf(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -> Bytes
+
+pub fn to_png(@moonbitstack/moonplot/spec.PlotSpec, width? : Int32, height? : Int32) -> Bytes
+
+pub fn to_rgba(@moonbitstack/moonplot/spec.PlotSpec, width? : Int32, height? : Int32) -> Bytes
 
 pub fn to_svg(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -> String
 

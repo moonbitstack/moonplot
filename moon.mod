@@ -1,6 +1,6 @@
 name = "moonbitstack/moonplot"
 
-version = "0.2.3"
+version = "0.2.4"
 
 readme = "README.md"
 
@@ -13,12 +13,16 @@ keywords = [
   "chart",
   "visualization",
   "ggplot",
+  "ggplot2",
   "grammar-of-graphics",
+  "vega-lite",
   "svg",
   "3d",
+  "3d-surface",
+  "colorbar",
+  "diagnostics",
   "dataframe",
   "moonsurf",
-  "moonbit",
 ]
 
 description = "Grammar-of-graphics 2D/3D data visualization for MoonBit, rendering to moonsurf frames (SVG, TTY, Canvas, DOM, and native)."
@@ -29,7 +33,7 @@ import {
   "moonbitstack/moonsurf@0.1.5",
   "moonbitstack/moonrgba@0.2.3",
   "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moondata@0.3.1",
-  "moonbitstack/moonvec@0.2.4",
+  "moonbitstack/moondata@0.3.2",
+  "moonbitstack/moonvec@0.2.5",
   "moonbitstack/moon3d@0.1.3",
 }

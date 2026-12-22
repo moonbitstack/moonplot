@@ -8,10 +8,33 @@ import {
 }
 
 // Values
+pub fn trace_streamline_rk4((Double, Double, Double) -> (Double, Double, Double), (Double, Double, Double), step_size? : Double, steps? : Int32) -> Array[(Double, Double, Double)]
 
 // Errors
 
 // Types and methods
+pub(all) struct Isosurface3D {
+  title : String
+  nx : Int32
+  ny : Int32
+  nz : Int32
+  values : Array[Double]
+  level : Double
+  x_min : Double
+  x_max : Double
+  y_min : Double
+  y_max : Double
+  z_min : Double
+  z_max : Double
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+}
+pub fn Isosurface3D::from_ndarray(@moonvec.NDArray, level? : Double, x_min? : Double, x_max? : Double, y_min? : Double, y_max? : Double, z_min? : Double, z_max? : Double, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self raise @moonvec.Refused
+pub fn Isosurface3D::new(Int32, Int32, Int32, Array[Double], level? : Double, x_min? : Double, x_max? : Double, y_min? : Double, y_max? : Double, z_min? : Double, z_max? : Double, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self
+pub fn Isosurface3D::to_frame(Self, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+pub fn Isosurface3D::to_mesh(Self) -> @scene.Mesh
+pub fn Isosurface3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
+pub fn Isosurface3D::to_scene(Self, material_name? : String) -> @scene.Scene
+
 pub(all) struct PointCloud3D {
   title : String
   xs : Array[Double]
@@ -39,6 +62,39 @@ pub fn Surface3D::to_frame(Self, width? : Double, height? : Double) -> @moonbits
 pub fn Surface3D::to_mesh(Self) -> @scene.Mesh
 pub fn Surface3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
 pub fn Surface3D::to_scene(Self, material_name? : String) -> @scene.Scene
+
+pub(all) struct Trajectory3D {
+  title : String
+  xs : Array[Double]
+  ys : Array[Double]
+  zs : Array[Double]
+  radius : Double
+  sides : Int32
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+}
+pub fn Trajectory3D::from_ndarray(@moonvec.NDArray, radius? : Double, sides? : Int32, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self raise @moonvec.Refused
+pub fn Trajectory3D::new(Array[Double], Array[Double], Array[Double], radius? : Double, sides? : Int32, title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self
+pub fn Trajectory3D::to_frame(Self, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+pub fn Trajectory3D::to_mesh(Self) -> @scene.Mesh
+pub fn Trajectory3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
+pub fn Trajectory3D::to_scene(Self, material_name? : String) -> @scene.Scene
+
+pub(all) struct VectorField3D {
+  title : String
+  xs : Array[Double]
+  ys : Array[Double]
+  zs : Array[Double]
+  u : Array[Double]
+  v : Array[Double]
+  w : Array[Double]
+  theme : @moonbitstack/moonplot/spec.PlotTheme
+}
+pub fn VectorField3D::new(Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], title? : String, theme? : @moonbitstack/moonplot/spec.PlotTheme) -> Self
+pub fn VectorField3D::sample(Self, Double, Double, Double) -> (Double, Double, Double)
+pub fn VectorField3D::to_frame(Self, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+pub fn VectorField3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
+pub fn VectorField3D::to_scene(Self, scale? : Double, radius? : Double) -> @scene.Scene
+pub fn VectorField3D::trace_streamline(Self, (Double, Double, Double), step_size? : Double, steps? : Int32) -> Array[(Double, Double, Double)]
 
 // Type aliases
 

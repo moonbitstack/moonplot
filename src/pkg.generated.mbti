@@ -2,19 +2,48 @@
 package "moonbitstack/moonplot"
 
 import {
+  "moonbitstack/moonplot/diag",
   "moonbitstack/moonplot/grammar",
+  "moonbitstack/moonplot/interact",
   "moonbitstack/moonplot/plot3d",
-  "moonbitstack/moonplot/spec",
 }
 
 // Values
-pub fn plot(theme? : @spec.PlotTheme) -> @grammar.Plot
+pub fn brush_select(@grammar.Plot, Double, Double, Double, Double, width? : Double, height? : Double) -> @interact.BrushBox
+
+pub fn frame(@grammar.Plot, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+pub fn from_json(String) -> @moonbitstack/moonplot/spec.PlotSpec raise @moonbitstack/moonplot/spec.SpecError
+
+pub fn grid_svg(@grammar.ChartGrid, width? : Double, height? : Double) -> String
+
+pub fn hit_test(@grammar.Plot, Double, Double, width? : Double, height? : Double, max_radius? : Double) -> @interact.HitResult?
+
+pub fn isosurface3d(Int32, Int32, Int32, Array[Double], level? : Double, title? : String) -> @plot3d.Isosurface3D
+
+pub fn pdf(@grammar.Plot, width? : Double, height? : Double) -> Bytes
+
+pub fn plot(theme? : @moonbitstack/moonplot/spec.PlotTheme) -> @grammar.Plot
+
+pub fn png(@grammar.Plot, width? : Int32, height? : Int32) -> Bytes
+
+pub fn point_cloud3d(Array[Double], Array[Double], Array[Double], title? : String) -> @plot3d.PointCloud3D
+
+pub fn span_waterfall(Array[@diag.SpanRecord], title? : String) -> @moonbitstack/moonplot/spec.PlotSpec
 
 pub fn surface3d(Int32, Int32, Array[Double], title? : String) -> @plot3d.Surface3D
 
 pub fn svg(@grammar.Plot, width? : Double, height? : Double) -> String
 
+pub fn to_json(@grammar.Plot) -> String
+
+pub fn trajectory3d(Array[Double], Array[Double], Array[Double], radius? : Double, title? : String) -> @plot3d.Trajectory3D
+
 pub fn tty(@grammar.Plot, cols? : Int32, rows? : Int32) -> String
+
+pub fn vector_field3d(Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], title? : String) -> @plot3d.VectorField3D
+
+pub fn zoom_pan(@grammar.Plot, zoom_factor? : Double, anchor_px? : Double, anchor_py? : Double, pan_dx_px? : Double, pan_dy_px? : Double, width? : Double, height? : Double) -> @interact.ViewDomain
 
 // Errors
 

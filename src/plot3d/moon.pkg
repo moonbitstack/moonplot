@@ -7,4 +7,5 @@ import {
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec" @surf,
+  "moonbitlang/core/math",
 }

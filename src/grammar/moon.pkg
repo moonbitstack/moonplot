@@ -3,4 +3,5 @@ import {
   "moonbitstack/moonvec",
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
+  "moonbitlang/core/math",
 }

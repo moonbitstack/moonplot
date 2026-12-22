@@ -2,6 +2,7 @@
 package "moonbitstack/moonplot/grammar"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moondata/col",
   "moonbitstack/moonplot/spec",
   "moonbitstack/moonrgba",
@@ -9,10 +10,96 @@ import {
 }
 
 // Values
+pub fn coord_flip(@spec.PlotSpec) -> @spec.PlotSpec
+
+pub fn coord_polar(@spec.PlotSpec) -> @spec.PlotSpec
+
+pub fn facet_grid(@col.DataFrame, rows~ : String, cols~ : String, x~ : String, y~ : String, kind? : @spec.GeomKind, scales? : FacetScales, title? : String, theme? : @spec.PlotTheme) -> ChartGrid raise @col.Refused
+
+pub fn facet_wrap(@col.DataFrame, col~ : String, x~ : String, y~ : String, kind? : @spec.GeomKind, ncol? : Int32, scales? : FacetScales, title? : String, theme? : @spec.PlotTheme) -> ChartGrid raise @col.Refused
+
+pub fn five_number_summary(Array[Double]) -> FiveNum
+
+pub fn gaussian_kde(Array[Double], grid_points? : Int32, bandwidth? : Double) -> (Array[Double], Array[Double])
+
+pub fn marching_squares(Array[Array[Double]], Array[Double], Array[Double], Double) -> Array[(Double, Double, Double, Double)]
 
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct Aes {
+  x : String
+  y : String
+  ymin : String?
+  ymax : String?
+  color : String?
+  fill : String?
+  size : String?
+  shape : String?
+  alpha : String?
+  group : String?
+  label : String?
+}
+pub fn Aes::new(String, String, ymin? : String, ymax? : String, color? : String, fill? : String, size? : String, shape? : String, alpha? : String, group? : String, label? : String) -> Self
+
+#derive(@debug.Debug)
+pub(all) struct ChartGrid {
+  rows : Int32
+  cols : Int32
+  panels : Array[FacetPanel]
+  title : String
+  theme : @spec.PlotTheme
+  shared_x : Bool
+  shared_y : Bool
+}
+pub fn ChartGrid::above(Self, Self) -> Self
+pub fn ChartGrid::beside(Self, Self) -> Self
+pub fn ChartGrid::grid_layout(Array[@spec.PlotSpec], cols? : Int32, title? : String, scales? : FacetScales) -> Self
+pub fn ChartGrid::single(@spec.PlotSpec) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CoordMode {
+  Cartesian
+  Flip
+  Polar
+}
+
+#derive(@debug.Debug)
+pub(all) struct FacetPanel {
+  title : String
+  row : Int32
+  col : Int32
+  spec : @spec.PlotSpec
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FacetScales {
+  Fixed
+  FreeX
+  FreeY
+  Free
+}
+
+#derive(@debug.Debug)
+pub(all) struct FiveNum {
+  min_val : Double
+  q1 : Double
+  median : Double
+  q3 : Double
+  max_val : Double
+  whisker_lo : Double
+  whisker_hi : Double
+  outliers : Array[Double]
+}
+
+#derive(@debug.Debug)
+pub(all) struct LegendEntry {
+  label : String
+  color : @moonrgba.Color
+  shape : PointShape
+}
+
 pub struct Plot {
   mut title_text : String
   mut subtitle_text : String
@@ -23,14 +110,30 @@ pub struct Plot {
   mut th : @spec.PlotTheme
   items : Array[@spec.Series]
 }
+pub fn Plot::coord_flip(Self) -> Self
+pub fn Plot::coord_polar(Self) -> Self
 pub fn Plot::from_df(Self, @col.DataFrame, x~ : String, y~ : String, kind? : @spec.GeomKind, name? : String) -> Self raise @col.Refused
+pub fn Plot::from_df_aes(Self, @col.DataFrame, Aes, kind? : @spec.GeomKind, palette? : @spec.ColorPalette) -> Self raise @col.Refused
 pub fn Plot::from_ndarray(Self, @moonvec.NDArray, x? : @moonvec.NDArray, kind? : @spec.GeomKind, name? : String, color? : @moonrgba.Color) -> Self raise @moonvec.Refused
 pub fn Plot::geom_area(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -> Self
 pub fn Plot::geom_bar(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_boxplot(Self, Array[(String, Array[Double])], name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_contour(Self, Array[Array[Double]], Array[Double], Array[Double], Array[Double], name? : String, palette? : @spec.ColorPalette) -> Self
+pub fn Plot::geom_density(Self, Array[Double], grid_points? : Int32, bandwidth? : Double, name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_ecdf(Self, Array[Double], name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_errorbar(Self, Array[Double], Array[Double], Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_heatmap(Self, Array[Array[Double]], x_labels? : Array[String], y_labels? : Array[String], name? : String) -> Self
+pub fn Plot::geom_heatmap_ndarray(Self, @moonvec.NDArray, x_labels? : Array[String], y_labels? : Array[String], name? : String) -> Self raise @moonvec.Refused
 pub fn Plot::geom_hist(Self, Array[Double], bins? : Int32, name? : String, color? : @moonrgba.Color) -> Self
 pub fn Plot::geom_hist_ndarray(Self, @moonvec.NDArray, bins? : Int32, name? : String, color? : @moonrgba.Color) -> Self raise @moonvec.Refused
 pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, width? : Double) -> Self
+pub fn Plot::geom_ribbon(Self, Array[Double], Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -> Self
 pub fn Plot::geom_scatter(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, radius? : Double) -> Self
+pub fn Plot::geom_segment(Self, Array[Double], Array[Double], Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, width? : Double) -> Self
+pub fn Plot::geom_smooth(Self, Array[Double], Array[Double], mode? : SmoothMethod, steps? : Int32, se? : Bool, name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::geom_text(Self, Array[Double], Array[Double], Array[String], name? : String, color? : @moonrgba.Color, size? : Double) -> Self
+pub fn Plot::geom_violin(Self, Array[(String, Array[Double])], width? : Double, grid_points? : Int32, name? : String, color? : @moonrgba.Color) -> Self
+pub fn Plot::legend_entries(Self) -> Array[LegendEntry]
 pub fn Plot::new(theme? : @spec.PlotTheme) -> Self
 pub fn Plot::scales(Self, x? : @spec.Scale, y? : @spec.Scale) -> Self
 pub fn Plot::spec(Self) -> @spec.PlotSpec
@@ -39,6 +142,21 @@ pub fn Plot::theme(Self, @spec.PlotTheme) -> Self
 pub fn Plot::title(Self, String) -> Self
 pub fn Plot::x_label(Self, String) -> Self
 pub fn Plot::y_label(Self, String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointShape {
+  Circle
+  Square
+  Triangle
+  Diamond
+  Cross
+}
+
+#derive(@debug.Debug)
+pub(all) enum SmoothMethod {
+  Ols
+  Loess(Double)
+}
 
 // Type aliases
 

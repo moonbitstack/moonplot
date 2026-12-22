@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonplot/diag"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonplot/spec",
+}
+
+// Values
+pub fn plot_beeswarm(Array[String], Array[Array[Double]], feature_values? : Array[Array[Double]], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_calibration(Array[Double], Array[Double], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_confusion(Array[Array[Double]], labels? : Array[String], normalize? : Bool, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_feature_importance(Array[String], Array[Double], errors? : Array[Double], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_parallel_coords(Array[String], Array[Array[Double]], highlight_index? : Int32, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_pareto(Array[Double], Array[Double], x_label? : String, y_label? : String, minimize_x? : Bool, minimize_y? : Bool, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_pdp(Array[Double], Array[Double], feature_name? : String, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_roc_pr(Array[Double], Array[Double], auc? : Double, precision_recall? : Bool, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_span_waterfall(Array[SpanRecord], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_survival(Array[Double], Array[Double], lower_ci? : Array[Double], upper_ci? : Array[Double], censored_times? : Array[Double], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_training_curves(Array[Double], Array[(String, Array[Double])], log_y? : Bool, title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+pub fn plot_waterfall(Double, Array[WaterfallItem], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct SpanRecord {
+  name : String
+  start_ms : Double
+  duration_ms : Double
+  depth : Int32
+  service : String
+}
+pub fn SpanRecord::new(String, Double, Double, depth? : Int32, service? : String) -> Self
+
+#derive(@debug.Debug)
+pub(all) struct WaterfallItem {
+  feature : String
+  delta : Double
+}
+pub fn WaterfallItem::new(String, Double) -> Self
+
+// Type aliases
+
+// Traits
