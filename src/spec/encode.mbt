@@ -158,6 +158,31 @@ pub fn encode_vconcat(specs : Array[PlotSpec], title~ : String = "") -> Json {
 }
 
 ///|
+/// Encode a faceted group of `PlotSpec` panels as a Vega-Lite `facet` JSON document.
+pub fn encode_facet(
+  field : String,
+  labels : Array[String],
+  specs : Array[PlotSpec],
+  title~ : String = "",
+  columns~ : Int32 = 2,
+) -> Json {
+  let panels : Array[Json] = Array(capacity=specs.length())
+  for i in 0..<specs.length() {
+    let lbl = if i < labels.length() { labels[i] } else { "\{i}" }
+    panels.push(
+      Json::object({ "label": j_str(lbl), "spec": specs[i].to_json() }),
+    )
+  }
+  Json::object({
+    "$schema": j_str("https://vega.github.io/schema/vega-lite/v5.json"),
+    "title": j_str(title),
+    "facet": Json::object({ "field": j_str(field), "type": j_str("nominal") }),
+    "columns": j_num(columns.to_double()),
+    "panels": j_arr(panels),
+  })
+}
+
+///|
 /// Serialise a `PlotSpec` to a compact JSON string.
 pub fn PlotSpec::to_json_string(self : PlotSpec) -> String {
   self.to_json().stringify()
@@ -210,5 +235,108 @@ fn opt_str_arr(m : Map[String, Json], key : String) -> Array[String] {
       out
     }
     _ => []
+  }
+}
+
+///|
+fn color_from_json(j : Json) -> @moonrgba.Color raise SpecError {
+  match j {
+    String(s) =>
+      match @moonrgba.Color::decode_opt(s) {
+        Some(c) => c
+        None => raise SpecError::InvalidValue("invalid color string: \{s}")
+      }
+    Object(m) =>
+      @moonrgba.Color::rgb(
+        opt_num(m, "r", 0.0).to_int(),
+        opt_num(m, "g", 0.0).to_int(),
+        opt_num(m, "b", 0.0).to_int(),
+        alpha=opt_num(m, "a", 1.0),
+      )
+    _ => raise SpecError::InvalidValue("expected color object or string")
+  }
+}
+
+///|
+fn scale_from_name(t : String, m : Map[String, Json]?) -> Scale raise SpecError {
+  let num = fn(k, d) {
+    match m {
+      Some(mm) => opt_num(mm, k, d)
+      None => d
+    }
+  }
+  let strs = fn(k) {
+    match m {
+      Some(mm) => opt_str_arr(mm, k)
+      None => []
+    }
+  }
+  let nums = fn(k) {
+    match m {
+      Some(mm) => opt_num_arr(mm, k)
+      None => []
+    }
+  }
+  match t {
+    "linear" => Scale::Linear
+    "log" => Scale::Log
+    "log10" => Scale::Log10
+    "ordinal" => Scale::Ordinal
+    "symlog" => Scale::Symlog(num("constant", 1.0))
+    "sqrt" => Scale::Sqrt
+    "time" => Scale::Time
+    "band" => Scale::Band(strs("domain"))
+    "quantile" => Scale::Quantile(nums("domain"))
+    "threshold" => Scale::Threshold(nums("domain"))
+    _ => raise SpecError::InvalidValue("unknown scale type: \{t}")
+  }
+}
+
+///|
+fn scale_from_json(j : Json) -> Scale raise SpecError {
+  match j {
+    String(t) => scale_from_name(t, None)
+    Object(m) => scale_from_name(opt_str(m, "type", "linear"), Some(m))
+    _ => raise SpecError::InvalidValue("expected scale object or string")
+  }
+}
+
+///|
+fn geom_from_str(s : String) -> GeomKind raise SpecError {
+  match s {
+    "line" => GeomKind::Line
+    "point" | "scatter" => GeomKind::Scatter
+    "bar" => GeomKind::Bar
+    "area" => GeomKind::Area
+    "hist" | "histogram" => GeomKind::Histogram
+    "rect" | "heatmap" => GeomKind::Heatmap
+    "boxplot" => GeomKind::BoxPlot
+    "ribbon" => GeomKind::Ribbon
+    "errorbar" => GeomKind::ErrorBar
+    "errorband" => GeomKind::ErrorBand
+    "violin" => GeomKind::Violin
+    "raincloud" => GeomKind::Raincloud
+    "contour" => GeomKind::Contour
+    "rule" | "segment" => GeomKind::Segment
+    "text" => GeomKind::Text
+    "candlestick" => GeomKind::Candlestick
+    "clustermap" => GeomKind::Clustermap
+    "radar" => GeomKind::Radar
+    "sankey" => GeomKind::Sankey
+    "treemap" => GeomKind::Treemap
+    "sunburst" => GeomKind::Sunburst
+    _ => raise SpecError::InvalidValue("unknown mark kind: \{s}")
+  }
+}
+
+///|
+fn opt_color(
+  m : Map[String, Json],
+  key : String,
+  fallback : @moonrgba.Color,
+) -> @moonrgba.Color raise SpecError {
+  match m.get(key) {
+    Some(v) => color_from_json(v)
+    None => fallback
   }
 }

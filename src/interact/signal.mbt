@@ -168,6 +168,65 @@ pub fn SelectionSignal::row_indices(self : SelectionSignal) -> Array[Int32] {
 }
 
 ///|
+/// Serialise a `SelectionSignal` to JSON for zero-glue `@moondash` prop linking.
+pub fn SelectionSignal::to_json(self : SelectionSignal) -> Json {
+  let pair_arr = fn(xs : Array[(Int32, Int32)]) -> Json {
+    let out : Array[Json] = Array(capacity=xs.length())
+    for p in xs {
+      out.push(
+        Json::array([
+          Json::number(p.0.to_double()),
+          Json::number(p.1.to_double()),
+        ]),
+      )
+    }
+    Json::array(out)
+  }
+  match self {
+    PointSelect(series_idx~, point_idx~, x~, y~) =>
+      Json::object({
+        "kind": Json::string("point"),
+        "series_idx": Json::number(series_idx.to_double()),
+        "point_idx": Json::number(point_idx.to_double()),
+        "x": Json::number(x),
+        "y": Json::number(y),
+      })
+    IntervalBrush(x_min~, x_max~, y_min~, y_max~, indices~) =>
+      Json::object({
+        "kind": Json::string("brush"),
+        "x_min": Json::number(x_min),
+        "x_max": Json::number(x_max),
+        "y_min": Json::number(y_min),
+        "y_max": Json::number(y_max),
+        "indices": pair_arr(indices),
+      })
+    PolygonLasso(indices~) =>
+      Json::object({
+        "kind": Json::string("lasso"),
+        "indices": pair_arr(indices),
+      })
+    ZoomDomain(x0~, x1~, y0~, y1~) =>
+      Json::object({
+        "kind": Json::string("zoom"),
+        "x0": Json::number(x0),
+        "x1": Json::number(x1),
+        "y0": Json::number(y0),
+        "y1": Json::number(y1),
+      })
+    ParcoordsBrush(rows~) => {
+      let out : Array[Json] = Array(capacity=rows.length())
+      for r in rows {
+        out.push(Json::number(r.to_double()))
+      }
+      Json::object({
+        "kind": Json::string("parcoords"),
+        "rows": Json::array(out),
+      })
+    }
+  }
+}
+
+///|
 /// Convert a `SelectionSignal` into a dense boolean bitmap over `total_rows`.
 pub fn SelectionSignal::to_bitmap(
   self : SelectionSignal,

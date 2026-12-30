@@ -3,6 +3,7 @@ package "moonbitstack/moonplot/interact"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/moonplot/spec",
 }
 
@@ -64,6 +65,7 @@ pub(all) enum SelectionSignal {
 }
 pub fn SelectionSignal::row_indices(Self) -> Array[Int32]
 pub fn SelectionSignal::to_bitmap(Self, Int32) -> Array[Bool]
+pub fn SelectionSignal::to_json(Self) -> @json.Json
 
 #derive(@debug.Debug)
 pub(all) struct ViewDomain {

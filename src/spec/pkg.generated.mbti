@@ -10,6 +10,8 @@ import {
 }
 
 // Values
+pub fn encode_facet(String, Array[String], Array[PlotSpec], title? : String, columns? : Int32) -> @json.Json
+
 pub fn encode_hconcat(Array[PlotSpec], title? : String) -> @json.Json
 
 pub fn encode_vconcat(Array[PlotSpec], title? : String) -> @json.Json
@@ -160,6 +162,7 @@ pub(all) struct PlotSpec {
   series : Array[Series]
 }
 pub fn PlotSpec::from_concat_json(@json.Json, limits? : PlotLimits) -> Array[Self] raise SpecError
+pub fn PlotSpec::from_facet_json(@json.Json, limits? : PlotLimits) -> (String, Array[String], Array[Self]) raise SpecError
 pub fn PlotSpec::from_json(@json.Json) -> Self raise SpecError
 pub fn PlotSpec::from_json_string(String) -> Self raise SpecError
 pub fn PlotSpec::from_json_string_with_limits(String, PlotLimits) -> Self raise SpecError

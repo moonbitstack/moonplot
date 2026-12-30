@@ -113,3 +113,43 @@ test "knob config resolve and limits guard" {
   }
   assert_true(caught)
 }
+
+///|
+test "facet JSON round-trip and concat decode" {
+  let make_spec = fn(t : String, ys : Array[Double]) -> @spec.PlotSpec {
+    {
+      title: t,
+      subtitle: "",
+      x_label: "x",
+      y_label: "y",
+      x_scale: @spec.Scale::Linear,
+      y_scale: @spec.Scale::Linear,
+      theme: @spec.PlotTheme::dark(),
+      series: [
+        {
+          name: t,
+          kind: @spec.GeomKind::Line,
+          xs: [0.0, 1.0, 2.0],
+          ys,
+          labels: [],
+          color: None,
+          stroke_width: 2.0,
+          point_radius: 4.0,
+        },
+      ],
+    }
+  }
+  let s1 = make_spec("A", [1.0, 2.0, 3.0])
+  let s2 = make_spec("B", [3.0, 2.0, 1.0])
+  let fj = @spec.encode_facet("grp", ["A", "B"], [s1, s2], title="Facets")
+  let (field, labels, panels) = @spec.PlotSpec::from_facet_json(fj)
+  assert_eq(field, "grp")
+  assert_eq(labels, ["A", "B"])
+  assert_eq(panels.length(), 2)
+  assert_eq(panels[0].title, "A")
+  assert_eq(panels[1].title, "B")
+  let hj = @spec.encode_hconcat([s1, s2], title="H")
+  assert_eq(@spec.PlotSpec::from_concat_json(hj).length(), 2)
+  let vj = @spec.encode_vconcat([s1, s2], title="V")
+  assert_eq(@spec.PlotSpec::from_concat_json(vj).length(), 2)
+}
