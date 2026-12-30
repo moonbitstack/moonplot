@@ -179,7 +179,13 @@ pub fn sextant_mask_bounded(
   proof_require: mask >= -1000 && mask <= 1000,
   proof_ensure: res => res >= 0 && res <= 63,
 } {
-  if mask < 0 { 0 } else if mask > 63 { 63 } else { mask }
+  if mask < 0 {
+    0
+  } else if mask > 63 {
+    63
+  } else {
+    mask
+  }
 }
 
 ///|
