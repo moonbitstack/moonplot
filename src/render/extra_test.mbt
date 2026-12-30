@@ -100,3 +100,15 @@ test "place_labels resolves dense overlapping anchors with zero overlap" {
     assert_true(lb.y + lb.h <= 400.0 + 1.0e-6)
   }
 }
+
+///|
+test "geom_text_repel renders through place_labels to SVG" {
+  let p = @grammar.Plot::new()
+    .title("Repel")
+    .geom_text_repel([1.0, 1.0, 1.0], [2.0, 2.0, 2.0], ["A", "B", "C"])
+  let svg = @render.to_svg(p.spec(), width=400.0, height=300.0)
+  assert_true(svg.contains("role=\"graphics-document\""))
+  assert_true(svg.contains(">A<"))
+  assert_true(svg.contains(">B<"))
+  assert_true(svg.contains(">C<"))
+}

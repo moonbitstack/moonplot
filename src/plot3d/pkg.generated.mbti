@@ -60,6 +60,7 @@ pub fn PointCloud3D::new(Array[Double], Array[Double], Array[Double], title? : S
 pub fn PointCloud3D::to_frame(Self, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
 pub fn PointCloud3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
 pub fn PointCloud3D::to_scene(Self, material_name? : String) -> @scene.Scene
+pub fn PointCloud3D::to_svg(Self, width? : Double, height? : Double, proj? : CameraProj, point_radius? : Double) -> String
 
 pub(all) struct Surface3D {
   title : String
@@ -74,6 +75,7 @@ pub fn Surface3D::to_frame(Self, width? : Double, height? : Double) -> @moonbits
 pub fn Surface3D::to_mesh(Self) -> @scene.Mesh
 pub fn Surface3D::to_pass3d(Self, width? : Double, height? : Double, camera? : @camera.Camera) -> @moonbitstack/moonsurf/spec.Pass3D
 pub fn Surface3D::to_scene(Self, material_name? : String) -> @scene.Scene
+pub fn Surface3D::to_svg(Self, width? : Double, height? : Double, proj? : CameraProj, palette? : @moonbitstack/moonplot/spec.ColorPalette) -> String
 
 pub(all) struct Trajectory3D {
   title : String

@@ -348,6 +348,21 @@ pub fn Plot::geom_text(
 }
 
 ///|
+/// Append collision-free repelled text annotations with optional leader lines.
+pub fn Plot::geom_text_repel(
+  self : Plot,
+  xs : Array[Double],
+  ys : Array[Double],
+  texts : Array[String],
+  name~ : String = "text_repel",
+  color? : @moonrgba.Color,
+  size~ : Double = 10.0,
+) -> Plot {
+  // stroke_width == 0.0 signals the renderer to run `place_labels` repulsion.
+  self.add_series(name, @spec.GeomKind::Text, xs, ys, texts, color, 0.0, size)
+}
+
+///|
 /// Append a custom open-extension mark layer implementing `@spec.MarkRenderer`.
 pub fn Plot::layer_custom(
   self : Plot,

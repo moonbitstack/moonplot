@@ -177,6 +177,21 @@ pub fn CameraProj::project(
 }
 
 ///|
+fn svg_escape(s : String) -> String {
+  let out = StringBuilder()
+  for ch in s {
+    match ch {
+      '&' => out.write_string("&amp;")
+      '<' => out.write_string("&lt;")
+      '>' => out.write_string("&gt;")
+      '"' => out.write_string("&quot;")
+      c => out.write_char(c)
+    }
+  }
+  out.to_string()
+}
+
+///|
 /// Project a `PointCloud3D` directly to standalone painter-sorted vector SVG with zero GPU dependency.
 pub fn project_cloud_svg(
   cloud : PointCloud3D,
@@ -218,11 +233,12 @@ pub fn project_cloud_svg(
     }
   })
   let bg = cloud.theme.background.encode(format=@moonrgba.Format::Hex)
+  let esc_title = svg_escape(cloud.title)
   let buf = StringBuilder()
   buf.write_string(
-    "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"graphics-document\" aria-label=\"\{cloud.title}\" width=\"\{width}\" height=\"\{height}\" viewBox=\"0 0 \{width} \{height}\">",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"graphics-document\" aria-label=\"\{esc_title}\" width=\"\{width}\" height=\"\{height}\" viewBox=\"0 0 \{width} \{height}\">",
   )
-  buf.write_string("<title>\{cloud.title}</title>")
+  buf.write_string("<title>\{esc_title}</title>")
   buf.write_string("<rect width=\"100%\" height=\"100%\" fill=\"\{bg}\"/>")
   for it in items {
     let col = it.3.encode(format=@moonrgba.Format::Hex)
@@ -246,11 +262,12 @@ pub fn project_surface_svg(
   let rows = surf.rows
   let cols = surf.cols
   let bg = surf.theme.background.encode(format=@moonrgba.Format::Hex)
+  let esc_title = svg_escape(surf.title)
   let buf = StringBuilder()
   buf.write_string(
-    "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"graphics-document\" aria-label=\"\{surf.title}\" width=\"\{width}\" height=\"\{height}\" viewBox=\"0 0 \{width} \{height}\">",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"graphics-document\" aria-label=\"\{esc_title}\" width=\"\{width}\" height=\"\{height}\" viewBox=\"0 0 \{width} \{height}\">",
   )
-  buf.write_string("<title>\{surf.title}</title>")
+  buf.write_string("<title>\{esc_title}</title>")
   buf.write_string("<rect width=\"100%\" height=\"100%\" fill=\"\{bg}\"/>")
   if rows >= 2 && cols >= 2 && surf.heights.length() >= rows * cols {
     let mut h_lo = surf.heights[0]
@@ -312,4 +329,28 @@ pub fn project_surface_svg(
   }
   buf.write_string("</svg>")
   buf.to_string()
+}
+
+///|
+/// Convenience method to project a `PointCloud3D` directly to vector SVG.
+pub fn PointCloud3D::to_svg(
+  self : PointCloud3D,
+  width~ : Double = 640.0,
+  height~ : Double = 400.0,
+  proj~ : CameraProj = CameraProj::default(),
+  point_radius~ : Double = 3.5,
+) -> String {
+  project_cloud_svg(self, width~, height~, proj~, point_radius~)
+}
+
+///|
+/// Convenience method to project a `Surface3D` directly to vector SVG.
+pub fn Surface3D::to_svg(
+  self : Surface3D,
+  width~ : Double = 640.0,
+  height~ : Double = 400.0,
+  proj~ : CameraProj = CameraProj::default(),
+  palette~ : @spec.ColorPalette = @spec.ColorPalette::Viridis,
+) -> String {
+  project_surface_svg(self, width~, height~, proj~, palette~)
 }

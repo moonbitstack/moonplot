@@ -159,6 +159,7 @@ pub(all) struct PlotSpec {
   theme : PlotTheme
   series : Array[Series]
 }
+pub fn PlotSpec::from_concat_json(@json.Json, limits? : PlotLimits) -> Array[Self] raise SpecError
 pub fn PlotSpec::from_json(@json.Json) -> Self raise SpecError
 pub fn PlotSpec::from_json_string(String) -> Self raise SpecError
 pub fn PlotSpec::from_json_string_with_limits(String, PlotLimits) -> Self raise SpecError

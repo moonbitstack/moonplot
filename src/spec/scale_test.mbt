@@ -113,3 +113,38 @@ test "PlotSpec JSON round-trip preserves exact fields and minimal Vega-Lite deco
   assert_eq(parsed.series[0].xs, [1.0, 2.0])
   assert_eq(parsed.series[0].ys, [2.0, 5.0])
 }
+
+///|
+test "encode_hconcat/vconcat and from_concat_json roundtrip cleanly" {
+  let p1 : @spec.PlotSpec = {
+    title: "Left",
+    subtitle: "",
+    x_label: "x",
+    y_label: "y",
+    x_scale: @spec.Scale::Linear,
+    y_scale: @spec.Scale::Linear,
+    theme: @spec.PlotTheme::dark(),
+    series: [
+      {
+        name: "a",
+        kind: @spec.GeomKind::Line,
+        xs: [0.0, 1.0],
+        ys: [1.0, 2.0],
+        labels: [],
+        color: None,
+        stroke_width: 2.0,
+        point_radius: 4.0,
+      },
+    ],
+  }
+  let p2 : @spec.PlotSpec = { ..p1, title: "Right", }
+  let hj = @spec.encode_hconcat([p1, p2], title="Pair")
+  let decoded_h = @spec.PlotSpec::from_concat_json(hj)
+  assert_eq(decoded_h.length(), 2)
+  assert_eq(decoded_h[0].title, "Left")
+  assert_eq(decoded_h[1].title, "Right")
+
+  let vj = @spec.encode_vconcat([p1, p2], title="Stack")
+  let decoded_v = @spec.PlotSpec::from_concat_json(vj)
+  assert_eq(decoded_v.length(), 2)
+}

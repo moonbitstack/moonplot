@@ -26,6 +26,8 @@ pub fn isosurface3d(Int32, Int32, Int32, Array[Double], level? : Double, title? 
 
 pub fn lasso_select(@grammar.Plot, Array[(Double, Double)], width? : Double, height? : Double) -> @interact.LassoSelection
 
+pub fn parcoords_pick_meta(Array[String], Array[Array[Double]]) -> Array[@diag.ParcoordsPickMeta]
+
 pub fn pdf(@grammar.Plot, width? : Double, height? : Double) -> Bytes
 
 pub fn place_labels(Array[(Double, Double, String)], vp_x0? : Double, vp_y0? : Double, vp_x1? : Double, vp_y1? : Double, font_size? : Double) -> Array[@render.PlacedLabel]
@@ -35,6 +37,8 @@ pub fn plot(theme? : @moonbitstack/moonplot/spec.PlotTheme) -> @grammar.Plot
 pub fn png(@grammar.Plot, width? : Int32, height? : Int32) -> Bytes
 
 pub fn point_cloud3d(Array[Double], Array[Double], Array[Double], title? : String) -> @plot3d.PointCloud3D
+
+pub fn span_pick_meta(Array[@diag.SpanRecord]) -> Array[@diag.SpanPickMeta]
 
 pub fn span_waterfall(Array[@diag.SpanRecord], title? : String) -> @moonbitstack/moonplot/spec.PlotSpec
 

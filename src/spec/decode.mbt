@@ -381,3 +381,31 @@ pub fn PlotSpec::from_json_string_with_limits(
 pub fn PlotSpec::from_json_string(text : String) -> PlotSpec raise SpecError {
   PlotSpec::from_json_string_with_limits(text, PlotLimits::default())
 }
+
+///|
+/// Decode a Vega-Lite `hconcat` or `vconcat` JSON array into child `PlotSpec` panels.
+pub fn PlotSpec::from_concat_json(
+  raw : Json,
+  limits~ : PlotLimits = PlotLimits::default(),
+) -> Array[PlotSpec] raise SpecError {
+  check_json_depth(raw, 0, limits.max_json_depth)
+  match raw {
+    Object(m) => {
+      let arr = match (m.get("hconcat"), m.get("vconcat")) {
+        (Some(Array(xs)), _) | (_, Some(Array(xs))) => xs
+        _ => raise SpecError::MissingField("hconcat or vconcat")
+      }
+      if arr.length() > limits.max_series {
+        raise SpecError::LimitExceeded(
+          "concat panel count exceeds limit \{limits.max_series}",
+        )
+      }
+      let out : Array[PlotSpec] = Array(capacity=arr.length())
+      for item in arr {
+        out.push(PlotSpec::from_json_with_limits(item, limits))
+      }
+      out
+    }
+    _ => raise SpecError::InvalidJson("expected top-level JSON object")
+  }
+}

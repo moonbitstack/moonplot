@@ -23,3 +23,19 @@ test "project_cloud_svg and project_surface_svg emit painter-sorted WAI-ARIA SVG
   assert_true(s_svg.contains("role=\"graphics-document\""))
   assert_true(s_svg.contains("<polygon"))
 }
+
+///|
+test "Surface3D::to_svg and PointCloud3D::to_svg escape XML titles" {
+  let cloud = @plot3d.PointCloud3D::new(
+    [0.0, 0.5],
+    [0.0, 0.5],
+    [0.0, 0.2],
+    title="A & <B>",
+  )
+  let c_svg = cloud.to_svg(width=200.0, height=150.0)
+  assert_true(c_svg.contains("A &amp; &lt;B&gt;"))
+
+  let surf = @plot3d.Surface3D::new(2, 2, [0.0, 1.0, 1.0, 0.0], title="S \"1\"")
+  let s_svg = surf.to_svg(width=200.0, height=150.0)
+  assert_true(s_svg.contains("S &quot;1&quot;"))
+}

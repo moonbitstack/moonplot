@@ -318,3 +318,65 @@ pub fn plot_span_waterfall(
   }
   p.spec()
 }
+
+///|
+/// Interactive pick metadata emitted alongside `plot_parallel_coords` for drill-down.
+#derive(Debug)
+pub(all) struct ParcoordsPickMeta {
+  /// Zero-based trial/row index.
+  row_index : Int32
+  /// Raw dimension values for the row.
+  raw_values : Array[Double]
+  /// Normalised `[0, 1]` values aligned to `dim_names`.
+  norm_values : Array[Double]
+  /// Axis dimension names.
+  dim_names : Array[String]
+}
+
+///|
+/// Compute interactive pick metadata for parallel-coordinates rows.
+pub fn parcoords_pick_meta(
+  dim_names : Array[String],
+  rows : Array[Array[Double]],
+) -> Array[ParcoordsPickMeta] {
+  let d = dim_names.length()
+  if d == 0 || rows.is_empty() {
+    return []
+  }
+  let mins : Array[Double] = Array::make(d, 0.0)
+  let maxs : Array[Double] = Array::make(d, 1.0)
+  for j in 0..<d {
+    let mut has = false
+    for row in rows {
+      if j < row.length() {
+        let v = row[j]
+        if !has {
+          mins[j] = v
+          maxs[j] = v
+          has = true
+        } else {
+          if v < mins[j] {
+            mins[j] = v
+          }
+          if v > maxs[j] {
+            maxs[j] = v
+          }
+        }
+      }
+    }
+  }
+  let out : Array[ParcoordsPickMeta] = Array(capacity=rows.length())
+  for ri in 0..<rows.length() {
+    let row = rows[ri]
+    let raw_values : Array[Double] = Array(capacity=d)
+    let norm_values : Array[Double] = Array(capacity=d)
+    for j in 0..<d {
+      let v = if j < row.length() { row[j] } else { mins[j] }
+      let span = maxs[j] - mins[j]
+      raw_values.push(v)
+      norm_values.push(if span > 0.0 { (v - mins[j]) / span } else { 0.5 })
+    }
+    out.push({ row_index: ri, raw_values, norm_values, dim_names, })
+  }
+  out
+}

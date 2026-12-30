@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn parcoords_pick_meta(Array[String], Array[Array[Double]]) -> Array[ParcoordsPickMeta]
+
 pub fn plot_beeswarm(Array[String], Array[Array[Double]], feature_values? : Array[Array[Double]], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
 
 pub fn plot_calibration(Array[Double], Array[Double], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
@@ -36,6 +38,14 @@ pub fn span_pick_meta(Array[SpanRecord]) -> Array[SpanPickMeta]
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct ParcoordsPickMeta {
+  row_index : Int32
+  raw_values : Array[Double]
+  norm_values : Array[Double]
+  dim_names : Array[String]
+}
+
 #derive(@debug.Debug)
 pub(all) struct SpanPickMeta {
   index : Int32

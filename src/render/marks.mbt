@@ -236,19 +236,60 @@ fn draw_series_mark(
     @spec.GeomKind::Text => {
       let n = if count < s.labels.length() { count } else { s.labels.length() }
       let sz = if s.point_radius > 4.0 { s.point_radius } else { 10.0 }
-      for i in 0..<n {
-        let (px, py) = ctx.project(s.xs[i], s.ys[i])
-        draw.push(
-          @surf.DrawCmd::TextRun(
-            x=px + 4.0,
-            y=py + 3.0,
-            text=s.labels[i],
-            size=sz,
-            font="sans-serif",
-            color=col,
-            align=@surf.Align::Start,
-          ),
+      if s.stroke_width == 0.0 && n > 0 {
+        let anchors : Array[(Double, Double, String)] = Array(capacity=n)
+        for i in 0..<n {
+          let (px, py) = ctx.project(s.xs[i], s.ys[i])
+          anchors.push((px, py, s.labels[i]))
+        }
+        let placed = place_labels(
+          anchors,
+          vp_x0=ctx.pad_l,
+          vp_y0=ctx.pad_t,
+          vp_x1=ctx.pad_l + ctx.plot_w,
+          vp_y1=ctx.pad_t + ctx.plot_h,
+          font_size=sz,
         )
+        for pl in placed {
+          if pl.needs_leader {
+            draw.push(
+              @surf.DrawCmd::Path(
+                ops=[
+                  @surf.PathOp::MoveTo(pl.anchor_x, pl.anchor_y),
+                  @surf.PathOp::LineTo(pl.x, pl.y + pl.h * 0.5),
+                ],
+                fill=None,
+                stroke=Some(@surf.Stroke::new(col.with_alpha(0.6), width=0.8)),
+              ),
+            )
+          }
+          draw.push(
+            @surf.DrawCmd::TextRun(
+              x=pl.x,
+              y=pl.y + sz,
+              text=pl.text,
+              size=sz,
+              font="sans-serif",
+              color=col,
+              align=@surf.Align::Start,
+            ),
+          )
+        }
+      } else {
+        for i in 0..<n {
+          let (px, py) = ctx.project(s.xs[i], s.ys[i])
+          draw.push(
+            @surf.DrawCmd::TextRun(
+              x=px + 4.0,
+              y=py + 3.0,
+              text=s.labels[i],
+              size=sz,
+              font="sans-serif",
+              color=col,
+              align=@surf.Align::Start,
+            ),
+          )
+        }
       }
     }
     @spec.GeomKind::Heatmap | @spec.GeomKind::Clustermap =>

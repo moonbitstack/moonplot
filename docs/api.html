@@ -31,7 +31,7 @@
   <header class="mast" id="mast">
     <div class="mast__micro">
       <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
-      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.3.0 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
+      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.3.1 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
     </div>
     <div class="mast__row">
       <a class="brand" href="./" aria-label="moonplot home">
@@ -82,9 +82,9 @@
         <p data-en="Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name." data-zh="所有公开声明，均由接口文件与源码中的文档注释生成。可按包筛选，或直接输入名称检索。">Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name.</p>
       </div>
       <div class="doc-head__meta">
-        <span>v0.3.0</span><br />
+        <span>v0.3.1</span><br />
         <span>8 <span data-en="packages" data-zh="个包">packages</span></span><br />
-        <span>261 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>269 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
     </div>
 
@@ -93,27 +93,27 @@
         <span data-en="Filter" data-zh="筛选">Filter</span>
         <input id="catalog-query" type="search" placeholder="geom, scale, theme, surface" data-placeholder-en="geom, scale, theme, surface" data-placeholder-zh="图元、刻度、主题、曲面" aria-label="Filter declarations" />
       </label>
-      <span class="catalog-bar__count"><b id="catalog-count">261</b> <span data-en="shown" data-zh="条可见">shown</span></span>
+      <span class="catalog-bar__count"><b id="catalog-count">269</b> <span data-en="shown" data-zh="条可见">shown</span></span>
     </div>
 
     <div class="pkgs" role="group" aria-label="Packages">
       <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">
-        <span data-en="All" data-zh="全部">All</span><i>261</i>
+        <span data-en="All" data-zh="全部">All</span><i>269</i>
       </button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>22</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/diag" aria-pressed="false"><span>diag</span><i>18</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>71</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>24</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/diag" aria-pressed="false"><span>diag</span><i>20</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>72</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/interact" aria-pressed="false"><span>interact</span><i>17</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/laws" aria-pressed="false"><span>laws</span><i>12</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>40</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>42</i></button>
       <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/render" aria-pressed="false"><span>render</span><i>14</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>67</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>68</i></button>
     </div>
 
     <section class="pkg" data-pkg="moonbitstack/moonplot" id="pkg-root">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot</h2>
-        <span>22 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>24 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="brush_select" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -155,6 +155,11 @@
           <pre class="decl__sig" data-nocheck>pub fn lasso_select(@grammar.Plot, Array[(Double, Double)], width? : Double, height? : Double) -&gt; @interact.LassoSelection</pre>
           <div><p class="decl__doc">Select all `(series_idx, point_idx)` points inside a freeform screen polygon lasso.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="parcoords_pick_meta" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn parcoords_pick_meta(Array[String], Array[Array[Double]]) -&gt; Array[@diag.ParcoordsPickMeta]</pre>
+          <div><p class="decl__doc">Compute interactive pick metadata for parallel-coordinates rows.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="pdf" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn pdf(@grammar.Plot, width? : Double, height? : Double) -&gt; Bytes</pre>
@@ -179,6 +184,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn point_cloud3d(Array[Double], Array[Double], Array[Double], title? : String) -&gt; @plot3d.PointCloud3D</pre>
           <div><p class="decl__doc">Construct a 3D point cloud plot.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="span_pick_meta" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn span_pick_meta(Array[@diag.SpanRecord]) -&gt; Array[@diag.SpanPickMeta]</pre>
+          <div><p class="decl__doc">Compute interactive pick metadata for OpenTelemetry spans.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="span_waterfall" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -229,8 +239,13 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/diag" id="pkg-diag">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/diag</h2>
-        <span>18 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>20 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
+        <div class="decl" data-decl="parcoords_pick_meta" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn parcoords_pick_meta(Array[String], Array[Array[Double]]) -&gt; Array[ParcoordsPickMeta]</pre>
+          <div><p class="decl__doc">Compute interactive pick metadata for parallel-coordinates rows.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="plot_beeswarm" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn plot_beeswarm(Array[String], Array[Array[Double]], feature_values? : Array[Array[Double]], title? : String, theme? : @spec.PlotTheme) -&gt; @spec.PlotSpec</pre>
@@ -296,6 +311,16 @@
           <pre class="decl__sig" data-nocheck>pub fn span_pick_meta(Array[SpanRecord]) -&gt; Array[SpanPickMeta]</pre>
           <div><p class="decl__doc">Compute interactive pick metadata for an array of spans.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="ParcoordsPickMeta {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct ParcoordsPickMeta {
+  row_index : Int32
+  raw_values : Array[Double]
+  norm_values : Array[Double]
+  dim_names : Array[String]
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="SpanPickMeta {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) struct SpanPickMeta {
@@ -342,7 +367,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/grammar" id="pkg-grammar">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/grammar</h2>
-        <span>71 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>72 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="cluster_order" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -668,6 +693,11 @@
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_text(Self, Array[Double], Array[Double], Array[String], name? : String, color? : @moonrgba.Color, size? : Double) -&gt; Self</pre>
           <div><p class="decl__doc">Append text annotations at `(xs[i], ys[i])`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::geom_text_repel" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_text_repel(Self, Array[Double], Array[Double], Array[String], name? : String, color? : @moonrgba.Color, size? : Double) -&gt; Self</pre>
+          <div><p class="decl__doc">Append collision-free repelled text annotations with optional leader lines.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_treemap" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_treemap(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
@@ -978,7 +1008,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/plot3d" id="pkg-plot3d">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/plot3d</h2>
-        <span>40 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>42 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="project_cloud_svg" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -1100,6 +1130,11 @@
           <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::to_scene(Self, material_name? : String) -&gt; @scene.Scene</pre>
           <div><p class="decl__doc">Build a `@scene.Scene` (`moon3d`) with one marker node per 3D point.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="PointCloud3D::to_svg" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PointCloud3D::to_svg(Self, width? : Double, height? : Double, proj? : CameraProj, point_radius? : Double) -&gt; String</pre>
+          <div><p class="decl__doc">Convenience method to project a `PointCloud3D` directly to vector SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Surface3D {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) struct Surface3D {
@@ -1140,6 +1175,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_scene(Self, material_name? : String) -&gt; @scene.Scene</pre>
           <div><p class="decl__doc">Build a `@scene.Scene` (`moon3d`) containing this surface mesh and PBR material.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Surface3D::to_svg" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Surface3D::to_svg(Self, width? : Double, height? : Double, proj? : CameraProj, palette? : @moonbitstack/moonplot/spec.ColorPalette) -&gt; String</pre>
+          <div><p class="decl__doc">Convenience method to project a `Surface3D` directly to vector SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Trajectory3D {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -1317,7 +1357,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/spec" id="pkg-spec">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/spec</h2>
-        <span>67 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>68 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="encode_hconcat" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -1585,6 +1625,11 @@
   series : Array[Series]
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotSpec::from_concat_json" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotSpec::from_concat_json(@json.Json, limits? : PlotLimits) -&gt; Array[Self] raise SpecError</pre>
+          <div><p class="decl__doc">Decode a Vega-Lite `hconcat` or `vconcat` JSON array into child `PlotSpec` panels.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="PlotSpec::from_json" data-kind="fn">
           <span class="decl__kind">fn</span>

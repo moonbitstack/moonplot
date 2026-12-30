@@ -239,3 +239,20 @@ pub fn span_waterfall(
 ) -> @spec.PlotSpec {
   @diag.plot_span_waterfall(spans, title~)
 }
+
+///|
+/// Compute interactive pick metadata for OpenTelemetry spans.
+pub fn span_pick_meta(
+  spans : Array[@diag.SpanRecord],
+) -> Array[@diag.SpanPickMeta] {
+  @diag.span_pick_meta(spans)
+}
+
+///|
+/// Compute interactive pick metadata for parallel-coordinates rows.
+pub fn parcoords_pick_meta(
+  dim_names : Array[String],
+  rows : Array[Array[Double]],
+) -> Array[@diag.ParcoordsPickMeta] {
+  @diag.parcoords_pick_meta(dim_names, rows)
+}

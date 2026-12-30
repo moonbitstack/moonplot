@@ -95,3 +95,16 @@ test "parallel coords, pareto frontier, and 1000-span waterfall invariants" {
     seen_y.set(lane, true)
   }
 }
+
+///|
+test "parcoords_pick_meta preserves raw and normalized coordinates" {
+  let dims = ["lr", "layers", "loss"]
+  let rows = [[0.01, 2.0, 0.8], [0.1, 6.0, 0.2]]
+  let meta = @diag.parcoords_pick_meta(dims, rows)
+  assert_eq(meta.length(), 2)
+  assert_eq(meta[0].row_index, 0)
+  assert_true((meta[0].norm_values[0] - 0.0).abs() < 1.0e-12)
+  assert_true((meta[1].norm_values[0] - 1.0).abs() < 1.0e-12)
+  assert_true((meta[0].norm_values[2] - 1.0).abs() < 1.0e-12)
+  assert_true((meta[1].norm_values[2] - 0.0).abs() < 1.0e-12)
+}
