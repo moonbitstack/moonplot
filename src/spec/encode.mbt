@@ -185,7 +185,7 @@ pub fn encode_facet(
 ///|
 /// Serialise a `PlotSpec` to a compact JSON string.
 pub fn PlotSpec::to_json_string(self : PlotSpec) -> String {
-  self.to_json().stringify()
+  @moonjson.dumps(self.to_json())
 }
 
 ///|

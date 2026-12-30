@@ -261,8 +261,8 @@ pub fn PlotSpec::from_json_string_with_limits(
   text : String,
   limits : PlotLimits,
 ) -> PlotSpec raise SpecError {
-  let parsed = @json.parse(text) catch {
-    e => raise SpecError::InvalidJson(Show::to_string(e))
+  let parsed = @moonjson.loads(text, flavor=@moonjson.strict) catch {
+    e => raise SpecError::InvalidJson(e.message())
   }
   PlotSpec::from_json_with_limits(parsed, limits)
 }

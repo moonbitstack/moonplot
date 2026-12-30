@@ -6,5 +6,5 @@ import {
   "moonbitstack/moonsurf/spec" @surf,
   "moonbitstack/moonsurf/svg",
   "moonbitstack/moonsurf/tty",
-  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
 }

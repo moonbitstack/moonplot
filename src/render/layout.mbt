@@ -13,7 +13,10 @@ fn rect_xywh(x : Double, y : Double, w : Double, h : Double) -> @moonmath.Rect {
 fn parse_cell_label(raw : String) -> (Double, String) {
   let parts = raw.split("|").to_array()
   let num_s = if parts.length() > 0 { parts[0].to_owned() } else { "0" }
-  let val = match (@json.parse(num_s) catch { _ => Json::number(0.0) }) {
+  let val = match
+    (@moonjson.loads(num_s, flavor=@moonjson.strict) catch {
+      _ => Json::number(0.0)
+    }) {
     Number(n, ..) => n
     _ => 0.0
   }

@@ -4,6 +4,6 @@ import {
   "moonbitstack/moonrgba",
   "moonbitstack/moonward",
   "moonbitlang/core/debug",
-  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitlang/core/math",
 }
