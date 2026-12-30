@@ -20,7 +20,7 @@ pub fn frame(
 }
 
 ///|
-/// Render a `Plot` directly to SVG.
+/// Render a `Plot` directly to WAI-ARIA accessible SVG.
 pub fn svg(
   p : @grammar.Plot,
   width~ : Double = 640.0,
@@ -30,7 +30,7 @@ pub fn svg(
 }
 
 ///|
-/// Render a multi-panel `ChartGrid` directly to SVG.
+/// Render a multi-panel `ChartGrid` directly to WAI-ARIA accessible SVG.
 pub fn grid_svg(
   grid : @grammar.ChartGrid,
   width~ : Double = 960.0,
@@ -40,9 +40,19 @@ pub fn grid_svg(
 }
 
 ///|
-/// Render a `Plot` directly to ANSI terminal cells.
+/// Render a `Plot` directly to ANSI terminal cells (Braille mode).
 pub fn tty(p : @grammar.Plot, cols~ : Int32 = 80, rows~ : Int32 = 24) -> String {
   @render.to_tty(p.spec(), cols~, rows~)
+}
+
+///|
+/// Render a `Plot` directly to dense Unicode `2x3` Sextant terminal blocks.
+pub fn tty_sextant(
+  p : @grammar.Plot,
+  cols~ : Int32 = 60,
+  rows~ : Int32 = 16,
+) -> String {
+  @render.to_tty_sextant(p.spec(), cols~, rows~)
 }
 
 ///|
@@ -78,6 +88,15 @@ pub fn from_json(text : String) -> @spec.PlotSpec raise @spec.SpecError {
 }
 
 ///|
+/// Parse a Vega-Lite v5 JSON string enforcing explicit `@spec.PlotLimits`.
+pub fn from_json_with_limits(
+  text : String,
+  limits : @spec.PlotLimits,
+) -> @spec.PlotSpec raise @spec.SpecError {
+  @spec.PlotSpec::from_json_string_with_limits(text, limits)
+}
+
+///|
 /// Hit-test a pointer position against a `Plot`'s rendered marks.
 pub fn hit_test(
   p : @grammar.Plot,
@@ -102,6 +121,30 @@ pub fn brush_select(
   height~ : Double = 400.0,
 ) -> @interact.BrushBox {
   @interact.brush_select(p.spec(), px0, py0, px1, py1, width~, height~)
+}
+
+///|
+/// Select all `(series_idx, point_idx)` points inside a freeform screen polygon lasso.
+pub fn lasso_select(
+  p : @grammar.Plot,
+  polygon : Array[(Double, Double)],
+  width~ : Double = 640.0,
+  height~ : Double = 400.0,
+) -> @interact.LassoSelection {
+  @interact.lasso_select(p.spec(), polygon, width~, height~)
+}
+
+///|
+/// Place collision-free text labels inside a viewport rectangle.
+pub fn place_labels(
+  anchors : Array[(Double, Double, String)],
+  vp_x0~ : Double = 0.0,
+  vp_y0~ : Double = 0.0,
+  vp_x1~ : Double = 640.0,
+  vp_y1~ : Double = 400.0,
+  font_size~ : Double = 10.0,
+) -> Array[@render.PlacedLabel] {
+  @render.place_labels(anchors, vp_x0~, vp_y0~, vp_x1~, vp_y1~, font_size~)
 }
 
 ///|

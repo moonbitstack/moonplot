@@ -8,9 +8,13 @@ pub(all) enum ColorPalette {
   Viridis
   Magma
   Inferno
+  Plasma
   Cividis
+  Turbo
   Coolwarm
   Tab10
+  /// Equal-lightness, equal-chroma Oklch hue wheel for `n` distinct categories.
+  OklchWheel(Int32)
   Custom(Array[@moonrgba.Color])
 }
 
@@ -53,6 +57,17 @@ fn inferno_stops() -> Array[@moonrgba.Color] {
 }
 
 ///|
+fn plasma_stops() -> Array[@moonrgba.Color] {
+  [
+    rgb(13, 8, 135),
+    rgb(126, 3, 168),
+    rgb(204, 71, 120),
+    rgb(248, 149, 64),
+    rgb(240, 249, 33),
+  ]
+}
+
+///|
 fn cividis_stops() -> Array[@moonrgba.Color] {
   [
     rgb(0, 32, 77),
@@ -60,6 +75,18 @@ fn cividis_stops() -> Array[@moonrgba.Color] {
     rgb(124, 123, 120),
     rgb(188, 175, 111),
     rgb(255, 234, 70),
+  ]
+}
+
+///|
+fn turbo_stops() -> Array[@moonrgba.Color] {
+  [
+    rgb(48, 18, 59),
+    rgb(62, 155, 254),
+    rgb(24, 215, 203),
+    rgb(164, 252, 60),
+    rgb(251, 128, 34),
+    rgb(122, 4, 3),
   ]
 }
 
@@ -91,16 +118,49 @@ fn tab10_stops() -> Array[@moonrgba.Color] {
 }
 
 ///|
+/// Generate `n` perceptually uniform categorical colours around the `Oklch` hue wheel.
+pub fn oklch_wheel(
+  n : Int32,
+  lightness~ : Double = 0.68,
+  chroma~ : Double = 0.14,
+  start_hue~ : Double = 25.0,
+) -> Array[@moonrgba.Color] {
+  let count = if n < 1 { 1 } else { n }
+  let out : Array[@moonrgba.Color] = Array(capacity=count)
+  let step = 360.0 / count.to_double()
+  for i in 0..<count {
+    let hue = (start_hue + i.to_double() * step) % 360.0
+    let c = @moonrgba.Color::oklch(lightness, chroma, hue).to_srgb().to_gamut()
+    out.push(c)
+  }
+  out
+}
+
+///|
 /// Return the anchor stops defining a palette.
 pub fn ColorPalette::anchors(self : ColorPalette) -> Array[@moonrgba.Color] {
   match self {
     Viridis => viridis_stops()
     Magma => magma_stops()
     Inferno => inferno_stops()
+    Plasma => plasma_stops()
     Cividis => cividis_stops()
+    Turbo => turbo_stops()
     Coolwarm => coolwarm_stops()
     Tab10 => tab10_stops()
+    OklchWheel(n) => oklch_wheel(n)
     Custom(cs) => if cs.is_empty() { viridis_stops() } else { cs }
+  }
+}
+
+///|
+/// Check whether this palette is generally safe for colour-vision deficiency (deuteranopia/protanopia).
+pub fn ColorPalette::is_cvd_safe(self : ColorPalette) -> Bool {
+  match self {
+    Viridis | Magma | Inferno | Plasma | Cividis | Coolwarm => true
+    Turbo | Tab10 => false
+    OklchWheel(n) => n <= 6
+    Custom(_) => false
   }
 }
 
@@ -114,7 +174,7 @@ pub fn ColorPalette::sample(self : ColorPalette, t : Double) -> @moonrgba.Color 
   }
   let clamped = if t <= 0.0 { 0.0 } else if t >= 1.0 { 1.0 } else { t }
   match self {
-    Tab10 => {
+    Tab10 | OklchWheel(_) => {
       let idx = (clamped * (n - 1).to_double()).round().to_int()
       stops[idx % n]
     }
@@ -150,6 +210,7 @@ pub fn ColorPalette::colors(
         out.push(stops[i % stops.length()])
       }
     }
+    OklchWheel(_) => return oklch_wheel(count)
     _ =>
       if count == 1 {
         out.push(self.sample(0.5))

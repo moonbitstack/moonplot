@@ -6,7 +6,23 @@ pub fn axis_tick_count_bounded(Int32, Int32) -> Int32
 
 pub fn channel_clamp_in_unit_range(Int32) -> Int32
 
+pub fn extended_tick_target_bounded(Int32) -> Int32
+
 pub fn facet_grid_cell_capacity(Int32, Int32, Int32) -> Bool
+
+pub fn knob_override_idempotent(Int32, Int32, Bool) -> Bool
+
+pub fn label_box_clamped_in_viewport(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn lasso_bbox_prune_sound(Int32, Int32, Int32) -> Bool
+
+pub fn scale_domain_ordered(Int32, Int32) -> Bool
+
+pub fn sextant_mask_bounded(Int32) -> Int32
+
+pub fn span_duration_nonneg(Int32) -> Int32
+
+pub fn treemap_area_conserved_int(Int32, Int32, Int32) -> Bool
 
 pub fn viewport_dimensions_positive(Int32) -> Int32
 

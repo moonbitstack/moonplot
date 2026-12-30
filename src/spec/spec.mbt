@@ -3,7 +3,6 @@
 
 ///|
 /// Axis scale mode.
-#derive(Eq, Debug)
 pub(all) enum Scale {
   Linear
   Log
@@ -13,6 +12,63 @@ pub(all) enum Scale {
   Sqrt
   Time
   Band(Array[String])
+  /// Quantile mapping defined by sorted sample breakpoints.
+  Quantile(Array[Double])
+  /// Discrete threshold mapping defined by ascending boundary values.
+  Threshold(Array[Double])
+  /// User-defined open monotonic scale transform (`P01`/`P03`).
+  Custom(&ScaleTransform)
+}
+
+///|
+/// Structural equality check for built-in and custom `Scale` variants.
+pub fn Scale::equal(self : Scale, other : Scale) -> Bool {
+  match (self, other) {
+    (Linear, Linear)
+    | (Log, Log)
+    | (Ordinal, Ordinal)
+    | (Log10, Log10)
+    | (Sqrt, Sqrt)
+    | (Time, Time) => true
+    (Symlog(a), Symlog(b)) => a == b
+    (Band(a), Band(b)) => a == b
+    (Quantile(a), Quantile(b)) | (Threshold(a), Threshold(b)) => a == b
+    (Custom(a), Custom(b)) => a.scale_id() == b.scale_id()
+    _ => false
+  }
+}
+
+///|
+pub impl Eq for Scale with fn equal(self, other) {
+  self.equal(other)
+}
+
+///|
+/// Human-readable identifier for a `Scale`.
+pub fn Scale::name(self : Scale) -> String {
+  match self {
+    Linear => "linear"
+    Log => "log"
+    Ordinal => "ordinal"
+    Log10 => "log10"
+    Symlog(lt) => "symlog(\{lt})"
+    Sqrt => "sqrt"
+    Time => "time"
+    Band(_) => "band"
+    Quantile(_) => "quantile"
+    Threshold(_) => "threshold"
+    Custom(t) => "custom(\{t.scale_id()})"
+  }
+}
+
+///|
+pub impl Show for Scale with fn output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub impl @debug.Debug for Scale with fn to_repr(self) {
+  @debug.Repr(self.name())
 }
 
 ///|
@@ -68,8 +124,7 @@ pub fn PlotTheme::dark() -> PlotTheme {
 }
 
 ///|
-/// Supported 2D plot geometry types.
-#derive(Eq, Debug)
+/// Supported 2D plot geometry types including open `Custom` extension seam.
 pub(all) enum GeomKind {
   Line
   Scatter
@@ -84,11 +139,102 @@ pub(all) enum GeomKind {
   Contour
   Segment
   Text
+  /// Half-violin + boxplot + deterministic jitter scatter.
+  Raincloud
+  /// Confidence error band alias rendered as a shaded ribbon.
+  ErrorBand
+  /// Financial OHLC candlestick mark.
+  Candlestick
+  /// Clustered heatmap paired with hierarchical dendrograms.
+  Clustermap
+  /// Multi-axis polar spider/radar polygon mark.
+  Radar
+  /// Layered flow Sankey diagram.
+  Sankey
+  /// Squarified rectangular treemap hierarchy mark.
+  Treemap
+  /// Radial multi-ring sunburst hierarchy mark.
+  Sunburst
+  /// User-defined mark renderer (`P01`/`P03`).
+  Custom(&MarkRenderer)
+}
+
+///|
+/// Structural equality check for built-in and custom `GeomKind` variants.
+pub fn GeomKind::equal(self : GeomKind, other : GeomKind) -> Bool {
+  match (self, other) {
+    (Line, Line)
+    | (Scatter, Scatter)
+    | (Bar, Bar)
+    | (Area, Area)
+    | (Histogram, Histogram)
+    | (Heatmap, Heatmap)
+    | (BoxPlot, BoxPlot)
+    | (Ribbon, Ribbon)
+    | (ErrorBar, ErrorBar)
+    | (Violin, Violin)
+    | (Contour, Contour)
+    | (Segment, Segment)
+    | (Text, Text)
+    | (Raincloud, Raincloud)
+    | (ErrorBand, ErrorBand)
+    | (Candlestick, Candlestick)
+    | (Clustermap, Clustermap)
+    | (Radar, Radar)
+    | (Sankey, Sankey)
+    | (Treemap, Treemap)
+    | (Sunburst, Sunburst) => true
+    (Custom(a), Custom(b)) => a.mark_id() == b.mark_id()
+    _ => false
+  }
+}
+
+///|
+pub impl Eq for GeomKind with fn equal(self, other) {
+  self.equal(other)
+}
+
+///|
+/// Human-readable mark name for a `GeomKind`.
+pub fn GeomKind::name(self : GeomKind) -> String {
+  match self {
+    Line => "line"
+    Scatter => "point"
+    Bar => "bar"
+    Area => "area"
+    Histogram => "hist"
+    Heatmap => "rect"
+    BoxPlot => "boxplot"
+    Ribbon => "ribbon"
+    ErrorBar => "errorbar"
+    Violin => "violin"
+    Contour => "contour"
+    Segment => "rule"
+    Text => "text"
+    Raincloud => "raincloud"
+    ErrorBand => "errorband"
+    Candlestick => "candlestick"
+    Clustermap => "clustermap"
+    Radar => "radar"
+    Sankey => "sankey"
+    Treemap => "treemap"
+    Sunburst => "sunburst"
+    Custom(r) => "custom(\{r.mark_id()})"
+  }
+}
+
+///|
+pub impl Show for GeomKind with fn output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub impl @debug.Debug for GeomKind with fn to_repr(self) {
+  @debug.Repr(self.name())
 }
 
 ///|
 /// A single plotted data series.
-#derive(Debug)
 pub(all) struct Series {
   name : String
   kind : GeomKind
@@ -102,7 +248,6 @@ pub(all) struct Series {
 
 ///|
 /// Complete 2D plot specification.
-#derive(Debug)
 pub(all) struct PlotSpec {
   title : String
   subtitle : String
@@ -112,57 +257,4 @@ pub(all) struct PlotSpec {
   y_scale : Scale
   theme : PlotTheme
   series : Array[Series]
-}
-
-///|
-fn pow10_floor(v : Double) -> Double {
-  let mut step = 1.0
-  if v <= 0.0 {
-    return 1.0
-  }
-  while step * 10.0 <= v {
-    step = step * 10.0
-  }
-  while step > v {
-    step = step / 10.0
-  }
-  step
-}
-
-///|
-/// Compute clean, human-readable axis tick values covering `[lo, hi]`.
-pub fn nice_ticks(
-  lo : Double,
-  hi : Double,
-  count~ : Int32 = 5,
-) -> Array[Double] {
-  let n = if count < 2 { 2 } else { count }
-  let (a, b) = if lo == hi {
-    (lo - 1.0, hi + 1.0)
-  } else if lo < hi {
-    (lo, hi)
-  } else {
-    (hi, lo)
-  }
-  let raw_step = (b - a) / (n - 1).to_double()
-  let mag = pow10_floor(raw_step)
-  let norm = raw_step / mag
-  let nice_norm = if norm <= 1.5 {
-    1.0
-  } else if norm <= 3.0 {
-    2.0
-  } else if norm <= 7.0 {
-    5.0
-  } else {
-    10.0
-  }
-  let step = nice_norm * mag
-  let start = (a / step).floor() * step
-  let ticks : Array[Double] = []
-  let mut cur = start
-  while cur <= b + step * 0.5 && ticks.length() < 32 {
-    ticks.push(cur)
-    cur = cur + step
-  }
-  ticks
 }

@@ -13,7 +13,13 @@ pub fn data_to_screen(ViewportLayout, Double, Double) -> (Double, Double)
 
 pub fn hit_test(@spec.PlotSpec, Double, Double, width? : Double, height? : Double, max_radius? : Double) -> HitResult?
 
+pub fn lasso_select(@spec.PlotSpec, Array[(Double, Double)], width? : Double, height? : Double) -> LassoSelection
+
 pub fn layout_of(@spec.PlotSpec, width? : Double, height? : Double) -> ViewportLayout
+
+pub fn parcoords_select(Array[Array[Double]], Array[(Int32, Double, Double)]) -> Array[Int32]
+
+pub fn point_in_polygon(Double, Double, Array[(Double, Double)]) -> Bool
 
 pub fn screen_to_data(ViewportLayout, Double, Double) -> (Double, Double)
 
@@ -41,6 +47,23 @@ pub(all) struct HitResult {
   label : String
   distance_px : Double
 }
+
+#derive(@debug.Debug)
+pub(all) struct LassoSelection {
+  polygon : Array[(Double, Double)]
+  indices : Array[(Int32, Int32)]
+}
+
+#derive(@debug.Debug)
+pub(all) enum SelectionSignal {
+  PointSelect(series_idx~ : Int32, point_idx~ : Int32, x~ : Double, y~ : Double)
+  IntervalBrush(x_min~ : Double, x_max~ : Double, y_min~ : Double, y_max~ : Double, indices~ : Array[(Int32, Int32)])
+  PolygonLasso(indices~ : Array[(Int32, Int32)])
+  ZoomDomain(x0~ : Double, x1~ : Double, y0~ : Double, y1~ : Double)
+  ParcoordsBrush(rows~ : Array[Int32])
+}
+pub fn SelectionSignal::row_indices(Self) -> Array[Int32]
+pub fn SelectionSignal::to_bitmap(Self, Int32) -> Array[Bool]
 
 #derive(@debug.Debug)
 pub(all) struct ViewDomain {

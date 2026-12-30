@@ -6,6 +6,7 @@ import {
   "moonbitstack/moonplot/grammar",
   "moonbitstack/moonplot/interact",
   "moonbitstack/moonplot/plot3d",
+  "moonbitstack/moonplot/render",
 }
 
 // Values
@@ -15,13 +16,19 @@ pub fn frame(@grammar.Plot, width? : Double, height? : Double) -> @moonbitstack/
 
 pub fn from_json(String) -> @moonbitstack/moonplot/spec.PlotSpec raise @moonbitstack/moonplot/spec.SpecError
 
+pub fn from_json_with_limits(String, @moonbitstack/moonplot/spec.PlotLimits) -> @moonbitstack/moonplot/spec.PlotSpec raise @moonbitstack/moonplot/spec.SpecError
+
 pub fn grid_svg(@grammar.ChartGrid, width? : Double, height? : Double) -> String
 
 pub fn hit_test(@grammar.Plot, Double, Double, width? : Double, height? : Double, max_radius? : Double) -> @interact.HitResult?
 
 pub fn isosurface3d(Int32, Int32, Int32, Array[Double], level? : Double, title? : String) -> @plot3d.Isosurface3D
 
+pub fn lasso_select(@grammar.Plot, Array[(Double, Double)], width? : Double, height? : Double) -> @interact.LassoSelection
+
 pub fn pdf(@grammar.Plot, width? : Double, height? : Double) -> Bytes
+
+pub fn place_labels(Array[(Double, Double, String)], vp_x0? : Double, vp_y0? : Double, vp_x1? : Double, vp_y1? : Double, font_size? : Double) -> Array[@render.PlacedLabel]
 
 pub fn plot(theme? : @moonbitstack/moonplot/spec.PlotTheme) -> @grammar.Plot
 
@@ -40,6 +47,8 @@ pub fn to_json(@grammar.Plot) -> String
 pub fn trajectory3d(Array[Double], Array[Double], Array[Double], radius? : Double, title? : String) -> @plot3d.Trajectory3D
 
 pub fn tty(@grammar.Plot, cols? : Int32, rows? : Int32) -> String
+
+pub fn tty_sextant(@grammar.Plot, cols? : Int32, rows? : Int32) -> String
 
 pub fn vector_field3d(Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], title? : String) -> @plot3d.VectorField3D
 

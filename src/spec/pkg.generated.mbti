@@ -4,19 +4,47 @@ package "moonbitstack/moonplot/spec"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonknob",
   "moonbitstack/moonrgba",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn encode_hconcat(Array[PlotSpec], title? : String) -> @json.Json
+
+pub fn encode_vconcat(Array[PlotSpec], title? : String) -> @json.Json
+
+pub fn extended_ticks(Double, Double, count? : Int32) -> Array[Double]
+
+pub fn format_time_tick(Double, span_secs? : Double) -> String
+
 pub fn nice_ticks(Double, Double, count? : Int32) -> Array[Double]
 
+pub fn oklch_wheel(Int32, lightness? : Double, chroma? : Double, start_hue? : Double) -> Array[@moonrgba.Color]
+
+pub fn time_ticks(Double, Double, count? : Int32) -> Array[Double]
+
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PlotError {
+  InvalidJson(String)
+  MissingField(String)
+  InvalidValue(String)
+  LimitExceeded(String)
+  Internal(String)
+}
+pub fn PlotError::error_class(Self) -> @moonward.ErrorClass
+pub impl @moonward.ErrorClassified for PlotError
+
 #derive(Eq, @debug.Debug)
 pub(all) suberror SpecError {
   InvalidJson(String)
   MissingField(String)
   InvalidValue(String)
+  LimitExceeded(String)
 }
+pub fn SpecError::error_class(Self) -> @moonward.ErrorClass
+pub impl @moonward.ErrorClassified for SpecError
 
 // Types and methods
 #derive(@debug.Debug)
@@ -24,13 +52,17 @@ pub(all) enum ColorPalette {
   Viridis
   Magma
   Inferno
+  Plasma
   Cividis
+  Turbo
   Coolwarm
   Tab10
+  OklchWheel(Int32)
   Custom(Array[@moonrgba.Color])
 }
 pub fn ColorPalette::anchors(Self) -> Array[@moonrgba.Color]
 pub fn ColorPalette::colors(Self, Int32) -> Array[@moonrgba.Color]
+pub fn ColorPalette::is_cvd_safe(Self) -> Bool
 pub fn ColorPalette::sample(Self, Double) -> @moonrgba.Color
 
 #derive(@debug.Debug)
@@ -44,7 +76,6 @@ pub(all) struct Colorbar {
 pub fn Colorbar::new(Double, Double, title? : String, palette? : ColorPalette, steps? : Int32) -> Self
 pub fn Colorbar::stops(Self) -> Array[(Double, @moonrgba.Color)]
 
-#derive(Eq, @debug.Debug)
 pub(all) enum GeomKind {
   Line
   Scatter
@@ -59,9 +90,65 @@ pub(all) enum GeomKind {
   Contour
   Segment
   Text
+  Raincloud
+  ErrorBand
+  Candlestick
+  Clustermap
+  Radar
+  Sankey
+  Treemap
+  Sunburst
+  Custom(&MarkRenderer)
+}
+pub fn GeomKind::equal(Self, Self) -> Bool
+pub fn GeomKind::name(Self) -> String
+pub impl Eq for GeomKind
+pub impl Show for GeomKind
+pub impl @debug.Debug for GeomKind
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LayoutPreset {
+  Paper
+  Presentation
+  Dashboard
 }
 
-#derive(@debug.Debug)
+pub(all) enum MarkCmd {
+  Line(x0~ : Double, y0~ : Double, x1~ : Double, y1~ : Double, color~ : @moonrgba.Color, width~ : Double)
+  Circle(cx~ : Double, cy~ : Double, r~ : Double, fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Rect(x~ : Double, y~ : Double, w~ : Double, h~ : Double, fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Polygon(points~ : Array[(Double, Double)], fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Text(x~ : Double, y~ : Double, text~ : String, color~ : @moonrgba.Color, size~ : Double)
+}
+
+pub(all) struct MarkContext {
+  pad_l : Double
+  pad_t : Double
+  plot_w : Double
+  plot_h : Double
+  x0 : Double
+  x1 : Double
+  y0 : Double
+  y1 : Double
+  x_scale : Scale
+  y_scale : Scale
+  theme : PlotTheme
+}
+pub fn MarkContext::project(Self, Double, Double) -> (Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PlotLimits {
+  max_points : Int32
+  max_json_depth : Int32
+  max_series : Int32
+  max_labels : Int32
+}
+pub fn PlotLimits::default() -> Self
+#callsite(autofill(loc))
+pub fn PlotLimits::resolve(config? : Self, max_points? : Int32, max_json_depth? : Int32, max_series? : Int32, max_labels? : Int32, wins? : @moonknob.Wins, loc~ : SourceLoc) -> Self
+pub fn PlotLimits::strict() -> Self
+pub impl @moonknob.Mergeable for PlotLimits
+
 pub(all) struct PlotSpec {
   title : String
   subtitle : String
@@ -74,6 +161,8 @@ pub(all) struct PlotSpec {
 }
 pub fn PlotSpec::from_json(@json.Json) -> Self raise SpecError
 pub fn PlotSpec::from_json_string(String) -> Self raise SpecError
+pub fn PlotSpec::from_json_string_with_limits(String, PlotLimits) -> Self raise SpecError
+pub fn PlotSpec::from_json_with_limits(@json.Json, PlotLimits) -> Self raise SpecError
 pub fn PlotSpec::to_json(Self) -> @json.Json
 pub fn PlotSpec::to_json_string(Self) -> String
 
@@ -90,6 +179,26 @@ pub fn PlotTheme::dark() -> Self
 pub fn PlotTheme::light() -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct PlotThemeConfig {
+  mode : ThemeMode
+  preset : LayoutPreset
+  font_size : Double
+  pad_l : Double
+  pad_r : Double
+  pad_t : Double
+  pad_b : Double
+  stroke_width : Double
+  point_radius : Double
+  show_grid : Bool
+  show_legend : Bool
+}
+pub fn PlotThemeConfig::default() -> Self
+pub fn PlotThemeConfig::preset(LayoutPreset, mode? : ThemeMode) -> Self
+#callsite(autofill(loc))
+pub fn PlotThemeConfig::resolve(preset? : LayoutPreset, config? : Self, mode? : ThemeMode, font_size? : Double, pad_l? : Double, pad_r? : Double, pad_t? : Double, pad_b? : Double, stroke_width? : Double, point_radius? : Double, show_grid? : Bool, show_legend? : Bool, wins? : @moonknob.Wins, loc~ : SourceLoc) -> Self
+pub fn PlotThemeConfig::to_theme(Self, system_dark? : Bool, hour? : Int32) -> PlotTheme
+pub impl @moonknob.Mergeable for PlotThemeConfig
+
 pub(all) enum Scale {
   Linear
   Log
@@ -99,15 +208,22 @@ pub(all) enum Scale {
   Sqrt
   Time
   Band(Array[String])
+  Quantile(Array[Double])
+  Threshold(Array[Double])
+  Custom(&ScaleTransform)
 }
+pub fn Scale::equal(Self, Self) -> Bool
 pub fn Scale::format_tick(Self, Double) -> String
 pub fn Scale::inverse_transform(Self, Double) -> Double
 pub fn Scale::invert(Self, Double, Double, Double, Double, Double) -> Double
 pub fn Scale::map(Self, Double, Double, Double, Double, Double) -> Double
+pub fn Scale::name(Self) -> String
 pub fn Scale::ticks(Self, Double, Double, count? : Int32) -> Array[Double]
 pub fn Scale::transform(Self, Double) -> Double
+pub impl Eq for Scale
+pub impl Show for Scale
+pub impl @debug.Debug for Scale
 
-#derive(@debug.Debug)
 pub(all) struct Series {
   name : String
   kind : GeomKind
@@ -119,6 +235,29 @@ pub(all) struct Series {
   point_radius : Double
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum ThemeMode {
+  System
+  Light
+  Dark
+  Scheduled
+}
+
 // Type aliases
 
 // Traits
+pub(open) trait MarkRenderer {
+  fn mark_id(Self) -> String
+  fn render_mark(Self, Series, MarkContext, @moonrgba.Color) -> Array[MarkCmd]
+}
+
+pub(open) trait ScaleTransform {
+  fn scale_id(Self) -> String
+  fn transform(Self, Double) -> Double
+  fn inverse_transform(Self, Double) -> Double
+}
+
+pub(open) trait StatTransform {
+  fn stat_id(Self) -> String
+  fn apply(Self, Array[Double], Array[Double], Array[String]) -> (Array[Double], Array[Double], Array[String])
+}

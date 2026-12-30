@@ -2,6 +2,7 @@
 package "moonbitstack/moonplot/render"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonplot/grammar",
 }
@@ -9,9 +10,13 @@ import {
 // Values
 pub fn grid_to_svg(@grammar.ChartGrid, width? : Double, height? : Double) -> String
 
+pub fn place_labels(Array[(Double, Double, String)], vp_x0? : Double, vp_y0? : Double, vp_x1? : Double, vp_y1? : Double, font_size? : Double, pad? : Double, max_iters? : Int32) -> Array[PlacedLabel]
+
 pub fn render_frame(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double, cols? : Int32, rows? : Int32) -> @moonbitstack/moonsurf/spec.Frame
 
 pub fn render_grid_frame(@grammar.ChartGrid, width? : Double, height? : Double) -> @moonbitstack/moonsurf/spec.Frame
+
+pub fn sextant_char(Int32) -> Char
 
 pub fn to_canvas_commands(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -> @json.Json
 
@@ -25,9 +30,24 @@ pub fn to_svg(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : D
 
 pub fn to_tty(@moonbitstack/moonplot/spec.PlotSpec, cols? : Int32, rows? : Int32) -> String
 
+pub fn to_tty_sextant(@moonbitstack/moonplot/spec.PlotSpec, cols? : Int32, rows? : Int32) -> String
+
+pub fn total_label_overlap(Array[PlacedLabel]) -> Double
+
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct PlacedLabel {
+  anchor_x : Double
+  anchor_y : Double
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  text : String
+  needs_leader : Bool
+}
 
 // Type aliases
 

@@ -31,7 +31,7 @@
   <header class="mast" id="mast">
     <div class="mast__micro">
       <span class="tag" data-en="Moonbitstack / Scientific visualization" data-zh="Moonbitstack / 科学可视化">Moonbitstack / Scientific visualization</span>
-      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.2.6 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
+      <span class="tag"><span data-en="Catalog &middot; " data-zh="接口目录 &middot; ">Catalog &middot; </span>v0.3.0 &middot; <span data-en="generated from the interfaces" data-zh="由接口文件生成">generated from the interfaces</span></span>
     </div>
     <div class="mast__row">
       <a class="brand" href="./" aria-label="moonplot home">
@@ -82,9 +82,9 @@
         <p data-en="Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name." data-zh="所有公开声明，均由接口文件与源码中的文档注释生成。可按包筛选，或直接输入名称检索。">Every public declaration, generated from the interface files and the doc comments in the source. Filter by package, or type a name.</p>
       </div>
       <div class="doc-head__meta">
-        <span>v0.2.6</span><br />
+        <span>v0.3.0</span><br />
         <span>8 <span data-en="packages" data-zh="个包">packages</span></span><br />
-        <span>172 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>261 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
     </div>
 
@@ -93,27 +93,27 @@
         <span data-en="Filter" data-zh="筛选">Filter</span>
         <input id="catalog-query" type="search" placeholder="geom, scale, theme, surface" data-placeholder-en="geom, scale, theme, surface" data-placeholder-zh="图元、刻度、主题、曲面" aria-label="Filter declarations" />
       </label>
-      <span class="catalog-bar__count"><b id="catalog-count">172</b> <span data-en="shown" data-zh="条可见">shown</span></span>
+      <span class="catalog-bar__count"><b id="catalog-count">261</b> <span data-en="shown" data-zh="条可见">shown</span></span>
     </div>
 
     <div class="pkgs" role="group" aria-label="Packages">
       <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">
-        <span data-en="All" data-zh="全部">All</span><i>172</i>
+        <span data-en="All" data-zh="全部">All</span><i>261</i>
       </button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>18</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/diag" aria-pressed="false"><span>diag</span><i>16</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>54</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/interact" aria-pressed="false"><span>interact</span><i>10</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/laws" aria-pressed="false"><span>laws</span><i>4</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>35</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/render" aria-pressed="false"><span>render</span><i>9</i></button>
-      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>26</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot" aria-pressed="false"><span>moonplot</span><i>22</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/diag" aria-pressed="false"><span>diag</span><i>18</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/grammar" aria-pressed="false"><span>grammar</span><i>71</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/interact" aria-pressed="false"><span>interact</span><i>17</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/laws" aria-pressed="false"><span>laws</span><i>12</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/plot3d" aria-pressed="false"><span>plot3d</span><i>40</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/render" aria-pressed="false"><span>render</span><i>14</i></button>
+      <button class="pkg-chip" type="button" data-pkg-filter="moonbitstack/moonplot/spec" aria-pressed="false"><span>spec</span><i>67</i></button>
     </div>
 
     <section class="pkg" data-pkg="moonbitstack/moonplot" id="pkg-root">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot</h2>
-        <span>18 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>22 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="brush_select" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -130,10 +130,15 @@
           <pre class="decl__sig" data-nocheck>pub fn from_json(String) -&gt; @moonbitstack/moonplot/spec.PlotSpec raise @moonbitstack/moonplot/spec.SpecError</pre>
           <div><p class="decl__doc">Parse a Vega-Lite v5 compatible JSON string into a `@spec.PlotSpec`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="from_json_with_limits" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn from_json_with_limits(String, @moonbitstack/moonplot/spec.PlotLimits) -&gt; @moonbitstack/moonplot/spec.PlotSpec raise @moonbitstack/moonplot/spec.SpecError</pre>
+          <div><p class="decl__doc">Parse a Vega-Lite v5 JSON string enforcing explicit `@spec.PlotLimits`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="grid_svg" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn grid_svg(@grammar.ChartGrid, width? : Double, height? : Double) -&gt; String</pre>
-          <div><p class="decl__doc">Render a multi-panel `ChartGrid` directly to SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a multi-panel `ChartGrid` directly to WAI-ARIA accessible SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="hit_test" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -145,10 +150,20 @@
           <pre class="decl__sig" data-nocheck>pub fn isosurface3d(Int32, Int32, Int32, Array[Double], level? : Double, title? : String) -&gt; @plot3d.Isosurface3D</pre>
           <div><p class="decl__doc">Construct a 3D scalar volume isosurface.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="lasso_select" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn lasso_select(@grammar.Plot, Array[(Double, Double)], width? : Double, height? : Double) -&gt; @interact.LassoSelection</pre>
+          <div><p class="decl__doc">Select all `(series_idx, point_idx)` points inside a freeform screen polygon lasso.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="pdf" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn pdf(@grammar.Plot, width? : Double, height? : Double) -&gt; Bytes</pre>
           <div><p class="decl__doc">Export a `Plot` directly to a vector PDF 1.4 byte buffer.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="place_labels" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn place_labels(Array[(Double, Double, String)], vp_x0? : Double, vp_y0? : Double, vp_x1? : Double, vp_y1? : Double, font_size? : Double) -&gt; Array[@render.PlacedLabel]</pre>
+          <div><p class="decl__doc">Place collision-free text labels inside a viewport rectangle.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="plot" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -178,7 +193,7 @@
         <div class="decl" data-decl="svg" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn svg(@grammar.Plot, width? : Double, height? : Double) -&gt; String</pre>
-          <div><p class="decl__doc">Render a `Plot` directly to SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a `Plot` directly to WAI-ARIA accessible SVG.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="to_json" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -193,7 +208,12 @@
         <div class="decl" data-decl="tty" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn tty(@grammar.Plot, cols? : Int32, rows? : Int32) -&gt; String</pre>
-          <div><p class="decl__doc">Render a `Plot` directly to ANSI terminal cells.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a `Plot` directly to ANSI terminal cells (Braille mode).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="tty_sextant" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn tty_sextant(@grammar.Plot, cols? : Int32, rows? : Int32) -&gt; String</pre>
+          <div><p class="decl__doc">Render a `Plot` directly to dense Unicode `2x3` Sextant terminal blocks.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="vector_field3d" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -209,7 +229,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/diag" id="pkg-diag">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/diag</h2>
-        <span>16 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>18 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="plot_beeswarm" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -271,6 +291,24 @@
           <pre class="decl__sig" data-nocheck>pub fn plot_waterfall(Double, Array[WaterfallItem], title? : String, theme? : @spec.PlotTheme) -&gt; @spec.PlotSpec</pre>
           <div><p class="decl__doc">Build a single-sample additive attribution waterfall from `base_value` to final prediction. Emits exact cumulative step vertices in series `"cumulative"` so endpoint sums are directly inspectable.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="span_pick_meta" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn span_pick_meta(Array[SpanRecord]) -&gt; Array[SpanPickMeta]</pre>
+          <div><p class="decl__doc">Compute interactive pick metadata for an array of spans.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SpanPickMeta {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct SpanPickMeta {
+  index : Int32
+  lane : Double
+  rel_start_ms : Double
+  duration_ms : Double
+  name : String
+  service : String
+  depth : Int32
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="SpanRecord {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) struct SpanRecord {
@@ -304,8 +342,13 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/grammar" id="pkg-grammar">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/grammar</h2>
-        <span>54 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>71 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
+        <div class="decl" data-decl="cluster_order" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn cluster_order(Array[Array[Double]]) -&gt; ClusterOrder</pre>
+          <div><p class="decl__doc">Compute agglomerative average-linkage hierarchical clustering over `vectors`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="coord_flip" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn coord_flip(@spec.PlotSpec) -&gt; @spec.PlotSpec</pre>
@@ -340,6 +383,16 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn marching_squares(Array[Array[Double]], Array[Double], Array[Double], Double) -&gt; Array[(Double, Double, Double, Double)]</pre>
           <div><p class="decl__doc">Extract 2D iso-contour line segments `(x0, y0, x1, y1)` using 16-case Marching Squares.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="panel_badge" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn panel_badge(Int32) -&gt; String</pre>
+          <div><p class="decl__doc">Return a publication-style corner badge `(a)`, `(b)`, `(c)`, ... for a panel index.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="squarify_treemap" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn squarify_treemap(Array[String], Array[Double], width? : Double, height? : Double) -&gt; Array[TreemapRect]</pre>
+          <div><p class="decl__doc">Lay out weighted items into non-overlapping rectangles using the Bruls-Huizing-van Wijk Squarified Treemap algorithm with exact total area conservation.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Aes {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -388,13 +441,21 @@
         </div>
         <div class="decl" data-decl="ChartGrid::grid_layout" data-kind="fn">
           <span class="decl__kind">fn</span>
-          <pre class="decl__sig" data-nocheck>pub fn ChartGrid::grid_layout(Array[@spec.PlotSpec], cols? : Int32, title? : String, scales? : FacetScales) -&gt; Self</pre>
+          <pre class="decl__sig" data-nocheck>pub fn ChartGrid::grid_layout(Array[@spec.PlotSpec], cols? : Int32, title? : String, scales? : FacetScales, tag_panels? : Bool) -&gt; Self</pre>
           <div><p class="decl__doc">Arrange a flat list of `PlotSpec`s into a `rows x cols` grid.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="ChartGrid::single" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn ChartGrid::single(@spec.PlotSpec) -&gt; Self</pre>
           <div><p class="decl__doc">Wrap a single `PlotSpec` into a `1x1` `ChartGrid`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="ClusterOrder {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct ClusterOrder {
+  leaves : Array[Int32]
+  segments : Array[(Double, Double, Double, Double)]
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="CoordMode {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -502,6 +563,16 @@
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_boxplot(Self, Array[(String, Array[Double])], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add a Tukey boxplot layer encoding 5-tuples `(w_lo, q1, median, q3, w_hi)` per group.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::geom_candlestick" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_candlestick(Self, Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], labels? : Array[String], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a financial OHLC candlestick chart encoding 4-tuples `(open, high, low, close)` per period.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::geom_clustermap" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_clustermap(Self, Array[Array[Double]], x_labels? : Array[String], y_labels? : Array[String], name? : String) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a clustered heatmap whose rows and columns are reordered by hierarchical clustering.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_contour" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_contour(Self, Array[Array[Double]], Array[Double], Array[Double], Array[Double], name? : String, palette? : @spec.ColorPalette) -&gt; Self</pre>
@@ -516,6 +587,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_ecdf(Self, Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add an empirical cumulative distribution step curve.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::geom_errorband" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_errorband(Self, Array[Double], Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a confidence error band between `ymin` and `ymax` (`GeomKind::ErrorBand`).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_errorbar" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -547,10 +623,25 @@
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_line(Self, Array[Double], Array[Double], name? : String, color? : @moonrgba.Color, width? : Double) -&gt; Self</pre>
           <div><p class="decl__doc">Add a line series.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::geom_radar" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_radar(Self, Array[String], Array[Double], max_val? : Double, name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a multi-axis polar spider/radar polygon series normalised to `[0, max_val]`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::geom_raincloud" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_raincloud(Self, Array[(String, Array[Double])], width? : Double, grid_points? : Int32, name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a raincloud plot combining a right half-violin, compact boxplot, and deterministic jittered points.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_ribbon" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_ribbon(Self, Array[Double], Array[Double], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add a filled band polygon between `ymin` and `ymax`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::geom_sankey" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_sankey(Self, Array[SankeyLink], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a layered Sankey flow diagram computed by DAG depth assignment and flow balancing.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::geom_scatter" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -567,15 +658,30 @@
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_smooth(Self, Array[Double], Array[Double], mode? : SmoothMethod, steps? : Int32, se? : Bool, name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add an OLS linear or LOESS local regression smooth curve with optional 95% confidence ribbon.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::geom_sunburst" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_sunburst(Self, Array[String], Array[Int32], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a radial multi-ring Sunburst hierarchy chart encoding `(start_angle, end_angle)` and `(ring_depth, value)`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_text" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_text(Self, Array[Double], Array[Double], Array[String], name? : String, color? : @moonrgba.Color, size? : Double) -&gt; Self</pre>
           <div><p class="decl__doc">Append text annotations at `(xs[i], ys[i])`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Plot::geom_treemap" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::geom_treemap(Self, Array[String], Array[Double], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Add a Squarified Treemap hierarchy layer encoding `(x, y)` / `(x + w, y + h)` box pairs.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Plot::geom_violin" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::geom_violin(Self, Array[(String, Array[Double])], width? : Double, grid_points? : Int32, name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
           <div><p class="decl__doc">Add mirrored Gaussian KDE violin polygons for each named group.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::layer_custom" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::layer_custom(Self, &amp;@spec.MarkRenderer, Array[Double], Array[Double], labels? : Array[String], name? : String, color? : @moonrgba.Color, width? : Double, radius? : Double) -&gt; Self</pre>
+          <div><p class="decl__doc">Append a custom open-extension mark layer implementing `@spec.MarkRenderer`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::legend_entries" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -596,6 +702,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Plot::spec(Self) -&gt; @spec.PlotSpec</pre>
           <div><p class="decl__doc">Freeze the builder into an immutable `@spec.PlotSpec`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Plot::stat_custom" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Plot::stat_custom(Self, &amp;@spec.StatTransform, Array[Double], Array[Double], kind? : @spec.GeomKind, labels? : Array[String], name? : String, color? : @moonrgba.Color) -&gt; Self</pre>
+          <div><p class="decl__doc">Append a series after applying a custom `@spec.StatTransform`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Plot::subtitle" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -633,6 +744,20 @@
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="SankeyLink {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct SankeyLink {
+  source : String
+  target : String
+  value : Double
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SankeyLink::new" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn SankeyLink::new(String, String, Double) -&gt; Self</pre>
+          <div><p class="decl__doc">Construct a `SankeyLink`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="SmoothMethod {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) enum SmoothMethod {
@@ -641,11 +766,23 @@
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="TreemapRect {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct TreemapRect {
+  label : String
+  value : Double
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
     </section>
     <section class="pkg" data-pkg="moonbitstack/moonplot/interact" id="pkg-interact">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/interact</h2>
-        <span>10 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>17 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="brush_select" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -662,10 +799,25 @@
           <pre class="decl__sig" data-nocheck>pub fn hit_test(@spec.PlotSpec, Double, Double, width? : Double, height? : Double, max_radius? : Double) -&gt; HitResult?</pre>
           <div><p class="decl__doc">Hit-test a pointer position against all series points and bar rectangles.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="lasso_select" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn lasso_select(@spec.PlotSpec, Array[(Double, Double)], width? : Double, height? : Double) -&gt; LassoSelection</pre>
+          <div><p class="decl__doc">Select all `(series_idx, point_idx)` marks enclosed by a screen-space polygon lasso.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="layout_of" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn layout_of(@spec.PlotSpec, width? : Double, height? : Double) -&gt; ViewportLayout</pre>
           <div><p class="decl__doc">Compute the exact screen layout and data domain of a `PlotSpec`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="parcoords_select" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn parcoords_select(Array[Array[Double]], Array[(Int32, Double, Double)]) -&gt; Array[Int32]</pre>
+          <div><p class="decl__doc">Multi-axis brush filter for parallel-coordinates plots. Each entry `(axis_idx, y_min, y_max)` constrains the normalised `[0, 1]` value on that axis.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="point_in_polygon" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn point_in_polygon(Double, Double, Array[(Double, Double)]) -&gt; Bool</pre>
+          <div><p class="decl__doc">Polygon point-in-polygon test using bounding-box pruning + even-odd ray casting. Accurately handles arbitrary concave (e.g. U-shaped) screen-space lasso paths.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="screen_to_data" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -701,6 +853,35 @@
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="LassoSelection {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct LassoSelection {
+  polygon : Array[(Double, Double)]
+  indices : Array[(Int32, Int32)]
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SelectionSignal {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) enum SelectionSignal {
+  PointSelect(series_idx~ : Int32, point_idx~ : Int32, x~ : Double, y~ : Double)
+  IntervalBrush(x_min~ : Double, x_max~ : Double, y_min~ : Double, y_max~ : Double, indices~ : Array[(Int32, Int32)])
+  PolygonLasso(indices~ : Array[(Int32, Int32)])
+  ZoomDomain(x0~ : Double, x1~ : Double, y0~ : Double, y1~ : Double)
+  ParcoordsBrush(rows~ : Array[Int32])
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SelectionSignal::row_indices" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn SelectionSignal::row_indices(Self) -&gt; Array[Int32]</pre>
+          <div><p class="decl__doc">Extract the selected point indices from a `SelectionSignal` for cross-filtering.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SelectionSignal::to_bitmap" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn SelectionSignal::to_bitmap(Self, Int32) -&gt; Array[Bool]</pre>
+          <div><p class="decl__doc">Convert a `SelectionSignal` into a dense boolean bitmap over `total_rows`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="ViewDomain {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) struct ViewDomain {
@@ -731,7 +912,7 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/laws" id="pkg-laws">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/laws</h2>
-        <span>4 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>12 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="axis_tick_count_bounded" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -743,9 +924,49 @@
           <pre class="decl__sig" data-nocheck>pub fn channel_clamp_in_unit_range(Int32) -&gt; Int32</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="extended_tick_target_bounded" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn extended_tick_target_bounded(Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="facet_grid_cell_capacity" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn facet_grid_cell_capacity(Int32, Int32, Int32) -&gt; Bool</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="knob_override_idempotent" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn knob_override_idempotent(Int32, Int32, Bool) -&gt; Bool</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="label_box_clamped_in_viewport" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn label_box_clamped_in_viewport(Int32, Int32, Int32, Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="lasso_bbox_prune_sound" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn lasso_bbox_prune_sound(Int32, Int32, Int32) -&gt; Bool</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="scale_domain_ordered" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn scale_domain_ordered(Int32, Int32) -&gt; Bool</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="sextant_mask_bounded" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn sextant_mask_bounded(Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="span_duration_nonneg" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn span_duration_nonneg(Int32) -&gt; Int32</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="treemap_area_conserved_int" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn treemap_area_conserved_int(Int32, Int32, Int32) -&gt; Bool</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="viewport_dimensions_positive" data-kind="fn">
@@ -757,12 +978,41 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/plot3d" id="pkg-plot3d">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/plot3d</h2>
-        <span>35 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>40 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
+        <div class="decl" data-decl="project_cloud_svg" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn project_cloud_svg(PointCloud3D, width? : Double, height? : Double, proj? : CameraProj, point_radius? : Double) -&gt; String</pre>
+          <div><p class="decl__doc">Project a `PointCloud3D` directly to standalone painter-sorted vector SVG with zero GPU dependency.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="project_surface_svg" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn project_surface_svg(Surface3D, width? : Double, height? : Double, proj? : CameraProj, palette? : @moonbitstack/moonplot/spec.ColorPalette) -&gt; String</pre>
+          <div><p class="decl__doc">Project a `Surface3D` heightfield directly to painter-sorted vector SVG quads with zero GPU dependency.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="trace_streamline_rk4" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn trace_streamline_rk4((Double, Double, Double) -&gt; (Double, Double, Double), (Double, Double, Double), step_size? : Double, steps? : Int32) -&gt; Array[(Double, Double, Double)]</pre>
           <div><p class="decl__doc">Integrate a 3D streamline using 4th-order Runge-Kutta (`RK4`) against a continuous or sampled field.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="CameraProj {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct CameraProj {
+  azimuth : Double
+  elevation : Double
+  perspective : Double
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="CameraProj::default" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn CameraProj::default() -&gt; Self</pre>
+          <div><p class="decl__doc">Default isometric-like 3D vector projection camera.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="CameraProj::project" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn CameraProj::project(Self, Double, Double, Double, Double, Double, Double) -&gt; (Double, Double, Double)</pre>
+          <div><p class="decl__doc">Project a 3D point `(x, y, z)` to `(screen_x, screen_y, depth)` where larger depth is farther.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Isosurface3D {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -982,12 +1232,17 @@
     <section class="pkg" data-pkg="moonbitstack/moonplot/render" id="pkg-render">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/render</h2>
-        <span>9 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>14 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
         <div class="decl" data-decl="grid_to_svg" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn grid_to_svg(@grammar.ChartGrid, width? : Double, height? : Double) -&gt; String</pre>
-          <div><p class="decl__doc">Render a `@grammar.ChartGrid` directly to an SVG string via `moonsurf/svg`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a `@grammar.ChartGrid` directly to a WAI-ARIA accessible SVG string via `moonsurf/svg`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="place_labels" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn place_labels(Array[(Double, Double, String)], vp_x0? : Double, vp_y0? : Double, vp_x1? : Double, vp_y1? : Double, font_size? : Double, pad? : Double, max_iters? : Int32) -&gt; Array[PlacedLabel]</pre>
+          <div><p class="decl__doc">Place text labels without overlap using 8-direction candidate search, bounded spring repulsion, and hard viewport clamping (inspired by R `ggrepel`).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="render_frame" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -998,6 +1253,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn render_grid_frame(@grammar.ChartGrid, width? : Double, height? : Double) -&gt; @moonbitstack/moonsurf/spec.Frame</pre>
           <div><p class="decl__doc">Compile a multi-panel `@grammar.ChartGrid` into a single `moonsurf` `Frame`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="sextant_char" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn sextant_char(Int32) -&gt; Char</pre>
+          <div><p class="decl__doc">Map a 6-bit (`2x3`) mask to the corresponding Unicode Symbols for Legacy Computing Sextant glyph. Bit layout: b0=(0,0), b1=(1,0), b2=(0,1), b3=(1,1), b4=(0,2), b5=(1,2).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="to_canvas_commands" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -1022,23 +1282,98 @@
         <div class="decl" data-decl="to_svg" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn to_svg(@moonbitstack/moonplot/spec.PlotSpec, width? : Double, height? : Double) -&gt; String</pre>
-          <div><p class="decl__doc">Render a `@spec.PlotSpec` directly to an SVG string via `moonsurf/svg`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a `@spec.PlotSpec` directly to a WAI-ARIA accessible SVG string via `moonsurf/svg`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="to_tty" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn to_tty(@moonbitstack/moonplot/spec.PlotSpec, cols? : Int32, rows? : Int32) -&gt; String</pre>
-          <div><p class="decl__doc">Render a `@spec.PlotSpec` to ANSI terminal output via `moonsurf/tty`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+          <div><p class="decl__doc">Render a `@spec.PlotSpec` to ANSI terminal output via `moonsurf/tty` (Braille mode).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="to_tty_sextant" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn to_tty_sextant(@moonbitstack/moonplot/spec.PlotSpec, cols? : Int32, rows? : Int32) -&gt; String</pre>
+          <div><p class="decl__doc">Render a `@spec.PlotSpec` as a dense `2x3` Unicode Sextant block chart for SSH/headless terminals.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="total_label_overlap" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn total_label_overlap(Array[PlacedLabel]) -&gt; Double</pre>
+          <div><p class="decl__doc">Return the sum of pairwise overlap areas across all placed labels (0.0 means collision-free).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlacedLabel {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct PlacedLabel {
+  anchor_x : Double
+  anchor_y : Double
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  text : String
+  needs_leader : Bool
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
     </section>
     <section class="pkg" data-pkg="moonbitstack/moonplot/spec" id="pkg-spec">
       <div class="pkg__head">
         <h2>moonbitstack/moonplot/spec</h2>
-        <span>26 <span data-en="declarations" data-zh="条声明">declarations</span></span>
+        <span>67 <span data-en="declarations" data-zh="条声明">declarations</span></span>
       </div>
+        <div class="decl" data-decl="encode_hconcat" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn encode_hconcat(Array[PlotSpec], title? : String) -&gt; @json.Json</pre>
+          <div><p class="decl__doc">Encode multiple `PlotSpec` panels as a Vega-Lite `hconcat` JSON document.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="encode_vconcat" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn encode_vconcat(Array[PlotSpec], title? : String) -&gt; @json.Json</pre>
+          <div><p class="decl__doc">Encode multiple `PlotSpec` panels as a Vega-Lite `vconcat` JSON document.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="extended_ticks" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn extended_ticks(Double, Double, count? : Int32) -&gt; Array[Double]</pre>
+          <div><p class="decl__doc">Extended Wilkinson (Talbot, Lin &amp; Hanrahan, IEEE InfoVis 2010) optimal axis ticks. Jointly optimises simplicity, coverage, density and legibility weights while guaranteeing termination for arbitrarily narrow, zero-crossing, or degenerate ranges.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="format_time_tick" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn format_time_tick(Double, span_secs? : Double) -&gt; String</pre>
+          <div><p class="decl__doc">Format a Unix-second tick timestamp via `@moondate`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="nice_ticks" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn nice_ticks(Double, Double, count? : Int32) -&gt; Array[Double]</pre>
           <div><p class="decl__doc">Compute clean, human-readable axis tick values covering `[lo, hi]`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="oklch_wheel" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn oklch_wheel(Int32, lightness? : Double, chroma? : Double, start_hue? : Double) -&gt; Array[@moonrgba.Color]</pre>
+          <div><p class="decl__doc">Generate `n` perceptually uniform categorical colours around the `Oklch` hue wheel.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="time_ticks" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn time_ticks(Double, Double, count? : Int32) -&gt; Array[Double]</pre>
+          <div><p class="decl__doc">Compute multi-granularity calendar/clock tick timestamps in Unix seconds.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotError {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) suberror PlotError {
+  InvalidJson(String)
+  MissingField(String)
+  InvalidValue(String)
+  LimitExceeded(String)
+  Internal(String)
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotError::error_class" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotError::error_class(Self) -&gt; @moonward.ErrorClass</pre>
+          <div><p class="decl__doc">Classify a `PlotError` for `@moonward` backpressure and retry policies.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@moonward.ErrorClassified for PlotError" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @moonward.ErrorClassified for PlotError</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="SpecError {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -1046,7 +1381,18 @@
   InvalidJson(String)
   MissingField(String)
   InvalidValue(String)
+  LimitExceeded(String)
 }</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="SpecError::error_class" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn SpecError::error_class(Self) -&gt; @moonward.ErrorClass</pre>
+          <div><p class="decl__doc">Classify a `SpecError` for `@moonward` error handling.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@moonward.ErrorClassified for SpecError" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @moonward.ErrorClassified for SpecError</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="ColorPalette {" data-kind="value">
@@ -1055,9 +1401,12 @@
   Viridis
   Magma
   Inferno
+  Plasma
   Cividis
+  Turbo
   Coolwarm
   Tab10
+  OklchWheel(Int32)
   Custom(Array[@moonrgba.Color])
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
@@ -1071,6 +1420,11 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn ColorPalette::colors(Self, Int32) -&gt; Array[@moonrgba.Color]</pre>
           <div><p class="decl__doc">Generate `n` evenly spaced colours from this palette.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="ColorPalette::is_cvd_safe" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn ColorPalette::is_cvd_safe(Self) -&gt; Bool</pre>
+          <div><p class="decl__doc">Check whether this palette is generally safe for colour-vision deficiency (deuteranopia/protanopia).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="ColorPalette::sample" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -1114,7 +1468,108 @@
   Contour
   Segment
   Text
+  Raincloud
+  ErrorBand
+  Candlestick
+  Clustermap
+  Radar
+  Sankey
+  Treemap
+  Sunburst
+  Custom(&amp;MarkRenderer)
 }</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="GeomKind::name" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn GeomKind::name(Self) -&gt; String</pre>
+          <div><p class="decl__doc">Human-readable mark name for a `GeomKind`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Eq for GeomKind" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl Eq for GeomKind</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Show for GeomKind" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl Show for GeomKind</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@debug.Debug for GeomKind" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @debug.Debug for GeomKind</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="LayoutPreset {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) enum LayoutPreset {
+  Paper
+  Presentation
+  Dashboard
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="MarkCmd {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) enum MarkCmd {
+  Line(x0~ : Double, y0~ : Double, x1~ : Double, y1~ : Double, color~ : @moonrgba.Color, width~ : Double)
+  Circle(cx~ : Double, cy~ : Double, r~ : Double, fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Rect(x~ : Double, y~ : Double, w~ : Double, h~ : Double, fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Polygon(points~ : Array[(Double, Double)], fill~ : @moonrgba.Color, stroke~ : @moonrgba.Color?, width~ : Double)
+  Text(x~ : Double, y~ : Double, text~ : String, color~ : @moonrgba.Color, size~ : Double)
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="MarkContext {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct MarkContext {
+  pad_l : Double
+  pad_t : Double
+  plot_w : Double
+  plot_h : Double
+  x0 : Double
+  x1 : Double
+  y0 : Double
+  y1 : Double
+  x_scale : Scale
+  y_scale : Scale
+  theme : PlotTheme
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="MarkContext::project" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn MarkContext::project(Self, Double, Double) -&gt; (Double, Double)</pre>
+          <div><p class="decl__doc">Map a data-space point `(x, y)` into screen pixels inside this context.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotLimits {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct PlotLimits {
+  max_points : Int32
+  max_json_depth : Int32
+  max_series : Int32
+  max_labels : Int32
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotLimits::default" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotLimits::default() -&gt; Self</pre>
+          <div><p class="decl__doc">Default generous safety limits for interactive and scientific charts.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotLimits::resolve" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotLimits::resolve(config? : Self, max_points? : Int32, max_json_depth? : Int32, max_series? : Int32, max_labels? : Int32, wins? : @moonknob.Wins, loc~ : SourceLoc) -&gt; Self</pre>
+          <div><p class="decl__doc">Resolve `PlotLimits` using `@moonknob` three-layer merge (`Preset &lt; Config &lt; Flat`).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotLimits::strict" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotLimits::strict() -&gt; Self</pre>
+          <div><p class="decl__doc">Tight safety limits suitable for untrusted LLM-generated JSON specs.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@moonknob.Mergeable for PlotLimits" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @moonknob.Mergeable for PlotLimits</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="PlotSpec {" data-kind="value">
@@ -1140,6 +1595,16 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn PlotSpec::from_json_string(String) -&gt; Self raise SpecError</pre>
           <div><p class="decl__doc">Parse a `PlotSpec` from a Vega-Lite JSON string.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotSpec::from_json_string_with_limits" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotSpec::from_json_string_with_limits(String, PlotLimits) -&gt; Self raise SpecError</pre>
+          <div><p class="decl__doc">Parse a `PlotSpec` from a Vega-Lite JSON string with explicit `PlotLimits`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotSpec::from_json_with_limits" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotSpec::from_json_with_limits(@json.Json, PlotLimits) -&gt; Self raise SpecError</pre>
+          <div><p class="decl__doc">Decode a `PlotSpec` from JSON enforcing `limits` against DoS payloads.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="PlotSpec::to_json" data-kind="fn">
           <span class="decl__kind">fn</span>
@@ -1173,6 +1638,48 @@
           <pre class="decl__sig" data-nocheck>pub fn PlotTheme::light() -&gt; Self</pre>
           <div><p class="decl__doc">Light chart theme.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="PlotThemeConfig {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) struct PlotThemeConfig {
+  mode : ThemeMode
+  preset : LayoutPreset
+  font_size : Double
+  pad_l : Double
+  pad_r : Double
+  pad_t : Double
+  pad_b : Double
+  stroke_width : Double
+  point_radius : Double
+  show_grid : Bool
+  show_legend : Bool
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotThemeConfig::default" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotThemeConfig::default() -&gt; Self</pre>
+          <div><p class="decl__doc">Default dashboard theme configuration.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotThemeConfig::preset" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotThemeConfig::preset(LayoutPreset, mode? : ThemeMode) -&gt; Self</pre>
+          <div><p class="decl__doc">Build a `PlotThemeConfig` initialized from a `LayoutPreset`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotThemeConfig::resolve" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotThemeConfig::resolve(preset? : LayoutPreset, config? : Self, mode? : ThemeMode, font_size? : Double, pad_l? : Double, pad_r? : Double, pad_t? : Double, pad_b? : Double, stroke_width? : Double, point_radius? : Double, show_grid? : Bool, show_legend? : Bool, wins? : @moonknob.Wins, loc~ : SourceLoc) -&gt; Self</pre>
+          <div><p class="decl__doc">Resolve `PlotThemeConfig` via `@moonknob` three-layer merge (`Preset &lt; Config &lt; Flat`).</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="PlotThemeConfig::to_theme" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn PlotThemeConfig::to_theme(Self, system_dark? : Bool, hour? : Int32) -&gt; PlotTheme</pre>
+          <div><p class="decl__doc">Materialise a concrete `PlotTheme` from this configuration.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@moonknob.Mergeable for PlotThemeConfig" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @moonknob.Mergeable for PlotThemeConfig</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Scale {" data-kind="value">
           <span class="decl__kind">value</span>
           <pre class="decl__sig" data-nocheck>pub(all) enum Scale {
@@ -1184,6 +1691,9 @@
   Sqrt
   Time
   Band(Array[String])
+  Quantile(Array[Double])
+  Threshold(Array[Double])
+  Custom(&amp;ScaleTransform)
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
@@ -1207,6 +1717,11 @@
           <pre class="decl__sig" data-nocheck>pub fn Scale::map(Self, Double, Double, Double, Double, Double) -&gt; Double</pre>
           <div><p class="decl__doc">Map a data value in `[domain_lo, domain_hi]` to `[range_lo, range_hi]`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
+        <div class="decl" data-decl="Scale::name" data-kind="fn">
+          <span class="decl__kind">fn</span>
+          <pre class="decl__sig" data-nocheck>pub fn Scale::name(Self) -&gt; String</pre>
+          <div><p class="decl__doc">Human-readable identifier for a `Scale`.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
         <div class="decl" data-decl="Scale::ticks" data-kind="fn">
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Scale::ticks(Self, Double, Double, count? : Int32) -&gt; Array[Double]</pre>
@@ -1216,6 +1731,21 @@
           <span class="decl__kind">fn</span>
           <pre class="decl__sig" data-nocheck>pub fn Scale::transform(Self, Double) -&gt; Double</pre>
           <div><p class="decl__doc">Forward-transform a data value into the scale's linearised space.</p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Eq for Scale" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl Eq for Scale</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="Show for Scale" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl Show for Scale</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="@debug.Debug for Scale" data-kind="impl">
+          <span class="decl__kind">impl</span>
+          <pre class="decl__sig" data-nocheck>pub impl @debug.Debug for Scale</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>
         <div class="decl" data-decl="Series {" data-kind="value">
           <span class="decl__kind">value</span>
@@ -1228,6 +1758,41 @@
   color : @moonrgba.Color?
   stroke_width : Double
   point_radius : Double
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="ThemeMode {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(all) enum ThemeMode {
+  System
+  Light
+  Dark
+  Scheduled
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="MarkRenderer {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(open) trait MarkRenderer {
+  fn mark_id(Self) -&gt; String
+  fn render_mark(Self, Series, MarkContext, @moonrgba.Color) -&gt; Array[MarkCmd]
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="ScaleTransform {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(open) trait ScaleTransform {
+  fn scale_id(Self) -&gt; String
+  fn transform(Self, Double) -&gt; Double
+  fn inverse_transform(Self, Double) -&gt; Double
+}</pre>
+          <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
+        </div>
+        <div class="decl" data-decl="StatTransform {" data-kind="value">
+          <span class="decl__kind">value</span>
+          <pre class="decl__sig" data-nocheck>pub(open) trait StatTransform {
+  fn stat_id(Self) -&gt; String
+  fn apply(Self, Array[Double], Array[Double], Array[String]) -&gt; (Array[Double], Array[Double], Array[String])
 }</pre>
           <div><p class="decl__doc"></p><button class="decl__copy" type="button" data-copy-sig>Copy</button></div>
         </div>

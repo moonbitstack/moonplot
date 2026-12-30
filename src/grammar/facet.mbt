@@ -12,17 +12,7 @@ pub(all) enum FacetScales {
 }
 
 ///|
-/// Coordinate system transform mode.
-#derive(Eq, Debug)
-pub(all) enum CoordMode {
-  Cartesian
-  Flip
-  Polar
-}
-
-///|
 /// A single positioned panel inside a `ChartGrid`.
-#derive(Debug)
 pub(all) struct FacetPanel {
   title : String
   row : Int32
@@ -32,7 +22,6 @@ pub(all) struct FacetPanel {
 
 ///|
 /// Patchwork / facet multi-panel layout tree compiling into a single `moonsurf.Frame`.
-#derive(Debug)
 pub(all) struct ChartGrid {
   rows : Int32
   cols : Int32
@@ -41,128 +30,6 @@ pub(all) struct ChartGrid {
   theme : @spec.PlotTheme
   shared_x : Bool
   shared_y : Bool
-}
-
-///|
-/// Swap X and Y coordinates and labels on a `PlotSpec` (`coord_flip`).
-pub fn coord_flip(spec : @spec.PlotSpec) -> @spec.PlotSpec {
-  let flipped : Array[@spec.Series] = Array(capacity=spec.series.length())
-  for s in spec.series {
-    flipped.push({
-      name: s.name,
-      kind: s.kind,
-      xs: s.ys.copy(),
-      ys: s.xs.copy(),
-      labels: s.labels.copy(),
-      color: s.color,
-      stroke_width: s.stroke_width,
-      point_radius: s.point_radius,
-    })
-  }
-  {
-    title: spec.title,
-    subtitle: spec.subtitle,
-    x_label: spec.y_label,
-    y_label: spec.x_label,
-    x_scale: spec.y_scale,
-    y_scale: spec.x_scale,
-    theme: spec.theme,
-    series: flipped,
-  }
-}
-
-///|
-/// Project a `PlotSpec` from `(angle, radius)` into Cartesian polar coordinates `(r cos theta, r sin theta)`.
-pub fn coord_polar(spec : @spec.PlotSpec) -> @spec.PlotSpec {
-  let out : Array[@spec.Series] = Array(capacity=spec.series.length())
-  for s in spec.series {
-    let n = if s.xs.length() < s.ys.length() {
-      s.xs.length()
-    } else {
-      s.ys.length()
-    }
-    let mut x_lo = 0.0
-    let mut x_hi = 1.0
-    if n > 0 {
-      x_lo = s.xs[0]
-      x_hi = s.xs[0]
-      for i in 0..<n {
-        if s.xs[i] < x_lo {
-          x_lo = s.xs[i]
-        }
-        if s.xs[i] > x_hi {
-          x_hi = s.xs[i]
-        }
-      }
-    }
-    let span = if x_hi > x_lo { x_hi - x_lo } else { 1.0 }
-    let pxs : Array[Double] = Array(capacity=n)
-    let pys : Array[Double] = Array(capacity=n)
-    for i in 0..<n {
-      let theta = 2.0 * @math.PI * (s.xs[i] - x_lo) / span
-      let r = s.ys[i]
-      pxs.push(r * @math.cos(theta))
-      pys.push(r * @math.sin(theta))
-    }
-    let next_kind = match s.kind {
-      @spec.GeomKind::Bar => @spec.GeomKind::Area
-      other => other
-    }
-    out.push({
-      name: s.name,
-      kind: next_kind,
-      xs: pxs,
-      ys: pys,
-      labels: s.labels.copy(),
-      color: s.color,
-      stroke_width: s.stroke_width,
-      point_radius: s.point_radius,
-    })
-  }
-  {
-    title: spec.title,
-    subtitle: spec.subtitle,
-    x_label: "",
-    y_label: "",
-    x_scale: @spec.Scale::Linear,
-    y_scale: @spec.Scale::Linear,
-    theme: spec.theme,
-    series: out,
-  }
-}
-
-///|
-/// Flip X and Y axes on this builder's current layers.
-pub fn Plot::coord_flip(self : Plot) -> Plot {
-  let flipped = coord_flip(self.spec())
-  let p = Plot::new(theme=flipped.theme)
-  p.title_text = flipped.title
-  p.subtitle_text = flipped.subtitle
-  p.x_lbl = flipped.x_label
-  p.y_lbl = flipped.y_label
-  p.x_sc = flipped.x_scale
-  p.y_sc = flipped.y_scale
-  for s in flipped.series {
-    p.items.push(s)
-  }
-  p
-}
-
-///|
-/// Convert this builder's current layers into polar Cartesian coordinates.
-pub fn Plot::coord_polar(self : Plot) -> Plot {
-  let polar = coord_polar(self.spec())
-  let p = Plot::new(theme=polar.theme)
-  p.title_text = polar.title
-  p.subtitle_text = polar.subtitle
-  p.x_lbl = polar.x_label
-  p.y_lbl = polar.y_label
-  p.x_sc = polar.x_scale
-  p.y_sc = polar.y_scale
-  for s in polar.series {
-    p.items.push(s)
-  }
-  p
 }
 
 ///|
@@ -248,12 +115,26 @@ pub fn ChartGrid::above(self : ChartGrid, bottom : ChartGrid) -> ChartGrid {
 }
 
 ///|
+/// Return a publication-style corner badge `(a)`, `(b)`, `(c)`, ... for a panel index.
+pub fn panel_badge(index : Int32) -> String {
+  let letters = "abcdefghijklmnopqrstuvwxyz"
+  let n = letters.length()
+  if index >= 0 && index < n {
+    let ch = letters[index].to_int().unsafe_to_char()
+    "(\{ch})"
+  } else {
+    "(\{index + 1})"
+  }
+}
+
+///|
 /// Arrange a flat list of `PlotSpec`s into a `rows x cols` grid.
 pub fn ChartGrid::grid_layout(
   specs : Array[@spec.PlotSpec],
   cols~ : Int32 = 2,
   title~ : String = "",
   scales~ : FacetScales = FacetScales::Fixed,
+  tag_panels~ : Bool = false,
 ) -> ChartGrid {
   let c = if cols < 1 { 1 } else { cols }
   let n = specs.length()
@@ -261,12 +142,16 @@ pub fn ChartGrid::grid_layout(
   let theme = if n > 0 { specs[0].theme } else { @spec.PlotTheme::dark() }
   let panels : Array[FacetPanel] = Array(capacity=n)
   for i in 0..<n {
-    panels.push({
-      title: specs[i].title,
-      row: i / c,
-      col: i % c,
-      spec: specs[i],
-    })
+    let panel_title = if tag_panels {
+      if specs[i].title.is_empty() {
+        panel_badge(i)
+      } else {
+        "\{panel_badge(i)} \{specs[i].title}"
+      }
+    } else {
+      specs[i].title
+    }
+    panels.push({ title: panel_title, row: i / c, col: i % c, spec: specs[i], })
   }
   let shared_x = scales == FacetScales::Fixed || scales == FacetScales::FreeY
   let shared_y = scales == FacetScales::Fixed || scales == FacetScales::FreeX

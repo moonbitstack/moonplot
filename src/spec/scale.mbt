@@ -11,6 +11,62 @@ fn symlog_thresh(lt : Double) -> Double {
 }
 
 ///|
+fn quantile_forward(bps : Array[Double], v : Double) -> Double {
+  let n = bps.length()
+  if n < 2 {
+    return v
+  }
+  if v <= bps[0] {
+    return 0.0
+  }
+  if v >= bps[n - 1] {
+    return 1.0
+  }
+  let mut lo = 0
+  let mut hi = n - 1
+  while lo + 1 < hi {
+    let mid = (lo + hi) / 2
+    if bps[mid] <= v {
+      lo = mid
+    } else {
+      hi = mid
+    }
+  }
+  let a = bps[lo]
+  let b = bps[hi]
+  let frac = if b == a { 0.0 } else { (v - a) / (b - a) }
+  (lo.to_double() + frac) / (n - 1).to_double()
+}
+
+///|
+fn quantile_inverse(bps : Array[Double], t : Double) -> Double {
+  let n = bps.length()
+  if n == 0 {
+    return t
+  }
+  if n == 1 {
+    return bps[0]
+  }
+  let clamped = if t <= 0.0 { 0.0 } else if t >= 1.0 { 1.0 } else { t }
+  let pos = clamped * (n - 1).to_double()
+  let idx = pos.floor().to_int()
+  let i0 = if idx >= n - 1 { n - 2 } else { idx }
+  let frac = pos - i0.to_double()
+  bps[i0] + frac * (bps[i0 + 1] - bps[i0])
+}
+
+///|
+fn threshold_bucket(bps : Array[Double], v : Double) -> Double {
+  let mut idx = 0
+  for bp in bps {
+    if v >= bp {
+      idx = idx + 1
+    }
+  }
+  idx.to_double()
+}
+
+///|
 /// Forward-transform a data value into the scale's linearised space.
 pub fn Scale::transform(self : Scale, v : Double) -> Double {
   match self {
@@ -29,6 +85,9 @@ pub fn Scale::transform(self : Scale, v : Double) -> Double {
       }
     }
     Sqrt => if v >= 0.0 { v.sqrt() } else { -(-v).sqrt() }
+    Quantile(bps) => quantile_forward(bps, v)
+    Threshold(bps) => threshold_bucket(bps, v)
+    Custom(tr) => tr.transform(v)
   }
 }
 
@@ -48,6 +107,20 @@ pub fn Scale::inverse_transform(self : Scale, t : Double) -> Double {
       }
     }
     Sqrt => if t >= 0.0 { t * t } else { -(t * t) }
+    Quantile(bps) => quantile_inverse(bps, t)
+    Threshold(bps) => {
+      let idx = t.round().to_int()
+      if bps.is_empty() {
+        t
+      } else if idx <= 0 {
+        bps[0]
+      } else if idx >= bps.length() {
+        bps[bps.length() - 1]
+      } else {
+        bps[idx]
+      }
+    }
+    Custom(tr) => tr.inverse_transform(t)
   }
 }
 
@@ -108,6 +181,19 @@ pub fn Scale::ticks(
       }
       out
     }
+    Time => time_ticks(a, b, count~)
+    Quantile(bps) =>
+      if bps.is_empty() {
+        extended_ticks(a, b, count~)
+      } else {
+        bps.copy()
+      }
+    Threshold(bps) =>
+      if bps.is_empty() {
+        extended_ticks(a, b, count~)
+      } else {
+        bps.copy()
+      }
     Log | Log10 => {
       let sa = if a > 1.0e-300 { a } else { 1.0e-300 }
       let sb = if b > sa { b } else { sa * 10.0 }
@@ -159,46 +245,8 @@ pub fn Scale::ticks(
       }
       out
     }
-    _ => nice_ticks(a, b, count~)
+    _ => extended_ticks(a, b, count~)
   }
-}
-
-///|
-fn pad2(n : Int32) -> String {
-  if n < 10 {
-    "0\{n}"
-  } else {
-    "\{n}"
-  }
-}
-
-///|
-fn pad4(n : Int32) -> String {
-  if n < 10 {
-    "000\{n}"
-  } else if n < 100 {
-    "00\{n}"
-  } else if n < 1000 {
-    "0\{n}"
-  } else {
-    "\{n}"
-  }
-}
-
-///|
-/// Convert civil days since 1970-01-01 to `(year, month, day)` using Hinnant's algorithm.
-fn civil_from_days(z_in : Int64) -> (Int32, Int32, Int32) {
-  let z = z_in + 719468L
-  let era = (if z >= 0L { z } else { z - 146096L }) / 146097L
-  let doe = z - era * 146097L
-  let yoe = (doe - doe / 1460L + doe / 36524L - doe / 146096L) / 365L
-  let y = yoe + era * 400L
-  let doy = doe - (365L * yoe + yoe / 4L - yoe / 100L)
-  let mp = (5L * doy + 2L) / 153L
-  let d = doy - (153L * mp + 2L) / 5L + 1L
-  let m = mp + (if mp < 10L { 3L } else { -9L })
-  let year = y + (if m <= 2L { 1L } else { 0L })
-  (year.to_int(), m.to_int(), d.to_int())
 }
 
 ///|
@@ -226,25 +274,7 @@ pub fn Scale::format_tick(self : Scale, value : Double) -> String {
         ""
       }
     }
-    Time => {
-      let secs = value.round().to_int64()
-      let day_secs = 86400L
-      let mut days = secs / day_secs
-      let mut rem = secs % day_secs
-      if rem < 0L {
-        rem = rem + day_secs
-        days = days - 1L
-      }
-      if secs.abs() >= day_secs {
-        let (y, m, d) = civil_from_days(days)
-        "\{pad4(y)}-\{pad2(m)}-\{pad2(d)}"
-      } else {
-        let h = (rem / 3600L).to_int()
-        let mi = (rem % 3600L / 60L).to_int()
-        let s = (rem % 60L).to_int()
-        "\{pad2(h)}:\{pad2(mi)}:\{pad2(s)}"
-      }
-    }
+    Time => format_time_tick(value)
     _ => format_compact(value)
   }
 }

@@ -348,6 +348,55 @@ pub fn Plot::geom_text(
 }
 
 ///|
+/// Append a custom open-extension mark layer implementing `@spec.MarkRenderer`.
+pub fn Plot::layer_custom(
+  self : Plot,
+  renderer : &@spec.MarkRenderer,
+  xs : Array[Double],
+  ys : Array[Double],
+  labels~ : Array[String] = [],
+  name? : String,
+  color? : @moonrgba.Color,
+  width~ : Double = 1.5,
+  radius~ : Double = 4.0,
+) -> Plot {
+  let series_name = match name {
+    Some(s) => s
+    None => renderer.mark_id()
+  }
+  self.add_series(
+    series_name,
+    @spec.GeomKind::Custom(renderer),
+    xs,
+    ys,
+    labels,
+    color,
+    width,
+    radius,
+  )
+}
+
+///|
+/// Append a series after applying a custom `@spec.StatTransform`.
+pub fn Plot::stat_custom(
+  self : Plot,
+  transform : &@spec.StatTransform,
+  xs : Array[Double],
+  ys : Array[Double],
+  kind~ : @spec.GeomKind = @spec.GeomKind::Line,
+  labels~ : Array[String] = [],
+  name? : String,
+  color? : @moonrgba.Color,
+) -> Plot {
+  let (tx, ty, tl) = transform.apply(xs, ys, labels)
+  let series_name = match name {
+    Some(s) => s
+    None => transform.stat_id()
+  }
+  self.add_series(series_name, kind, tx, ty, tl, color, 2.0, 4.0)
+}
+
+///|
 /// Freeze the builder into an immutable `@spec.PlotSpec`.
 pub fn Plot::spec(self : Plot) -> @spec.PlotSpec {
   {

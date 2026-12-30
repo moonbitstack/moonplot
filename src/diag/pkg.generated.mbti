@@ -31,9 +31,22 @@ pub fn plot_training_curves(Array[Double], Array[(String, Array[Double])], log_y
 
 pub fn plot_waterfall(Double, Array[WaterfallItem], title? : String, theme? : @spec.PlotTheme) -> @spec.PlotSpec
 
+pub fn span_pick_meta(Array[SpanRecord]) -> Array[SpanPickMeta]
+
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct SpanPickMeta {
+  index : Int32
+  lane : Double
+  rel_start_ms : Double
+  duration_ms : Double
+  name : String
+  service : String
+  depth : Int32
+}
+
 #derive(@debug.Debug)
 pub(all) struct SpanRecord {
   name : String

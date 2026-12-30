@@ -8,11 +8,23 @@ import {
 }
 
 // Values
+pub fn project_cloud_svg(PointCloud3D, width? : Double, height? : Double, proj? : CameraProj, point_radius? : Double) -> String
+
+pub fn project_surface_svg(Surface3D, width? : Double, height? : Double, proj? : CameraProj, palette? : @moonbitstack/moonplot/spec.ColorPalette) -> String
+
 pub fn trace_streamline_rk4((Double, Double, Double) -> (Double, Double, Double), (Double, Double, Double), step_size? : Double, steps? : Int32) -> Array[(Double, Double, Double)]
 
 // Errors
 
 // Types and methods
+pub(all) struct CameraProj {
+  azimuth : Double
+  elevation : Double
+  perspective : Double
+}
+pub fn CameraProj::default() -> Self
+pub fn CameraProj::project(Self, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double)
+
 pub(all) struct Isosurface3D {
   title : String
   nx : Int32
